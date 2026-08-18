@@ -1,0 +1,13 @@
+schema: "classroom50/repo-config/v1"
+classroom: "pmv-si-2026-2-pe6-t2"
+assignment: "pmv-si-2026-2-pe6-t2"
+secret: "whx508nv"
+owner:
+  username: "mfotoni"
+  id: 113221495
+  accepted_at: "2026-08-18T21:39:49Z"
+source:
+  owner: "ICEI-PUC-Minas-PMV-SI"
+  owner_id: 80082997
+  repo: "DistributedApplications-Template"
+  branch: "main"
