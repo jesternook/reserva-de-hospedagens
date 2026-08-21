@@ -79,9 +79,7 @@ Nesse contexto, o projeto propõe o desenvolvimento de uma plataforma de reserva
 ## 1.1. Problema, Objetivos e Justificativa
 
 * **O Problema**:
-Pequenos proprietários de hospedagens frequentemente realizam o controle de reservas por meio de planilhas, anotações manuais ou aplicativos de mensagens. Essa prática dificulta o acompanhamento da disponibilidade das acomodações, aumenta o risco de reservas duplicadas e torna o gerenciamento das informações mais suscetível a erros.
-
-Além disso, os hóspedes nem sempre possuem acesso a informações atualizadas sobre disponibilidade e histórico de reservas, o que pode gerar insegurança e dificuldades durante o processo de contratação da hospedagem.
+Pequenos proprietários de hospedagens frequentemente realizam o controle de reservas por meio de planilhas, anotações manuais ou aplicativos de mensagens. Essa prática dificulta o acompanhamento da disponibilidade das acomodações, aumenta o risco de reservas duplicadas e torna o gerenciamento das informações mais suscetível a erros. Além disso, os hóspedes nem sempre possuem acesso a informações atualizadas sobre disponibilidade e histórico de reservas, o que pode gerar insegurança e dificuldades durante o processo de contratação da hospedagem.
 
 * **Objetivo Geral**:
   Desenvolver uma plataforma de reserva de hospedagens que permita o gerenciamento centralizado de acomodações e reservas, facilitando a interação entre hóspedes e proprietários.
@@ -92,9 +90,7 @@ Além disso, os hóspedes nem sempre possuem acesso a informações atualizadas 
   3. Garantir desempenho e disponibilidade adequados da plataforma por meio de uma arquitetura capaz de suportar múltiplas requisições simultâneas e minimizar indisponibilidades dos serviços.
 
 * **Justificativa**:
-O setor de turismo e hospedagem tem apresentado crescimento contínuo nos últimos anos, aumentando a demanda por soluções digitais que facilitem a gestão de acomodações e reservas. Entretanto, muitos pequenos estabelecimentos ainda não possuem sistemas próprios para controlar suas operações, dependendo de processos manuais que reduzem a eficiência e aumentam a probabilidade de erros.
-
-A criação de uma plataforma centralizada contribui para a organização das informações, melhora a experiência dos usuários e reduz problemas relacionados ao gerenciamento de reservas. Além disso, o projeto possibilita a aplicação prática de conceitos de integração de serviços, escalabilidade e desenvolvimento de sistemas distribuídos, alinhando-se aos objetivos acadêmicos da disciplina e às necessidades atuais do mercado.
+O setor de turismo e hospedagem tem apresentado crescimento contínuo nos últimos anos, aumentando a demanda por soluções digitais que facilitem a gestão de acomodações e reservas. Entretanto, muitos pequenos estabelecimentos ainda não possuem sistemas próprios para controlar suas operações, dependendo de processos manuais que reduzem a eficiência e aumentam a probabilidade de erros. A criação de uma plataforma centralizada contribui para a organização das informações, melhora a experiência dos usuários e reduz problemas relacionados ao gerenciamento de reservas. Além disso, o projeto possibilita a aplicação prática de conceitos de integração de serviços, escalabilidade e desenvolvimento de sistemas distribuídos, alinhando-se aos objetivos acadêmicos da disciplina e às necessidades atuais do mercado.
 
 ---
 
