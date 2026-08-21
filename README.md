@@ -6,20 +6,20 @@
 
 `SEMESTRE: 6º`
 
-Descrever resumidamente, em um ou dois parágrafos, o projeto que está sendo desenvolvido.
+O projeto consiste no desenvolvimento de uma plataforma de reserva de hospedagens que conecta hóspedes e proprietários de acomodações em um único ambiente. A solução permitirá que usuários consultem hospedagens disponíveis, realizem reservas e acompanhem suas solicitações, enquanto proprietários poderão cadastrar e gerenciar suas acomodações e disponibilidades. O objetivo é tornar o processo de reserva mais simples, organizado e acessível, oferecendo uma alternativa prática para o gerenciamento de hospedagens e para a busca de acomodações pelos usuários.
 
 ## Integrantes
 
-* [Nome completo do aluno 1](docs/atas/aluno1.md)
-* [Nome completo do aluno 2](docs/atas/aluno2.md)
-* [Nome completo do aluno 3](docs/atas/aluno3.md)
-* [Nome completo do aluno 4](docs/atas/aluno4.md)
-* [Nome completo do aluno 5](docs/atas/aluno5.md)
-* [Nome completo do aluno 6](docs/atas/aluno6.md)
+* Gabriel Eger
+* Luanna Gyovana Rodrigues da Silva
+* Lucas Dias de Melo
+* Maria Eduarda Borges
+* Matheus Fernandes da Silva Otoni
+* Nico Rocha da Costa
 
 ## Orientador
 
-* Nome completo do professor 1
+* Kleber Jacques Ferreira de Souza
 
 # Planejamento
 
