@@ -72,25 +72,29 @@ Esta tabela é a referência única de planejamento semanal do projeto, usada po
 
 # 1. Introdução e Contexto
 
-[Esta seção introduz o contexto de negócios e define os limites do problema.]
+O mercado de hospedagens tem passado por um processo crescente de digitalização, impulsionado pela necessidade de facilitar a comunicação entre hóspedes e proprietários de acomodações. Apesar da existência de grandes plataformas no setor, muitos pequenos estabelecimentos ainda dependem de processos manuais para controlar disponibilidade, reservas e informações dos clientes, o que pode gerar erros, retrabalho e dificuldades de gerenciamento.
+
+Nesse contexto, o projeto propõe o desenvolvimento de uma plataforma de reserva de hospedagens que permita centralizar o gerenciamento de acomodações e reservas em um único ambiente. A solução busca oferecer uma experiência simples e organizada para usuários que desejam encontrar hospedagens e para proprietários que necessitam administrar suas acomodações de forma eficiente.
 
 ## 1.1. Problema, Objetivos e Justificativa
 
 * **O Problema**:
-  [Descreva a dor específica do mercado que gerou a necessidade deste sistema. Não fale sobre as soluções tecnológicas aqui; foque na atividade humana ou do negócio que está sofrendo a ineficiência.]
-  
-  *Exemplo de Orientação:* Para uma plataforma de logística urbana, o problema reside na latência de roteamento de pacotes pequenos e na falta de visibilidade em tempo real para os destinatários.
+Pequenos proprietários de hospedagens frequentemente realizam o controle de reservas por meio de planilhas, anotações manuais ou aplicativos de mensagens. Essa prática dificulta o acompanhamento da disponibilidade das acomodações, aumenta o risco de reservas duplicadas e torna o gerenciamento das informações mais suscetível a erros.
+
+Além disso, os hóspedes nem sempre possuem acesso a informações atualizadas sobre disponibilidade e histórico de reservas, o que pode gerar insegurança e dificuldades durante o processo de contratação da hospedagem.
 
 * **Objetivo Geral**:
-  [O objetivo geral deve começar com um verbo no infinitivo (ex: Desenvolver, Implementar, Criar) e refletir a solução global do problema.]
+  Desenvolver uma plataforma de reserva de hospedagens que permita o gerenciamento centralizado de acomodações e reservas, facilitando a interação entre hóspedes e proprietários.
 
 * **Objetivos Críticos Específicos (Mínimo de 3)**:
-  1. [Objetivo técnico focado em interoperabilidade/API distribuída]
-  2. [Objetivo operacional focado na experiência web ou móvel]
-  3. [Objetivo de infraestrutura focado em tolerância a falhas ou performance]
+  1. Implementar serviços independentes para gerenciamento de usuários, hospedagens e reservas, garantindo integração e comunicação eficiente entre os componentes do sistema.
+  2. Disponibilizar interfaces web e móvel que permitam aos usuários consultar hospedagens, realizar reservas e acompanhar suas solicitações de forma simples e intuitiva.
+  3. Garantir desempenho e disponibilidade adequados da plataforma por meio de uma arquitetura capaz de suportar múltiplas requisições simultâneas e minimizar indisponibilidades dos serviços.
 
 * **Justificativa**:
-  [Por que este projeto é relevante sob o ponto de vista prático, social, ambiental, ou de otimização de TI? Use números, estatísticas ou justificativas de mercado.]
+O setor de turismo e hospedagem tem apresentado crescimento contínuo nos últimos anos, aumentando a demanda por soluções digitais que facilitem a gestão de acomodações e reservas. Entretanto, muitos pequenos estabelecimentos ainda não possuem sistemas próprios para controlar suas operações, dependendo de processos manuais que reduzem a eficiência e aumentam a probabilidade de erros.
+
+A criação de uma plataforma centralizada contribui para a organização das informações, melhora a experiência dos usuários e reduz problemas relacionados ao gerenciamento de reservas. Além disso, o projeto possibilita a aplicação prática de conceitos de integração de serviços, escalabilidade e desenvolvimento de sistemas distribuídos, alinhando-se aos objetivos acadêmicos da disciplina e às necessidades atuais do mercado.
 
 ---
 
