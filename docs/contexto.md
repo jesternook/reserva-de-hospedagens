@@ -64,7 +64,7 @@ Esta tabela é a referência única de planejamento semanal do projeto, usada po
 | **H34a** | `T1.4` | `ATV1.1` | Catálogo de Serviços Web e Acordos de SLA | [Nome do Aluno 1] | `username1` | `⌛ Não Iniciado` | [Seção 3.0](#-catalogo-de-servicos-web) | [ ] |
 | **H35a** | `T1.5` | `ATV1.2` | Diagrama de Componentes Físico e Lógico da Solução | [Nome do Aluno 4] | `username4` | `⌛ Não Iniciado` | [Seção 4.1](#41-diagrama-de-arquitetura) | [ ] |
 | **H35a** | `T1.6` | `ATV1.2` | Definição das Tecnologias Distribuídas e Hospedagem | [Nome do Aluno 5] | `username5` | `⌛ Não Iniciado` | [Seção 4.2](#42-tecnologias-e-hospedagem) | [ ] |
-| **H36a** | `T1.7` | `ATV1.2` | Especificação de Contratos de API (Endpoints/Verbos) | [Nome do Aluno 6] | `username6` | `⌛ Não Iniciado` | [Seção 5.0](#-especificacao-de-contratos-de-apis) | [ ] |
+| **H36a** | `T1.7` | `ATV1.2` | Especificação de Contratos de API (Endpoints/Verbos) | Gabriel Eger | `GabrielEger2` | `✔️ Entregue` | [Seção 5.0](#-especificacao-de-contratos-de-apis) | [x] |
 | **H37a** | `T1.8` | `ATV1.2` | Wireframes do Frontend Web e Fluxograma de Navegação | [Nome do Aluno 3] | `username3` | `⌛ Não Iniciado` | [Seção 6.0](#-projeto-do-frontend-web) | [ ] |
 | **H38a** | `T1.9` | `ATV1.2` | Wireframes do Frontend Móvel e Fluxo de Gestos | [Nome do Aluno 2] | `username2` | `⌛ Não Iniciado` | [Seção 7.0](#-projeto-do-frontend-movel) | [ ] |
 
@@ -209,29 +209,133 @@ Descreva e justifique as escolhas da pilha de desenvolvimento distribuída:
 
 *(Esta seção atende diretamente à rubrica **H36a**)*
 
-[Definição formal dos endpoints chaves de comunicação que servirão para o desenvolvimento na Etapa 2.]
+Definição formal dos endpoints chaves de comunicação que servirão de base para o desenvolvimento da API na Etapa 2. Todos os endpoints seguem o padrão REST sob o prefixo `/api/v1`, trafegam JSON sobre HTTPS e, exceto onde indicado, exigem autenticação via token JWT enviado no cabeçalho `Authorization: Bearer <token>`.
 
-### Endpoint Exemplo 1: Autenticação de Usuários (`/api/v1/auth/login`)
+Convenção de erros: as respostas de erro seguem um formato único em toda a API.
+
+```json
+{
+  "erro": "RESERVA_CONFLITO",
+  "mensagem": "A acomodação já possui reserva confirmada no período informado.",
+  "detalhes": { "hospedagemId": 12, "checkIn": "2026-09-10", "checkOut": "2026-09-14" }
+}
+```
+
+### 5.1. Cadastro de Usuário (`/api/v1/usuarios`) — público
 - **Método**: `POST`
 - **Payload de Requisição**:
   ```json
   {
-    "email": "user@pucminas.br",
-    "password": "hashed_password"
+    "nome": "Ana Souza",
+    "email": "ana.souza@email.com",
+    "senha": "senha_forte_123",
+    "perfil": "HOSPEDE"
   }
+  ```
+  O campo `perfil` aceita `HOSPEDE` ou `PROPRIETARIO`.
+- **Resposta Sucesso (`201 Created`)**:
+  ```json
+  { "id": 42, "nome": "Ana Souza", "email": "ana.souza@email.com", "perfil": "HOSPEDE" }
+  ```
+- **Erros**: `400 Bad Request` (campos inválidos), `409 Conflict` (e-mail já cadastrado).
+
+### 5.2. Autenticação (`/api/v1/auth/login`) — público
+- **Método**: `POST`
+- **Payload de Requisição**:
+  ```json
+  { "email": "ana.souza@email.com", "senha": "senha_forte_123" }
   ```
 - **Resposta Sucesso (`200 OK`)**:
   ```json
   {
     "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
     "expiresIn": 3600,
-    "user": { "id": 123, "nome": "Aluno Exemplar", "funcao": "admin" }
+    "usuario": { "id": 42, "nome": "Ana Souza", "perfil": "HOSPEDE" }
+  }
+  ```
+- **Erros**: `401 Unauthorized` (credenciais inválidas).
+
+### 5.3. Busca de Hospedagens (`/api/v1/hospedagens`) — público
+- **Método**: `GET`
+- **Parâmetros de Query**: `cidade`, `checkIn`, `checkOut`, `hospedes` (quantidade), `precoMax`, `pagina`, `tamanhoPagina`.
+  Exemplo: `/api/v1/hospedagens?cidade=Ouro%20Preto&checkIn=2026-09-10&checkOut=2026-09-14&hospedes=2`
+- **Resposta Sucesso (`200 OK`)**:
+  ```json
+  {
+    "pagina": 1,
+    "totalPaginas": 3,
+    "itens": [
+      {
+        "id": 12,
+        "titulo": "Chalé Vista da Serra",
+        "cidade": "Ouro Preto",
+        "capacidade": 4,
+        "precoPorNoite": 250.00,
+        "avaliacaoMedia": 4.7
+      }
+    ]
   }
   ```
 
-### Endpoint Exemplo 2: Recuperação de Dados do Usuário (`/api/v1/users/{id}`)
+### 5.4. Cadastro de Hospedagem (`/api/v1/hospedagens`) — requer perfil `PROPRIETARIO`
+- **Método**: `POST`
+- **Payload de Requisição**:
+  ```json
+  {
+    "titulo": "Chalé Vista da Serra",
+    "descricao": "Chalé para 4 pessoas com vista para a serra.",
+    "cidade": "Ouro Preto",
+    "endereco": "Estrada da Serra, km 3",
+    "capacidade": 4,
+    "precoPorNoite": 250.00
+  }
+  ```
+- **Resposta Sucesso (`201 Created`)**: objeto da hospedagem criada, incluindo `id` e `proprietarioId` (extraído do token).
+- **Erros**: `400 Bad Request`, `401 Unauthorized`, `403 Forbidden` (usuário sem perfil de proprietário).
+- **Operações complementares**: `GET /api/v1/hospedagens/{id}` (detalhe, público), `PUT /api/v1/hospedagens/{id}` e `DELETE /api/v1/hospedagens/{id}` (restritas ao proprietário do anúncio).
+
+### 5.5. Consulta de Disponibilidade (`/api/v1/hospedagens/{id}/disponibilidade`) — público
 - **Método**: `GET`
-- ...
+- **Parâmetros de Query**: `inicio`, `fim` (intervalo de datas a consultar).
+- **Resposta Sucesso (`200 OK`)**:
+  ```json
+  {
+    "hospedagemId": 12,
+    "periodosIndisponiveis": [
+      { "checkIn": "2026-09-05", "checkOut": "2026-09-08" }
+    ]
+  }
+  ```
+
+### 5.6. Criação de Reserva (`/api/v1/reservas`) — requer autenticação
+- **Método**: `POST`
+- **Payload de Requisição**:
+  ```json
+  {
+    "hospedagemId": 12,
+    "checkIn": "2026-09-10",
+    "checkOut": "2026-09-14",
+    "quantidadeHospedes": 2
+  }
+  ```
+- **Resposta Sucesso (`201 Created`)**:
+  ```json
+  {
+    "id": 301,
+    "hospedagemId": 12,
+    "hospedeId": 42,
+    "checkIn": "2026-09-10",
+    "checkOut": "2026-09-14",
+    "valorTotal": 1000.00,
+    "status": "CONFIRMADA"
+  }
+  ```
+- **Erros**: `409 Conflict` (`RESERVA_CONFLITO` — período já reservado; a verificação de sobreposição de datas é feita de forma transacional no banco para impedir reservas duplicadas), `400 Bad Request` (datas inválidas ou capacidade excedida).
+
+### 5.7. Acompanhamento e Cancelamento de Reservas
+- **`GET /api/v1/reservas`** — lista as reservas do usuário autenticado (hóspede vê suas reservas; proprietário vê as reservas de suas hospedagens). Suporta filtro `status` (`CONFIRMADA`, `CANCELADA`, `CONCLUIDA`).
+- **`GET /api/v1/reservas/{id}`** — detalhe de uma reserva; acessível apenas ao hóspede da reserva ou ao proprietário da hospedagem (`403 Forbidden` caso contrário).
+- **`DELETE /api/v1/reservas/{id}`** — cancela a reserva (soft delete: o registro passa ao status `CANCELADA` e o período volta a ficar disponível). Resposta `200 OK` com o objeto atualizado; `409 Conflict` se a reserva já estiver concluída.
 
 ---
 
