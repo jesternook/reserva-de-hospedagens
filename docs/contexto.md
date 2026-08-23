@@ -197,10 +197,10 @@ graph TD
 
 Descreva e justifique as escolhas da pilha de desenvolvimento distribuída:
 
-* **Backend / API**: [Ex: Node.js (TypeScript) ou .NET 8 (C#) ou Spring Boot (Java)]. *Justificativa técnica baseada em performance concorrente.*
-* **Frontend Web**: [Ex: React ou Angular]. *Justificativa com foco no dinamismo e Single Page Application.*
-* **Frontend Móvel**: [Ex: React Native via Expo]. *Enquadramento das características nativas necessárias (câmera, sensores, offline).*
-* **Banco de Dados**: [Ex: PostgreSQL e Redis]. *Papel de persistência relacional ácida e cache em memória distributed.*
+* **Backend / API**: O backend será desenvolvido em ASP.NET Core com C#. Ele será responsável pelas principais regras do sistema, como gerenciamento de usuários, hospedagens, disponibilidade e reservas, além da comunicação com o banco de dados. Essa tecnologia foi escolhida por oferecer bom desempenho e recursos que facilitam a criação de APIs REST e aplicações distribuídas.
+* **Frontend Web**: A versão web será desenvolvida com React. O React facilita a criação de interfaces dinâmicas e a organização da aplicação em componentes reutilizáveis.
+* **Frontend Móvel**: O aplicativo para dispositivos móveis será desenvolvido com React Native. Dessa forma, será possível criar versões para Android e iOS utilizando praticamente a mesma base de código, facilitando o desenvolvimento e a manutenção. 
+* **Banco de Dados**: O SQL Server será utilizado para armazenar as informações da aplicação, como usuários, hospedagens, disponibilidade e reservas. A tecnologia foi escolhida por oferecer suporte a transações, integridade dos dados e controle de concorrência, características importantes para evitar inconsistências, como reservas duplicadas para uma mesma acomodação e período. Além disso, possui boa integração com aplicações desenvolvidas em C# e ASP.NET Core, facilitando o desenvolvimento e o acesso aos dados.
 * **Hospedagem em Nuvem**: [Ex: AWS para API e Banco de Dados, Vercel para interface Web, e Expo Go / APK para Mobile].
 
 ---
