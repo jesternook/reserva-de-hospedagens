@@ -98,15 +98,15 @@ O setor de turismo e hospedagem tem apresentado crescimento contínuo nos últim
 
 [As personas e stakeholders ajudam a desenhar as interfaces de usuário da aplicação distribuída (Web e Mobile).]
 
-### Persona 1: [Nome Fictício]
-- **Perfil e Atitude**: [Idade, profissão, nível de familiaridade com tecnologia e ferramentas móveis/web]
-- **Frustração com o Modelo Atual**: [O que o irrita no problema que estamos resolvendo?]
-- **Como a Solução o Ajuda**: [Qual software/aplicativo ele usará e qual o valor que extrai de maneira direta]
+### Persona 1: Carlos Eduardo (Proprietário de Pousada / Anfitrião)
+- **Perfil e Atitude**: 48 anos, proprietário de uma pousada familiar no interior. Possui familiaridade moderada com tecnologia; utiliza rotineiramente WhatsApp e planilhas básicas no computador, mas busca ferramentas práticas que não exijam conhecimento técnico avançado.
+- **Frustração com o Modelo Atual**: Perde muito tempo respondendo mensagens repetitivas sobre disponibilidade, já enfrentou episódios de overbooking (dupla reserva) por esquecer de atualizar planilhas manuais e sofre com a desorganização de comprovantes de pagamento dispersos no WhatsApp.]
+- **Como a Solução o Ajuda**: Utiliza o painel Web (Front-end) no computador e o aplicativo Mobile para cadastrar acomodações, bloquear datas em tempo real, aprovar/gerenciar reservas e visualizar relatórios de ocupação de forma centralizada e sem conflito de dados.
 
-### Persona 2: [Nome Fictício]
-- **Perfil e Atitude**: [Ex: Gerente de Operações, Motorista parceiro, etc.]
-- **Frustração**: ...
-- **Como a Solução o Ajuda**: ...
+### Persona 2: Mariana Souza (Hóspede / Viajante)
+- **Perfil e Atitude**: 27 anos, analista de marketing, viaja com frequência a lazer e a trabalho. Altamente conectada, realiza praticamente todas as suas compras e agendamentos pelo smartphone.
+- **Frustração**: Demora para obter respostas de pequenos anfitriões sobre vagas e preços, falta de transparência nas fotos/regras do local e insegurança quanto à confirmação real da reserva sem um comprovante formal/digital.
+- **Como a Solução o Ajuda**: Utiliza o aplicativo Mobile para pesquisar acomodações com disponibilidade atualizada instantaneamente, efetuar reservas com confirmação automática, consultar histórico e receber notificações em tempo real sobre o status da estadia.
 
 ### Mapa de Interesses dos Stakeholders:
 - **Stakeholders Diretos (Atores principais)**: [Usuários web, usuários móveis]
