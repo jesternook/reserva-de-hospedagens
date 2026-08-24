@@ -109,9 +109,13 @@ O setor de turismo e hospedagem tem apresentado crescimento contínuo nos últim
 - **Como a Solução o Ajuda**: Utiliza o aplicativo Mobile para pesquisar acomodações com disponibilidade atualizada instantaneamente, efetuar reservas com confirmação automática, consultar histórico e receber notificações em tempo real sobre o status da estadia.
 
 ### Mapa de Interesses dos Stakeholders:
-- **Stakeholders Diretos (Atores principais)**: [Usuários web, usuários móveis]
-- **Stakeholders Indiretos (Quem é alterado pelo sistema)**: [Administradores de infraestrutura, fornecedores]
-
+| Categoria | Stakeholder | Papel e Interesses no Sistema |
+| --- | --- | --- |
+| **Diretos (Atores Principais)** | Proprietários / Anfitriões | Cadastrar e gerenciar acomodações, precificação, calendário de disponibilidade e acompanhar faturamento/ocupação. |
+|  | Hóspedes / Clientes | Buscar hospedagens por filtros (data, local, preço), realizar reservas com confirmação confiável e gerenciar viagens. |
+|  | Administrador da Plataforma | Monitorar a integridade das contas e gerenciar acessos no painel administrativo. |
+| **Indiretos (Impactados pelo Sistema)** | Equipe de Infraestrutura / DevOps | Garantir a escalabilidade, resiliência, tolerância a falhas e comunicação assíncrona/síncrona entre os microsserviços. |
+|  | Funcionários da Hospedagem | Equipes de limpeza e recepção que dependem do calendário atualizado para preparar os quartos a tempo. |
 ---
 
 # 2. Especificações do Projeto
