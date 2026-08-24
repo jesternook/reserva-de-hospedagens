@@ -122,21 +122,31 @@ O setor de turismo e hospedagem tem apresentado crescimento contínuo nos últim
 
 ## 2.1. Requisitos Funcionais e Não Funcionais
 
-### Requisitos Funcionais (RF)
+### 2.1. Requisitos Funcionais (RF)
 
 | ID | Descrição do Requisito | Canal Prático (Onde ocorre?) | Prioridade | Rubrica Associada |
-| :---: | :--- | :---: | :---: | :---: |
-| `RF-101` | [Ex: Permitir que o gestor despache uma frota de entregadores] | Web | Alta | `H37a` |
-| `RF-102` | [Ex: Permitir que o entregador de campo aceite a corrida] | Móvel | Alta | `H38a` |
-| `RF-103` | [Ex: Expor serviços de geolocalização sincronizados] | API / Backend | Alta | `H36a` |
+| :--- | :--- | :--- | :--- | :--- |
+| **RF-101** | Permitir o cadastro, autenticação e gerenciamento de perfis de usuários (Proprietário e Hóspede) com emissão de token seguro. | Web / Móvel | Alta | **H36a** (Serviço de Autenticação/API) |
+| **RF-102** | Permitir que o proprietário cadastre, edite e desative acomodações (fotos, descrição, capacidade e diária). | Web | Alta | **H37a** (Gestão do Anfitrião Web) |
+| **RF-103** | Permitir que o hóspede consulte e filtre acomodações por período de estadia, localização e quantidade de pessoas. | Móvel | Alta | **H38a** (Experiência do Hóspede Mobile) |
+| **RF-104** | Permitir que o hóspede selecione datas disponíveis e realize a solicitação de reserva de uma acomodação. | Móvel | Alta | **H38a** (Fluxo de Reserva Mobile) |
+| **RF-105** | Permitir que o proprietário visualize o calendário de ocupação e gerencie/aprove as reservas recebidas. | Web | Média | **H37a** (Painel de Controle Web) |
+| **RF-106** | Validar conflitos de datas em tempo real e bloquear concorrência para impedir reservas duplicadas. | API / Backend | Alta | **H36a** (Consistência e Concorrência Distribuída) |
+| **RF-107** | Notificar hóspede e proprietário sobre alterações de status da reserva (confirmação, cancelamento ou pendência). | Móvel / Web | Média | **H36a** (Serviço Distribuído de Mensageria/Notificações) |
+| **RF-108** | Exibir histórico de viagens/reservas para o hóspede e relatórios consolidados de ocupação para o proprietário. | Web / Móvel | Baixa | **H37a** (Relatórios Web) / **H38a** (Histórico Mobile) |
 
-### Requisitos Não Funcionais (RNF)
+---
 
-| ID | Descrição do Requisito Técnico | Categoria | Prioridade | Rubrica Associada |
-| :---: | :--- | :---: | :---: | :---: |
-| `RNF-201` | [Ex: Sincronização offline-first das corridas no cliente móvel] | Disponibilidade | Alta | `H38a`, `H35a` |
-| `RNF-202` | [Ex: Tempo de resposta para requisições de leitura menor que 1.5s] | Desempenho | Alta | `H36a`, `H35a` |
+### 2.2. Requisitos Não Funcionais (RNF)
 
+| ID | Descrição do Requisito | Canal Prático (Onde ocorre?) | Prioridade | Rubrica Associada |
+| :--- | :--- | :--- | :--- | :--- |
+| **RNF-101** | O back-end deve ser estruturado em serviços desacoplados (Usuários, Hospedagens e Reservas) com comunicação síncrona/assíncrona. | API / Backend | Alta | **H36a** (Arquitetura de Sistemas Distribuídos) |
+| **RNF-102** | O sistema deve garantir isolamento transacional e consistência de dados em requisições de reserva concorrentes. | API / Backend | Alta | **H36a** (Tratamento de Concorrência e Transações) |
+| **RNF-104** | A indisponibilidade de serviços secundários (ex.: serviço de notificações) não deve interromper o fluxo central de reservas. | API / Backend | Alta | **H36a** (Tolerância a Falhas e Resiliência) |
+| **RNF-105** | A comunicação entre clientes (Web/Mobile) e serviços deve ser protegida com HTTPS e autenticação stateless (JWT). | API / Backend | Alta | **H36a** (Segurança em Ambientes Distribuídos) |
+| **RNF-106** | A interface de usuário Web deve ser responsiva e adaptável aos principais navegadores modernos. | Web | Média | **H37a** (Design Responsivo e Usabilidade Web) |
+| **RNF-107** | A interface móvel deve ser intuitiva, leve e compatível com as diretrizes de design mobile (Android/iOS). | Móvel | Alta | **H38a** (Usabilidade e Diretrizes Mobile) |
 ---
 
 # 3. Catálogo de Serviços Web
