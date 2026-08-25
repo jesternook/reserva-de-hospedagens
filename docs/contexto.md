@@ -151,17 +151,17 @@ O setor de turismo e hospedagem tem apresentado crescimento contínuo nos últim
 
 # 3. Catálogo de Serviços Web
 
-*(Esta seção atende diretamente à rubrica **H34a**)*
 
-[Análise técnica de como a lógica de TI será gerenciada. No contexto de Aplicações Distribuídas, descreva quais serviços do sistema são executados como processos independentes ou acoplados].
-
-Use a tabela abaixo para mapear a Gestão de Serviços de TI que o grupo irá disponibilizar:
+Abaixo se encontra os serviços web que serão fornecidos pela aplicação de reserva de hospedagens, em conjunto com especificações pertinentes para a gestão dos serviços:
 
 | Serviço de TI | Canal de Comunicação | Nível de Serviço (SLA) Esperado | Mecanismo de Monitoração | Responsável |
 | :--- | :---: | :---: | :--- | :---: |
-| **Serviço de Autenticação Centralizado (Identity)** | JSON / HTTPS | 99.9% de uptime / Up em < 2s pós queda | LOGs de Auditoria / Middleware de telemetria | [Nome do Aluno] |
-| **Serviço de Processamento de Pagamento** | Mensageria / AMQP | Processamento em no máximo 10 segundos | Fila Morta (Dead Letter Queues) | [Nome do Aluno] |
-| **Serviço de Geolocalização em Tempo Real** | WebSockets | Latência máxima de sincronismo < 300ms | Heartbeats a cada 5 segundos | [Nome do Aluno] |
+| **Serviço de Autenticação e Usuários** | HTTPS / REST (JSON) | 99.9% de uptime / Latência máxima de sincronismo < 300ms | Logs de autenticação JWT | [Nome do Aluno] |
+| **Serviço de Reservas** | HTTPS / REST (JSON) | 99.9% de uptime / Latência máxima de sincronismo < 1s | Transações de banco e controle de concorrência | [Nome do Aluno] |
+| **Serviço de Gestão de Hospedagens** | HTTPS / REST (JSON) | 99.0% de uptime / Latência máxima de sincronismo < 500ms | Logs e status de erro HTTP | [Nome do Aluno] |
+| **Serviço de Busca e Disponibilidade de Hospedagens** | HTTPS / REST (JSON) | 99.0% de uptime / Latência máxima de sincronismo < 500ms | Tempo de resposta da busca | [Nome do Aluno] |
+| **Serviço de Avaliações** | HTTPS / REST (JSON) | 95.0% de uptime / Latência máxima de sincronismo < 500ms | Logs e exceptions | [Nome do Aluno] | 
+|**Serviço de Notificações** | HTTPS / REST (JSON) | 95.0% de uptime / Latência máxima de sincronismo < 2s | Logs de envio e leitura | [Nome do Aluno] | 
 
 ---
 
