@@ -130,10 +130,11 @@ O setor de turismo e hospedagem tem apresentado crescimento contínuo nos últim
 | **RF-102** | Permitir que o proprietário cadastre, edite e desative acomodações (fotos, descrição, capacidade e diária). | Web | Alta | **H37a** (Gestão do Anfitrião Web) |
 | **RF-103** | Permitir que o hóspede consulte e filtre acomodações por período de estadia, localização e quantidade de pessoas. | Móvel | Alta | **H38a** (Experiência do Hóspede Mobile) |
 | **RF-104** | Permitir que o hóspede selecione datas disponíveis e realize a solicitação de reserva de uma acomodação. | Móvel | Alta | **H38a** (Fluxo de Reserva Mobile) |
-| **RF-105** | Permitir que o proprietário visualize o calendário de ocupação e gerencie/aprove as reservas recebidas. | Web | Média | **H37a** (Painel de Controle Web) |
+| **RF-105** | Visualizar o calendário de ocupação e gerenciar/cancelar reservas | Web | Média | **H37a** (Painel de Controle Web) |
 | **RF-106** | Validar conflitos de datas em tempo real e bloquear concorrência para impedir reservas duplicadas. | API / Backend | Alta | **H36a** (Consistência e Concorrência Distribuída) |
 | **RF-107** | Notificar hóspede e proprietário sobre alterações de status da reserva (confirmação, cancelamento ou pendência). | Móvel / Web | Média | **H36a** (Serviço Distribuído de Mensageria/Notificações) |
 | **RF-108** | Exibir histórico de viagens/reservas para o hóspede e relatórios consolidados de ocupação para o proprietário. | Web / Móvel | Baixa | **H37a** (Relatórios Web) / **H38a** (Histórico Mobile) |
+| **RF-109** | Permitir que o hóspede registre notas e comentários sobre acomodações em reservas com status CONCLUIDA | Móvel | Média | **H37a** (Relatórios Web) / **H38a** (Histórico Mobile) |
 
 ---
 
