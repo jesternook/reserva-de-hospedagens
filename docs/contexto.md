@@ -216,7 +216,7 @@ Descreva e justifique as escolhas da pilha de desenvolvimento distribuída:
 * **Frontend Web**: A versão web será desenvolvida com React. O React facilita a criação de interfaces dinâmicas e a organização da aplicação em componentes reutilizáveis.
 * **Frontend Móvel**: O aplicativo para dispositivos móveis será desenvolvido com React Native. Dessa forma, será possível criar versões para Android e iOS utilizando praticamente a mesma base de código, facilitando o desenvolvimento e a manutenção. 
 * **Banco de Dados**: O SQL Server será utilizado para armazenar as informações da aplicação, como usuários, hospedagens, disponibilidade e reservas. A tecnologia foi escolhida por oferecer suporte a transações, integridade dos dados e controle de concorrência, características importantes para evitar inconsistências, como reservas duplicadas para uma mesma acomodação e período. Além disso, possui boa integração com aplicações desenvolvidas em C# e ASP.NET Core, facilitando o desenvolvimento e o acesso aos dados.
-* **Hospedagem em Nuvem**: [Ex: AWS para API e Banco de Dados, Vercel para interface Web, e Expo Go / APK para Mobile].
+* **Hospedagem em Nuvem**: Azure App Service para API, Azure SQL Database para Banco de dados, Vercel para Interface Web e APK para Mobile.
 
 ---
 
