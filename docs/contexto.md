@@ -173,6 +173,7 @@ Abaixo se encontra os serviços web que serão fornecidos pela aplicação de re
 ## 4.1. Diagrama de Arquitetura
 
 [Insira aqui o link ou imagem do Diagrama de Componentes que demonstra fisicamente a distribuição do seu sistema. Mostre o fluxo de chamadas entre as interfaces Web e Mobile passando pelo API Gateway/API Backend, e a consequente comunicação com Bancos de Dados e Serviços de mensageria ou serviços externos.]
+<img width="862" height="1238" alt="image" src="https://github.com/user-attachments/assets/f19f4628-1746-4ac1-a78c-e4353e36b70c" />
 
 ```mermaid
 graph TD
