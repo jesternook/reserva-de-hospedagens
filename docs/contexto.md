@@ -61,11 +61,11 @@ Esta tabela é a referência única de planejamento semanal do projeto, usada po
 | **H34a** | `T1.1` | `ATV1.1` | Definição do Problema, Objetivos e Justificativa | [Nome do Aluno 1] | `username1` | `⌛ Não Iniciado` | [Seção 1](#11-problema-objetivos-e-justificativa) | [ ] |
 | **H34a** | `T1.2` | `ATV1.1` | Descrição das Personas e Mapa de Stakeholders | [Nome do Aluno 2] | `username2` | `⌛ Não Iniciado` | [Seção 1.2](#12-personas-e-stakeholders) | [ ] |
 | **H34a** | `T1.3` | `ATV1.1` | Definição de Requisitos Funcionais e Priorização | [Nome do Aluno 3] | `username3` | `⌛ Não Iniciado` | [Seção 2.1](#21-requisitos-funcionais-e-não-funcionais) | [ ] |
-| **H34a** | `T1.4` | `ATV1.1` | Catálogo de Serviços Web e Acordos de SLA | [Nome do Aluno 1] | `username1` | `⌛ Não Iniciado` | [Seção 3.0](#-catalogo-de-servicos-web) | [ ] |
+| **H34a** | `T1.4` | `ATV1.1` | Catálogo de Serviços Web e Acordos de SLA | Nico Rocha da Costa | `jesternook` | `✔️ Entregue` | [Seção 3.0](#-catalogo-de-servicos-web) | [x] |
 | **H35a** | `T1.5` | `ATV1.2` | Diagrama de Componentes Físico e Lógico da Solução | [Nome do Aluno 4] | `username4` | `⌛ Não Iniciado` | [Seção 4.1](#41-diagrama-de-arquitetura) | [ ] |
 | **H35a** | `T1.6` | `ATV1.2` | Definição das Tecnologias Distribuídas e Hospedagem | [Nome do Aluno 5] | `username5` | `⌛ Não Iniciado` | [Seção 4.2](#42-tecnologias-e-hospedagem) | [ ] |
 | **H36a** | `T1.7` | `ATV1.2` | Especificação de Contratos de API (Endpoints/Verbos) | Gabriel Eger | `GabrielEger2` | `✔️ Entregue` | [Seção 5.0](#-especificacao-de-contratos-de-apis) | [x] |
-| **H37a** | `T1.8` | `ATV1.2` | Wireframes do Frontend Web e Fluxograma de Navegação | [Nome do Aluno 3] | `username3` | `⌛ Não Iniciado` | [Seção 6.0](#-projeto-do-frontend-web) | [ ] |
+| **H37a** | `T1.8` | `ATV1.2` | Wireframes do Frontend Web e Fluxograma de Navegação | Nico Rocha da Costa | `jesternook` | `✔️ Entregue` | [Seção 6.0](#-projeto-do-frontend-web) | [x] |
 | **H38a** | `T1.9` | `ATV1.2` | Wireframes do Frontend Móvel e Fluxo de Gestos | [Nome do Aluno 2] | `username2` | `⌛ Não Iniciado` | [Seção 7.0](#-projeto-do-frontend-movel) | [ ] |
 
 ---
@@ -355,18 +355,97 @@ Convenção de erros: as respostas de erro seguem um formato único em toda a AP
 
 # 6. Projeto do Frontend Web
 
-*(Esta seção atende diretamente à rubrica **H37a**)*
-
-[Aqui o grupo deve descrever as interações que o usuário do canal Web executará de forma responsiva.]
-
 ### 6.1. Relação de Telas do Sistema Web:
-- **Tela 1: Dashboard Administrativo**: [Descreva que informações e gráficos estarão expostos na console]
-- **Tela 2: Cadastro de Entidades**: ...
+- **Telas de Autenticação (Login e Cadastro)**: Formulários de acesso para hóspedes e proprietários, em que o usuário preenche os campos solicitados para autenticar sua identidade.
+
+- **Telas de Catálogo e Busca de hospedagens**: Listagem de hospedagens, contendo filtros ajustáveis de data, preço, localização, hóspedes, etc, para o usuário controlar seus resultados.
+
+- **Telas de Hospedagem e Solicitação de reserva**: Detalhamento com fotos e informações sobre as acomodações, preço, disponibilidade da hospedagem anunciada, botão para realizar reserva e confirmação na página de processamento após revisão das informações da reserva e do hóspede.
+
+- **Telas de Gestão de hospedagens**: Aba de gestão das hospedagens, contendo a listagem de hospedagens e onde o proprietário administra seus anúncios, incluindo a criação, edição e exclusão de hospedagens, assim como mudança de status (publicado ou pausado). Hospedagens possuem botão de gerenciar datas, levando para um modal no qual o proprietário  bloqueia ou libera datas disponíveis para reserva (reagindo de acordo com o estado do período de datas selecionado). 
+
+- **Telas de Reservas (Hóspede e Proprietário)**: Listagem das reservas feitas, contendo status e outras informações principais resumidas, e botão para redirecionar para a página da reserva em mais detalhes, onde é possível alterar ou cancelar a reserva (Hóspede). Na aba de reservas recebidas (Proprietário) também apresenta a listagem de reservas, com botão de redirecionamento para a página de reserva, onde o proprietário pode cancelar a reserva. 
+
+- **Telas de Notificações e Avaliações**: Listagem de alertas recebidos referentes a reservas (Hóspede e Proprietário). Avaliação por meio de formulário para hóspede registrar nota/comentário de experiência da estadia, acessado por botão em página de listagem de reservas. Aba de avaliações de hóspedes com listagem de notas/comentários referentes às hospedagens, acessado pelo painel do proprietário.
+
+
 
 ### 6.2. Wireframes Web:
-[Insira aqui os esboços que demonstram visualmente os layouts desktop, explicando onde haverá consumo assíncrono das APIs mapeadas]
 
----
+**1. Autenticação** 
+  * Página de login
+  ![alt text](img/wireframe-web/Login.png)
+  <small>*Consome o endpoint `POST /api/v1/auth/login`*</small>
+  
+  * Página de cadastro (Hóspede e Proprietário)
+  ![alt text](img/wireframe-web/Cadastro.png)
+  ![alt text](<img/wireframe-web/Cadastro - Hospede.png>)
+  ![alt text](<img/wireframe-web/Cadastro - Proprietário.png>)
+  <small>*Consome o endpoint `POST /api/v1/usuarios`*</small>
+
+**2. Catálogo e Busca de Hospedagens**
+  * Páginas inicial (home) e resultado de busca
+  ![alt text](<img/wireframe-web/Home - Busca de acomodações.png>)
+  ![alt text](<img/wireframe-web/Resultado busca.png>)
+   <small>*Consome o endpoint `GET /api/v1/hospedagens`*</small>
+
+**3. Hospedagem e Solicitação de reserva**
+  * Página de hospedagem
+  ![alt text](img/wireframe-web/Hospedagem.png)
+  <small>*Consome os endpoints `GET /api/v1/hospedagens/{id}/disponibilidade` e `GET /api/v1/hospedagens/{id}/avaliacoes`*</small>
+
+  * Página de processamento de reserva
+  ![alt text](<img/wireframe-web/Realizar reserva.png>)
+  <small>*Consome o endpoint `POST /api/v1/reservas`*</small>
+
+**4. Gestão de hospedagens (Proprietário)**
+  * Página de minhas hospedagens 
+  ![alt text](<img/wireframe-web/Gestão de hospedagens (minhas hospedagens) - Proprietário.png>)
+  <small>*Consome o endpoint `GET /api/v1/hospedagens/meus-anuncios`*</small>
+  
+  * Páginas de criação, edição e exclusão de hospedagem (Proprietário)
+  ![alt text](<img/wireframe-web/Cadastro de hospedagem - Proprietário.png>)
+  ![alt text](<img/wireframe-web/Edição de hospedagem - Proprietário.png>)
+  ![alt text](<img/wireframe-web/Excluir hospedagem - Proprietário.png>)
+  <small>*Consome os endpoints `POST`, `PUT` e `DELETE /api/v1/hospedagens/{id}`*</small>
+
+  * Página de gerenciar datas de hospedagem
+  ![alt text](<img/wireframe-web/Gerenciar datas de hospedagem - Proprietário.png>)
+  <small>*Consome os endpoints `GET /api/v1/hospedagens/{id}/disponibilidade` e `POST`, `DELETE /api/v1/hospedagens/{id}/disponibilidade/{bloqueioId}`*</small>
+
+**5. Reservas (Hóspede e Proprietário)** 
+  * Páginas de listagem de reservas e detalhes da reserva (Hóspede)
+  ![alt text](<img/wireframe-web/Painel de reservas - Hóspede.png>)
+  ![alt text](<img/wireframe-web/Reserva - Hospede.png>)  
+    <small>*Consome os endpoints `GET /api/v1/reservas` e `GET /api/v1/reservas/{id}`*</small>
+
+
+  * Página de alteração da reserva (Hóspede)
+  ![alt text](<img/wireframe-web/Alterar reserva.png>)
+  <small>*Consome o endpoint `PUT /api/v1/reservas/{id}`*</small>
+
+
+  * Páginas de listagem de reservas e detalhes da reserva (Proprietário)
+  ![alt text](<img/wireframe-web/Gestão de hospedagens (reservas recebidas) - Proprietário.png>)
+  ![alt text](<img/wireframe-web/Reserva - Hospede.png>)
+  <small>*Consome os endpoints `GET /api/v1/reservas` e `GET /api/v1/reservas/{id}`*</small>
+
+  * Página de cancelamento da reserva (Hóspede e Proprietário)
+  ![alt text](<img/wireframe-web/Cancelar reserva - Ambos perfis.png>)
+  <small>*Consome o endpoint `DELETE /api/v1/reservas/{id}`*</small>
+
+**6. Notificações e Avaliações**
+  * Página/dropdown de notificações 
+    ![alt text](img/wireframe-web/Notificações.png) 
+    <small>*Consome o endpoint `GET /api/v1/notificacoes`*</small>
+
+  * Página de avaliar estadia (Hóspede)
+    ![alt text](<img/wireframe-web/Avaliar estadia - Hospede.png>)
+    <small>*Consome o endpoint `POST /api/v1/avaliacoes`*</small>
+
+  * Página de avaliações (Proprietário)
+     ![alt text](<img/wireframe-web/Gestão de hospedagens (avaliações dos hospedes) - Proprietário.png>)
+     <small>*Consome o endpoint `GET /api/v1/avaliacoes`*</small>
 
 # 7. Projeto do Frontend Móvel
 
