@@ -191,6 +191,23 @@ Descreva e justifique as escolhas da pilha de desenvolvimento distribuída:
 
 Definição formal dos endpoints chaves de comunicação que servirão de base para o desenvolvimento da API na Etapa 2. Todos os endpoints seguem o padrão REST sob o prefixo `/api/v1`, trafegam JSON sobre HTTPS e, exceto onde indicado, exigem autenticação via token JWT enviado no cabeçalho `Authorization: Bearer <token>`.
 
+### Visão Geral dos Endpoints
+
+| Método | Endpoint | Descrição | Acesso | Detalhes |
+| :---: | :--- | :--- | :--- | :---: |
+| `POST` | `/api/v1/usuarios` | Cadastro de usuário (hóspede ou proprietário) | Público | [5.1](#51-cadastro-de-usuário-apiv1usuarios--público) |
+| `POST` | `/api/v1/auth/login` | Autenticação e emissão de token JWT | Público | [5.2](#52-autenticação-apiv1authlogin--público) |
+| `GET` | `/api/v1/hospedagens` | Busca de hospedagens com filtros e paginação | Público | [5.3](#53-busca-de-hospedagens-apiv1hospedagens--público) |
+| `GET` | `/api/v1/hospedagens/{id}` | Detalhe de uma hospedagem | Público | [5.4](#54-cadastro-de-hospedagem-apiv1hospedagens--requer-perfil-proprietario) |
+| `POST` | `/api/v1/hospedagens` | Cadastro de hospedagem | Proprietário | [5.4](#54-cadastro-de-hospedagem-apiv1hospedagens--requer-perfil-proprietario) |
+| `PUT` | `/api/v1/hospedagens/{id}` | Atualização de hospedagem | Proprietário (dono) | [5.4](#54-cadastro-de-hospedagem-apiv1hospedagens--requer-perfil-proprietario) |
+| `DELETE` | `/api/v1/hospedagens/{id}` | Exclusão de hospedagem | Proprietário (dono) | [5.4](#54-cadastro-de-hospedagem-apiv1hospedagens--requer-perfil-proprietario) |
+| `GET` | `/api/v1/hospedagens/{id}/disponibilidade` | Consulta de períodos indisponíveis | Público | [5.5](#55-consulta-de-disponibilidade-apiv1hospedagensiddisponibilidade--público) |
+| `POST` | `/api/v1/reservas` | Criação de reserva | Autenticado | [5.6](#56-criação-de-reserva-apiv1reservas--requer-autenticação) |
+| `GET` | `/api/v1/reservas` | Listagem das reservas do usuário | Autenticado | [5.7](#57-acompanhamento-e-cancelamento-de-reservas) |
+| `GET` | `/api/v1/reservas/{id}` | Detalhe de uma reserva | Hóspede ou proprietário envolvido | [5.7](#57-acompanhamento-e-cancelamento-de-reservas) |
+| `DELETE` | `/api/v1/reservas/{id}` | Cancelamento de reserva (soft delete) | Hóspede ou proprietário envolvido | [5.7](#57-acompanhamento-e-cancelamento-de-reservas) |
+
 Convenção de erros: as respostas de erro seguem um formato único em toda a API.
 
 ```json
