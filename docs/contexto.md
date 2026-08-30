@@ -66,7 +66,7 @@ Esta tabela é a referência única de planejamento semanal do projeto, usada po
 | **H35a** | `T1.6` | `ATV1.2` | Definição das Tecnologias Distribuídas e Hospedagem | [Nome do Aluno 5] | `username5` | `⌛ Não Iniciado` | [Seção 4.2](#42-tecnologias-e-hospedagem) | [ ] |
 | **H36a** | `T1.7` | `ATV1.2` | Especificação de Contratos de API (Endpoints/Verbos) | Gabriel Eger | `GabrielEger2` | `✔️ Entregue` | [Seção 5.0](#-especificacao-de-contratos-de-apis) | [x] |
 | **H37a** | `T1.8` | `ATV1.2` | Wireframes do Frontend Web e Fluxograma de Navegação | Nico Rocha da Costa | `jesternook` | `✔️ Entregue` | [Seção 6.0](#-projeto-do-frontend-web) | [x] |
-| **H38a** | `T1.9` | `ATV1.2` | Wireframes do Frontend Móvel e Fluxo de Gestos | [Nome do Aluno 2] | `username2` | `⌛ Não Iniciado` | [Seção 7.0](#-projeto-do-frontend-movel) | [ ] |
+| **H38a** | `T1.9` | `ATV1.2` | Wireframes do Frontend Móvel e Fluxo de Gestos | Gabriel Eger | `GabrielEger2` | `✔️ Entregue` | [Seção 7.0](#-projeto-do-frontend-movel) | [x] |
 
 ---
 
@@ -434,14 +434,84 @@ Convenção de erros: as respostas de erro seguem um formato único em toda a AP
 
 *(Esta seção atende diretamente à rubrica **H38a**)*
 
-[Aqui deve ser demonstrada a preocupação espacial e gestual exclusiva do ecossistema móvel.]
+O aplicativo móvel (React Native, Android e iOS) cobre as mesmas funcionalidades do canal Web, reorganizadas para uso em uma mão e em telas pequenas. A estrutura principal de navegação é uma **barra de guias inferior (bottom tabs)** — padrão nativo das duas plataformas e posicionada na zona de alcance do polegar — com quatro guias: **Explorar**, **Reservas**, **Alertas** e **Perfil**. Para usuários com perfil de proprietário, a guia de gestão de anúncios substitui a de alertas (que passa a ser acessada pelo Perfil). Fluxos secundários abrem como telas empilhadas (stack navigation, com retorno por botão "←" ou gesto de voltar) ou como **bottom sheets** (painéis que sobem do rodapé e fecham ao arrastar para baixo), reservando modais de tela cheia apenas para fluxos críticos como a confirmação de reserva.
 
 ### 7.1. Fluxograma de Navegação (Navegabilidade):
-- **Tela 1: Tela de Entrada e Login**: [Explique o formulário nativo]
-- **Tela 2: Tela Principal com Mapa / Listagem Interativa**: ...
+
+```mermaid
+graph TD
+    Login[Login / Cadastro] -->|autenticação JWT| Tabs
+
+    subgraph Tabs [Barra de Guias Inferior]
+        Explorar[Explorar - busca]
+        Reservas[Minhas Reservas]
+        Alertas[Notificações]
+        Perfil[Perfil]
+    end
+
+    Explorar -->|bottom sheet| Filtros[Filtros de busca]
+    Explorar -->|toque no cartão| Detalhe[Detalhe da Hospedagem]
+    Detalhe -->|botão fixo Reservar| Confirmar[Confirmar Reserva]
+    Confirmar -->|POST reserva| Reservas
+    Reservas -->|toque no cartão| DetReserva[Detalhe da Reserva]
+    Reservas -->|swipe no cartão| Cancelar[Cancelar Reserva]
+    Perfil -->|perfil proprietário| Gestao[Gestão de Hospedagens]
+    Gestao --> CadHosp[Criar / Editar Anúncio]
+    Gestao --> Datas[Gerenciar Datas - calendário]
+    Alertas -->|toque| DetReserva
+```
+
+- **Tela de Entrada e Login**: formulário nativo com teclado contextual (tipo e-mail no campo de e-mail), alternância de visibilidade da senha e acesso ao cadastro de hóspede ou proprietário. Após o login, o token JWT é armazenado com segurança no dispositivo (Keychain/Keystore), mantendo a sessão entre aberturas do aplicativo.
+- **Explorar (guia inicial)**: barra de busca no topo, chips de filtro rápidos (datas, hóspedes, preço) e listagem em cartões com rolagem infinita (a paginação da API é consumida conforme o usuário desce a lista). O botão "Filtros" abre um bottom sheet, evitando a troca de tela para um ajuste rápido.
+- **Detalhe da Hospedagem**: galeria de fotos com gesto de deslizar horizontal, calendário de disponibilidade e barra inferior fixa (sticky) com preço e botão "Reservar" — a ação principal permanece sempre visível durante a rolagem.
+- **Confirmar Reserva**: tela empilhada de revisão (datas, hóspedes, preço total) com botão de confirmação no rodapé, na zona de alcance do polegar.
+- **Minhas Reservas**: abas de status (próximas, concluídas, canceladas), atualização por gesto de puxar para baixo (pull-to-refresh) e cancelamento por gesto de deslizar o cartão para a esquerda (swipe), com confirmação antes de efetivar.
+- **Gestão de Hospedagens (proprietário)**: listagem dos anúncios com ações de editar, pausar/publicar e gerenciar datas; botão de ação flutuante (FAB) para criar novo anúncio.
+- **Notificações**: lista de alertas de reservas (confirmações, cancelamentos, lembretes de check-in e pedidos de avaliação), com indicador de não lidas; o toque leva à reserva correspondente.
 
 ### 7.2. Wireframes Móveis:
-[Insira aqui o link ou imagens dos wireframes desenhados para telefones. Demonstre usabilidade focada em uma mão, menus hamburguer, navegação por guias (tabs) e comportamentos de transição de tela.]
+
+**1. Autenticação**
+  * Tela de login (formulário nativo, botões em largura total para toque fácil)
+
+    <img src="img/wireframe-mobile/login.png" width="260">
+
+    <small>*Consome os endpoints `POST /api/v1/auth/login` e `POST /api/v1/usuarios` (cadastro)*</small>
+
+**2. Busca de Hospedagens (guia Explorar)**
+  * Listagem em cartões com rolagem infinita e bottom sheet de filtros (fecha ao arrastar para baixo)
+
+    <img src="img/wireframe-mobile/busca.png" width="260"> <img src="img/wireframe-mobile/filtros.png" width="260">
+
+    <small>*Consome o endpoint `GET /api/v1/hospedagens` (com filtros e paginação)*</small>
+
+**3. Detalhe da Hospedagem e Reserva**
+  * Galeria com gesto de deslizar, barra fixa com botão "Reservar" e tela de confirmação
+
+    <img src="img/wireframe-mobile/hospedagem.png" width="260"> <img src="img/wireframe-mobile/reserva.png" width="260">
+
+    <small>*Consome os endpoints `GET /api/v1/hospedagens/{id}`, `GET /api/v1/hospedagens/{id}/disponibilidade` e `POST /api/v1/reservas`*</small>
+
+**4. Minhas Reservas (Hóspede)**
+  * Abas de status, pull-to-refresh e cancelamento por swipe no cartão
+
+    <img src="img/wireframe-mobile/minhas-reservas.png" width="260">
+
+    <small>*Consome os endpoints `GET /api/v1/reservas` e `DELETE /api/v1/reservas/{id}`*</small>
+
+**5. Gestão de Hospedagens (Proprietário)**
+  * Listagem de anúncios com ações rápidas e FAB de criação
+
+    <img src="img/wireframe-mobile/gestao-proprietario.png" width="260">
+
+    <small>*Consome os endpoints `GET /api/v1/hospedagens/meus-anuncios`, `POST`, `PUT` e `DELETE /api/v1/hospedagens/{id}`*</small>
+
+**6. Notificações**
+  * Lista de alertas com indicador de não lidas e pull-to-refresh
+
+    <img src="img/wireframe-mobile/notificacoes.png" width="260">
+
+    <small>*Consome o endpoint `GET /api/v1/notificacoes`*</small>
 
 ---
 
