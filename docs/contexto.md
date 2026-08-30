@@ -59,8 +59,8 @@ Esta tabela é a referência única de planejamento semanal do projeto, usada po
 | Rubrica Curricular | ID Tarefa | Atividade Semanal | Descrição Detalhada da Tarefa | Estudante Responsável | GitHub Username | Status de Entrega | Evidência/Seção Temática | Autoria Git |
 | :---: | :---: | :---: | :--- | :--- | :---: | :---: | :--- | :---: |
 | **H34a** | `T1.1` | `ATV1.1` | Definição do Problema, Objetivos e Justificativa | [Nome do Aluno 1] | `username1` | `⌛ Não Iniciado` | [Seção 1](#11-problema-objetivos-e-justificativa) | [ ] |
-| **H34a** | `T1.2` | `ATV1.1` | Descrição das Personas e Mapa de Stakeholders | [Nome do Aluno 2] | `username2` | `⌛ Não Iniciado` | [Seção 1.2](#12-personas-e-stakeholders) | [ ] |
-| **H34a** | `T1.3` | `ATV1.1` | Definição de Requisitos Funcionais e Priorização | [Nome do Aluno 3] | `username3` | `⌛ Não Iniciado` | [Seção 2.1](#21-requisitos-funcionais-e-não-funcionais) | [ ] |
+| **H34a** | `T1.2` | `ATV1.1` | Descrição das Personas e Mapa de Stakeholders |  [Luanna Gyovana] | `luannagyo` | `✔️ Entregue` | [Seção 1.2](#12-personas-e-stakeholders) | [X] |
+| **H34a** | `T1.3` | `ATV1.1` | Definição de Requisitos Funcionais e Priorização | [Luanna Gyovana] | `luannagyo` | `✔️ Entregue` | [Seção 2.1](#21-requisitos-funcionais-e-não-funcionais) | [X] |
 | **H34a** | `T1.4` | `ATV1.1` | Catálogo de Serviços Web e Acordos de SLA | Nico Rocha da Costa | `jesternook` | `✔️ Entregue` | [Seção 3.0](#-catalogo-de-servicos-web) | [x] |
 | **H35a** | `T1.5` | `ATV1.2` | Diagrama de Componentes Físico e Lógico da Solução | [Nome do Aluno 4] | `username4` | `⌛ Não Iniciado` | [Seção 4.1](#41-diagrama-de-arquitetura) | [ ] |
 | **H35a** | `T1.6` | `ATV1.2` | Definição das Tecnologias Distribuídas e Hospedagem | [Nome do Aluno 5] | `username5` | `⌛ Não Iniciado` | [Seção 4.2](#42-tecnologias-e-hospedagem) | [ ] |
@@ -95,8 +95,6 @@ O setor de turismo e hospedagem tem apresentado crescimento contínuo nos últim
 ---
 
 ## 1.2. Personas e Stakeholders
-
-[As personas e stakeholders ajudam a desenhar as interfaces de usuário da aplicação distribuída (Web e Mobile).]
 
 ### Persona 1: Carlos Eduardo (Proprietário de Pousada / Anfitrião)
 - **Perfil e Atitude**: 48 anos, proprietário de uma pousada familiar no interior. Possui familiaridade moderada com tecnologia; utiliza rotineiramente WhatsApp e planilhas básicas no computador, mas busca ferramentas práticas que não exijam conhecimento técnico avançado.
@@ -142,12 +140,11 @@ O setor de turismo e hospedagem tem apresentado crescimento contínuo nos últim
 
 | ID | Descrição do Requisito | Canal Prático (Onde ocorre?) | Prioridade | Rubrica Associada |
 | :--- | :--- | :--- | :--- | :--- |
-| **RNF-101** | O back-end deve ser estruturado em serviços desacoplados (Usuários, Hospedagens e Reservas) com comunicação síncrona/assíncrona. | API / Backend | Alta | **H36a** (Arquitetura de Sistemas Distribuídos) |
-| **RNF-102** | O sistema deve garantir isolamento transacional e consistência de dados em requisições de reserva concorrentes. | API / Backend | Alta | **H36a** (Tratamento de Concorrência e Transações) |
-| **RNF-104** | A indisponibilidade de serviços secundários (ex.: serviço de notificações) não deve interromper o fluxo central de reservas. | API / Backend | Alta | **H36a** (Tolerância a Falhas e Resiliência) |
-| **RNF-105** | A comunicação entre clientes (Web/Mobile) e serviços deve ser protegida com HTTPS e autenticação stateless (JWT). | API / Backend | Alta | **H36a** (Segurança em Ambientes Distribuídos) |
-| **RNF-106** | A interface de usuário Web deve ser responsiva e adaptável aos principais navegadores modernos. | Web | Média | **H37a** (Design Responsivo e Usabilidade Web) |
-| **RNF-107** | A interface móvel deve ser intuitiva, leve e compatível com as diretrizes de design mobile (Android/iOS). | Móvel | Alta | **H38a** (Usabilidade e Diretrizes Mobile) |
+| **RNF-101** | O sistema deve garantir isolamento transacional e consistência de dados em requisições de reserva concorrentes. | API / Backend | Alta | **H36a** (Tratamento de Concorrência e Transações) |
+| **RNF-102** | A indisponibilidade de serviços secundários (ex.: serviço de notificações) não deve interromper o fluxo central de reservas. | API / Backend | Alta | **H36a** (Tolerância a Falhas e Resiliência) |
+| **RNF-103** | A comunicação entre clientes (Web/Mobile) e serviços deve ser protegida com HTTPS e autenticação stateless (JWT). | API / Backend | Alta | **H36a** (Segurança em Ambientes Distribuídos) |
+| **RNF-104** | A interface de usuário Web deve ser responsiva e adaptável aos principais navegadores modernos. | Web | Média | **H37a** (Design Responsivo e Usabilidade Web) |
+| **RNF-105** | A interface móvel deve ser intuitiva, leve e compatível com as diretrizes de design mobile (Android/iOS). | Móvel | Alta | **H38a** (Usabilidade e Diretrizes Mobile) |
 ---
 
 # 3. Catálogo de Serviços Web
