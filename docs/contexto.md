@@ -1,50 +1,3 @@
-# 🏗️ Etapa 1: Contexto e Planejamento da Solução Distribuída
-
-Este documento serve como diretriz mestre e repositório de evidências para a **Etapa 1: Contexto e Planejamento da Solução**. Ele foi estruturado de forma a facilitar o acompanhamento e auto-gestão das atividades pelos alunos.
-
----
-
-## 🎯 Rubricas de Avaliação desta Etapa
-
-Ao final desta Etapa, cada aluno será avaliado individualmente nestas 5 competências:
-
-1. **H34a-SI-G: Gerenciar e documentar serviços de TI**: Gerenciar e documentar serviços de TI, de forma clara e objetiva (Medido na seção [Catálogo de Serviços Web](#-catalogo-de-servicos-web)).
-2. **H35a-SI-G: Planejar, desenvolver e gerenciar uma arquitetura de aplicação distribuída**: Planejar e documentar uma arquitetura de aplicação distribuída, de forma clara e objetiva (Medido na seção [Arquitetura da Solução](#-arquitetura-da-solucao)).
-3. **H36a-SI-G: Planejar, desenvolver e gerenciar APIs e Web Services**: Planejar e documentar APIs e Web Services, de forma clara e objetiva (Medido na seção [Especificação de Contratos de APIs](#-especificacao-de-contratos-de-apis)).
-4. **H37a-SI-G: Planejar, desenvolver e gerenciar uma aplicação Web**: Planejar e documentar uma aplicação Web, de forma clara e objetiva (Medido na seção [Projeto do Frontend Web](#-projeto-do-frontend-web)).
-5. **H38a-SI-G: Planejar, desenvolver e gerenciar uma aplicação móvel**: Planejar e documentar uma aplicação móvel, de forma clara e objetiva (Medido na seção [Projeto do Frontend-Movel](#-projeto-do-frontend-movel)).
-
----
-
-## 📅 Cronograma do Semestre (Semana → Período)
-
-Esta tabela é a referência única de planejamento semanal do projeto, usada por todas as Etapas. Ela usa **número relativo de semana** (Semana 1, Semana 2...), não datas fixas, para que o template continue válido em qualquer semestre — cada turma ancora a "Semana 1" na semana real de início da disciplina.
-
-| Semana | Etapa | Atividade Prevista |
-| :---: | :---: | :--- |
-| 1 | 1 | Apresentação do Projeto |
-| 2 | 1 | Definição dos Temas e Organização dos Grupos |
-| 3 | 1 | Especificações do Projeto |
-| 4 | 1 | Arquitetura da Solução |
-| 5 | 2 | Desenvolvimento de Funcionalidades - API (inclui apresentação da Etapa 1) |
-| 6 | 2 | Desenvolvimento de Funcionalidades - API |
-| 7 | 2 | Desenvolvimento de Funcionalidades - API |
-| 8 | 2 | Desenvolvimento de Funcionalidades - API |
-| 9 | 2 | Testes - API |
-| 10 | 3 | Desenvolvimento de Funcionalidades - Web (inclui apresentação da Etapa 2) |
-| 11 | 3 | Desenvolvimento de Funcionalidades - Web |
-| 12 | 3 | Desenvolvimento de Funcionalidades - Web |
-| 13 | 3 | Testes - Front-End Web |
-| 14 | 4 | Desenvolvimento de Funcionalidades - Mobile (inclui apresentação da Etapa 3) |
-| 15 | 4 | Desenvolvimento de Funcionalidades - Mobile |
-| 16 | 4 | Desenvolvimento de Funcionalidades - Mobile |
-| 17 | 4 | Testes - Front-End Mobile |
-| 18 | 5 | Apresentação Final do Projeto |
-
-*As Semanas 1 e 2 não possuem tarefa de documentação associada (organização inicial do grupo e apresentação do projeto).*
-
----
-
 ## 📅 QUADRO DE CONTRIBUIÇÃO REAL (ETAPA 1)
 
 **Atenção alunos:** Preencham esta tabela para atualizar o andamento das tarefas e quem foi o responsável por cada entrega. Garanta que o nome, usuário do GitHub e o link para a seção onde está o seu trabalho estejam devidamente preenchidos.
@@ -58,7 +11,7 @@ Esta tabela é a referência única de planejamento semanal do projeto, usada po
 
 | Rubrica Curricular | ID Tarefa | Atividade Semanal | Descrição Detalhada da Tarefa | Estudante Responsável | GitHub Username | Status de Entrega | Evidência/Seção Temática | Autoria Git |
 | :---: | :---: | :---: | :--- | :--- | :---: | :---: | :--- | :---: |
-| **H34a** | `T1.1` | `ATV1.1` | Definição do Problema, Objetivos e Justificativa | [Nome do Aluno 1] | `username1` | `⌛ Não Iniciado` | [Seção 1](#11-problema-objetivos-e-justificativa) | [ ] |
+| **H34a** | `T1.1` | `ATV1.1` | Definição do Problema, Objetivos e Justificativa | [Maria Eduarda] | `mariaesborges` | `✔️ Entregue` | [Seção 1](#11-problema-objetivos-e-justificativa) | [ ] |
 | **H34a** | `T1.2` | `ATV1.1` | Descrição das Personas e Mapa de Stakeholders |  [Luanna Gyovana] | `luannagyo` | `✔️ Entregue` | [Seção 1.2](#12-personas-e-stakeholders) | [X] |
 | **H34a** | `T1.3` | `ATV1.1` | Definição de Requisitos Funcionais e Priorização | [Luanna Gyovana] | `luannagyo` | `✔️ Entregue` | [Seção 2.1](#21-requisitos-funcionais-e-não-funcionais) | [X] |
 | **H34a** | `T1.4` | `ATV1.1` | Catálogo de Serviços Web e Acordos de SLA | Nico Rocha da Costa | `jesternook` | `✔️ Entregue` | [Seção 3.0](#-catalogo-de-servicos-web) | [x] |
