@@ -1,106 +1,81 @@
-# 📊 Painel de Avaliação e Feedback Contínuo: Etapa 1
+# 📊 Feedback da Etapa 1: Contexto e Planejamento da Solução Distribuída
 
-Este documento serve como painel de monitoramento do progresso individual e coletivo da equipe referente às competências e rubricas da **Etapa 1: Contexto e Planejamento**.
-
----
-
-## 📅 Histórico de Avaliações
-- **Última Execução**: *Aguardando primeira verificação e consolidação do painel de notas*
-- **Avaliador**: Coordenação Acadêmica / Mecanismos de Feedback
-- **Submissão Atual**: `Versão de Inicialização de Planejamento (Template)`
+- **Última Avaliação**: `2026-09-01`
 
 ---
 
-## 📊 PAINEL GERAL DE PARTICIPAÇÃO E RUBRICAS (ETAPA 1)
-
-Análise estruturada de entregas, autoria das seções nos documentos de planejamento e engajamento prático nas atividades da Etapa 1, calculando os percentuais de 0% a 100%:
-
-| Estudante Avaliado | Nota Contribuição Real | H34a (Serviços TI) | H35a (Arq Distr) | H36a (APIs Plan) | H37a (Web Plan) | H38a (Mobile Plan) | Status Global da Etapa |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Aluno 1** | `0%` | `0%` | `0%` | `0%` | `0%` | `0%` | ❌ Pendente |
-| **Aluno 2** | `0%` | `0%` | `0%` | `0%` | `0%` | `0%` | ❌ Pendente |
-| **Aluno 3** | `0%` | `0%` | `0%` | `0%` | `0%` | `0%` | ❌ Pendente |
-| **Aluno 4** | `0%` | `0%` | `0%` | `0%` | `0%` | `0%` | ❌ Pendente |
-| **Aluno 5** | `0%` | `0%` | `0%` | `0%` | `0%` | `0%` | ❌ Pendente |
-| **Aluno 6** | `0%` | `0%` | `0%` | `0%` | `0%` | `0%` | ❌ Pendente |
-
-*Legenda de Status*: `❌ Pendente (<50%)` | `⚠️ Atenção (51% a 89%)` | `✔️ Concluído (>=90%)`
+## ⚠️ Observação de Cadastro
+O arquivo `STUDENTS.md` não foi preenchido pelo grupo (todas as linhas seguem com os placeholders `[Insira Nome Completo]` / `username_github_N`). A identificação dos alunos abaixo foi feita cruzando a lista de integrantes do `README.md` com a autoria real dos commits e o quadro de contribuição de `docs/contexto.md`. Isso deve ser corrigido antes da Etapa 2, sob pena de prejudicar o rastreio automático de contribuição individual.
 
 ---
 
-## 🔍 MAPEAMENTO DETALHADO POR ESTUDANTE (ENTREGUE vs. LACUNAS)
+## 🌟 Pontos Fortes da Equipe
+- Documentação de contexto (`docs/contexto.md`) completa em todas as seções previstas: problema/objetivos, personas, requisitos, catálogo de serviços, arquitetura, contratos de API e wireframes web e mobile.
+- Especificação de contratos de API (H36a) madura e pronta para orientar a Etapa 2, com payloads JSON, códigos de erro padronizados e regras de acesso por perfil.
+- Boa integração entre os artefatos: os wireframes web e mobile referenciam explicitamente os endpoints da API que cada tela consome, mostrando comunicação entre os responsáveis pelas diferentes frentes.
+- Requisitos funcionais e não funcionais bem priorizados e associados às rubricas correspondentes.
 
-O quadro abaixo descreve a constatação física das entregas substanciais e lacunas de desenvolvimento planejadas para cada estudante, fornecendo um roteiro de ação individualizado:
-
-### 👤 Aluno 1: [Nome do Aluno 1]
-- **Tarefas Associadas**: `T1.1` (Contexto/Objetivos) e `T1.4` (Catálogo de Serviços)
-- **✔️ O que foi entregue (Sinal de Contribuição Real)**:
-  - *Evidência*: Nenhum texto autoral detectado além do template padrão.
-- **❌ Lacunas Identificadas (O que falta fazer)**:
-  - Definir o problema prático e os objetivos em [docs/contexto.md](docs/contexto.md).
-  - Criar o catálogo contendo as especificações de SLA nos serviços do sistema.
-  - Atualizar o status físico das tarefas no Portal de Acompanhamento [docs/atas/aluno1.md](docs/atas/aluno1.md).
-
----
-
-### 👤 Aluno 2: [Nome do Aluno 2]
-- **Tarefas Associadas**: `T1.2` (Personas/Stakeholders) e `T1.9` (Wireframes Mobile)
-- **✔️ O que foi entregue (Sinal de Contribuição Real)**:
-  - *Evidência*: Nenhuma alteração substantiva encontrada.
-- **❌ Lacunas Identificadas (O que falta fazer)**:
-  - Desenhar as personas do público-alvo com suas aspirações e dores.
-  - Criar e referenciar as imagens de wireframes para smartphones em `docs/img/` e lincá-los na Seção 7 de [docs/contexto.md](docs/contexto.md).
-  - Atualizar o status físico das tarefas no Portal de Acompanhamento [docs/atas/aluno2.md](docs/atas/aluno2.md).
+## ⚠️ Oportunidades de Melhoria
+- O `STUDENTS.md` e o `QUADRO DE CONTRIBUIÇÃO REAL` de `docs/contexto.md` estão desatualizados: duas tarefas efetivamente entregues (Problema/Objetivos/Justificativa e Arquitetura/Tecnologias) aparecem como "Não Iniciado" com nomes de aluno genéricos, quando na prática já foram feitas por outros integrantes. A governança da própria documentação (H34a) precisa de mais rigor.
+- Um dos seis integrantes listados no `README.md` (Lucas Dias de Melo) não possui nenhum commit nem tarefa associada no histórico do repositório — participação não identificada nesta etapa.
+- Desequilíbrio de engajamento: parte do grupo trabalhou em sessões únicas e concentradas (todos os commits em um único dia), enquanto outra parte distribuiu o trabalho ao longo de várias semanas.
+- Pequenos campos deixados como placeholder mesmo em seções entregues (ex.: coluna "Responsável" do Catálogo de Serviços Web ainda com `[Nome do Aluno]` em todas as linhas).
 
 ---
 
-### 👤 Aluno 3: [Nome do Aluno 3]
-- **Tarefas Associadas**: `T1.3` (Requisitos/Priorização) e `T1.8` (Wireframes Web)
-- **✔️ O que foi entregue (Sinal de Contribuição Real)**:
-  - *Evidência*: Nenhuma alteração substantiva encontrada.
-- **❌ Lacunas Identificadas (O que falta fazer)**:
-  - Preencher a listagem de requisitos funcionais mínimos com canais específicos.
-  - Adicionar o fluxo navegacional e wireframes responsivos para microcomputadores em [docs/contexto.md](docs/contexto.md).
-  - Atualizar o status físico das tarefas no Portal de Acompanhamento [docs/atas/aluno3.md](docs/atas/aluno3.md).
+## 👥 Quadro de Notas e Participação
+
+| Aluno | Nome | GitHub | Commits | Nota | Status |
+| :---: | :--- | :--- | :---: | :---: | :---: |
+| Aluno 1 | Gabriel Eger | `GabrielEger2` | `3` | `84%` | ⚠️ Atenção |
+| Aluno 2 | Luanna Gyovana Rodrigues da Silva | `luannagyo` | `5` | `87%` | ⚠️ Atenção |
+| Aluno 3 | Lucas Dias de Melo | não identificado | `0` | `0%` | ❌ Pendente |
+| Aluno 4 | Maria Eduarda Borges | não identificado | `4` | `65%` | ⚠️ Atenção |
+| Aluno 5 | Matheus Fernandes da Silva Otoni | `mfotoni` (inferido) | `7` | `72%` | ⚠️ Atenção |
+| Aluno 6 | Nico Rocha da Costa | `jesternook` | `5` | `83%` | ⚠️ Atenção |
+
+*Legenda*: `❌ Pendente (<50%)` \| `⚠️ Atenção (51% a 89%)` \| `✔️ Concluído (>=90%)`
 
 ---
 
-### 👤 Aluno 4: [Nome do Aluno 4]
-- **Tarefas Associadas**: `T1.5` (Diagrama de Componentes Físico/Lógico)
-- **✔️ O que foi entregue (Sinal de Contribuição Real)**:
-  - *Evidência*: Nenhuma alteração substantiva encontrada.
-- **❌ Lacunas Identificadas (O que falta fazer)**:
-  - Atualizar o diagrama Mermaid ou de imagem estrutural que retrate um sistema distribuído realizado em grupo.
-  - Atualizar o status físico das tarefas no Portal de Acompanhamento [docs/atas/aluno4.md](docs/atas/aluno4.md).
+## 🔍 Avaliação Individual por Atividades Entregues
+
+### 👤 Aluno 1: Gabriel Eger
+- **✔️ Entregue**: Especificação de contratos de API (H36a) e wireframes/fluxo do frontend móvel (H38a), ambos completos e detalhados.
+- **❌ Pendente/Incompleto**: Nenhuma tarefa sob sua responsabilidade ficou pendente.
+- **Parecer**: Entregas tecnicamente sólidas; recomenda-se distribuir os commits em mais dias de trabalho.
 
 ---
 
-### 👤 Aluno 5: [Nome do Aluno 5]
-- **Tarefas Associadas**: `T1.6` (Tecnologias Distribuídas e Hospedagem)
-- **✔️ O que foi entregue (Sinal de Contribuição Real)**:
-  - *Evidência*: Nenhuma alteração de texto autoral detectada.
-- **❌ Lacunas Identificadas (O que falta fazer)**:
-  - Justificar e catalogar as escolhas da pilha distribuída (Database, Gateways, Containers, API, etc).
-  - Descrever de que forma estes canais de software serão hospedados paralelamente em nuvem.
-  - Atualizar o status físico das tarefas no Portal de Acompanhamento [docs/atas/aluno5.md](docs/atas/aluno5.md).
+### 👤 Aluno 2: Luanna Gyovana Rodrigues da Silva
+- **✔️ Entregue**: Personas e mapa de stakeholders (H34a) e requisitos funcionais/não funcionais (H34a), completos e bem priorizados.
+- **❌ Pendente/Incompleto**: Nenhuma tarefa sob sua responsabilidade ficou pendente.
+- **Parecer**: Participação mais consistente do grupo, com commits distribuídos em 4 dias distintos e revisões do próprio conteúdo.
 
 ---
 
-### 👤 Aluno 6: [Nome do Aluno 6]
-- **Tarefas Associadas**: `T1.7` (Especificação de Contratos de API)
-- **✔️ O que foi entregue (Sinal de Contribuição Real)**:
-  - *Evidência*: Nenhuma alteração de texto autoral detectada.
-- **❌ Lacunas Identificadas (O que falta fazer)**:
-  - Especificar os endpoints base com payloads estruturados em formato JSON e códigos de retorno HTTP sem usar as estruturas de exemplo pré-definidas.
-  - Atualizar o status físico das tarefas no Portal de Acompanhamento [docs/atas/aluno6.md](docs/atas/aluno6.md).
+### 👤 Aluno 3: Lucas Dias de Melo
+- **✔️ Entregue**: Nenhuma atividade identificada.
+- **❌ Pendente/Incompleto**: Toda a Etapa 1 — nenhum commit, nenhuma tarefa no quadro de contribuição, cadastro ausente em `STUDENTS.md`.
+- **Parecer**: Ausência total de evidência de participação nesta etapa; requer providência imediata do aluno e atenção do grupo para a próxima etapa.
 
 ---
 
-## 🛠️ DIRETRIZES DE AVALIAÇÃO DO PROJETO
+### 👤 Aluno 4: Maria Eduarda Borges
+- **✔️ Entregue**: Problema, objetivos e justificativa (H34a) — seção 1 de `docs/contexto.md`, confirmada por commits, mas não creditada no quadro de contribuição.
+- **❌ Pendente/Incompleto**: Atualização do `STUDENTS.md` e do quadro de contribuição com seu nome/usuário do GitHub.
+- **Parecer**: Conteúdo entregue é bom, mas concentrado em uma única sessão de trabalho; falta regularizar a autoria formal no repositório.
 
-Este painel se baseia em critérios objetivos para certificar o progresso da equipe:
+---
 
-1. **Parâmetros de Validação**: O avaliador faz a correspondência dos arquivos modificados de design ou seções temáticas, verificando se os placeholders originais foram substituídos por evidências reais e completas do projeto corporativo.
-2. **Modularização e Coerência**: Avalia se os artefatos de wireframes desenhados, fluxo de dados e design condizem mutuamente, certificando de que a distribuição tecnológica planejada é justificada com base em volume e arquitetura distribuída.
-3. **Cruzamento de Commits**: Confirmação da autoria das modificações de texto e códigos associados aos usernames vinculados no quadro de contribuição.
+### 👤 Aluno 5: Matheus Fernandes da Silva Otoni
+- **✔️ Entregue**: Diagrama de arquitetura e definição de tecnologias/hospedagem (H35a) — seções 4.1 e 4.2 de `docs/contexto.md`, além da configuração inicial do repositório.
+- **❌ Pendente/Incompleto**: Atualização do `STUDENTS.md` e do quadro de contribuição, que ainda não o creditam pelas tarefas T1.5/T1.6.
+- **Parecer**: Trabalho técnico consistente e distribuído ao longo de 4 dias distintos; falta apenas formalizar a autoria na documentação de acompanhamento.
 
+---
+
+### 👤 Aluno 6: Nico Rocha da Costa
+- **✔️ Entregue**: Catálogo de serviços web e SLA (H34a) e wireframes web com fluxograma de navegação (H37a), bem integrados aos contratos de API.
+- **❌ Pendente/Incompleto**: Preenchimento da coluna "Responsável" no Catálogo de Serviços Web, ainda com placeholder.
+- **Parecer**: Entregas completas e bem conectadas ao trabalho de outros colegas; falta apenas um ajuste pontual de preenchimento.

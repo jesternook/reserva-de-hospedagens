@@ -1,79 +1,25 @@
 # 📊 Portal de Acompanhamento e Avaliação: Aluno 4
 
-Este portal registra a participação real do estudante, seu progresso em cada rubrica do projeto e os pareceres de feedback estruturados de acordo com as entregas planejadas.
-
-- **Nome Completo**: *Aguardando preenchimento em STUDENTS.md*
-- **Usuário do GitHub**: *Aguardando preenchimento em STUDENTS.md*
-
----
-
-## 📈 Painel Consolidado de Notas e Rubricas
-
-O progresso é atualizado estruturadamente pelo avaliador de acordo com a integralização das tarefas por etapa.
-
-| Rubrica Curricular | Descrição da Rubrica | % Progresso | Evidência Física Coletada | Status |
-| :--- | :--- | :---: | :--- | :---: |
-| **H34a** | Gerenciar e documentar serviços de TI | `0%` | - | ❌ Pendente |
-| **H35a** | Planejar e documentar Arq. Distribuída | `0%` | - | ❌ Pendente |
-| **H35b** | Desenvolver Arq. Distribuída | `0%` | - | ❌ Pendente |
-| **H35c** | Gerenciar Arq. (Testes/Deploy) | `0%` | - | ❌ Pendente |
-| **H36a** | Planejar APIs e Web Services | `0%` | - | ❌ Pendente |
-| **H36b** | Desenvolver APIs e Web Services | `0%` | - | ❌ Pendente |
-| **H36c** | Gerenciar APIs (Testes/Deploy) | `0%` | - | ❌ Pendente |
-| **H37a** | Planejar Aplicação Web | `0%` | - | ❌ Pendente |
-| **H37b** | Desenvolver Aplicação Web | `0%` | - | ❌ Pendente |
-| **H37c** | Gerenciar Aplicação Web (Testes/Deploy) | `0%` | - | ❌ Pendente |
-| **H38a** | Planejar Aplicação Móvel | `0%` | - | ❌ Pendente |
-| **H38b** | Desenvolver Aplicação Móvel | `0%` | - | ❌ Pendente |
-| **H38c** | Gerenciar Aplicação Móvel (Testes/Deploy) | `0%` | - | ❌ Pendente |
-
-*Status sugeridos:* `❌ Pendente` (0-49%), `⚠️ Parcial` (50-89%), `✔️ Concluído` (90-100%).
+- **Nome Completo**: Maria Eduarda Borges
+- **Usuário do GitHub**: Não identificado (STUDENTS.md não preenchido; e-mail de commit `m.eduarda0004@gmail.com` não referencia username)
+- **Função Pretendida**: Não informada (STUDENTS.md não preenchido pelo grupo)
 
 ---
 
-## 🔍 Feedback de Desempenho por Etapas / Rubricas / Atividades
+## 📈 Histórico de Notas por Etapa
 
-Espaço de controle onde constam as atividades de cada etapa, as rubricas associadas a cada ação sob a responsabilidade do estudante e a respectiva devolutiva pedagógica de andamento e conclusão do processo de aprendizagem.
-
-### 🏗️ ETAPA 1 - Contexto, Planejamento e Design da Solução
-*   **Atividade 1.5: Diagramas Globais de Componentes Físicos/Lógicos** (Rubrica **H35a**)
-    *   *Percentual de Conclusão*: `0%`
-    *   *Evidência*: (Ex: Inclusão e lógica do diagrama arquitetural em docs/contexto.md#4.1)
-    *   *Feedback*: Aguardando a modelagem visual distribuída e fluxos de rede da infraestrutura.
+| Etapa | Nota de Contribuição Real | Status | Commits |
+| :---: | :---: | :---: | :---: |
+| Etapa 1 | `65%` | ⚠️ Atenção | `4` |
 
 ---
 
-### ⚙️ ETAPA 2 - Desenvolvimento de APIs e Persistência Backend
-*   **Atividade 2.4: Mecanismo de Segurança da API - Middleware Autenticação** (Rubrica **H36b**)
-    *   *Percentual de Conclusão*: `0%`
-    *   *Evidência*: (Ex: Codificação de filtros CORS, criptografia de dados, e processamento de tokens JWT)
-    *   *Feedback*: Aguardando a restrição de segurança lógica do backend.
+## 🔍 Avaliação por Etapa
 
----
-
-### 💻 ETAPA 3 - Interface Web Responsiva e Integração de APIs
-*   **Atividade 3.4: Camada de Serviços, Comunicação Remota HTTP & Axios** (Rubrica **H35b**)
-    *   *Percentual de Conclusão*: `0%`
-    *   *Evidência*: (Ex: Codificação dos interceptores HTTP e conexões externas em src/frontend/)
-    *   *Feedback*: Aguardando a amarração lógica de integração com as rotas do backend.
-
----
-
-### 📱 ETAPA 4 - Interface Móvel e Integração de Recursos Físicos
-*   **Atividade 4.4: Integração de Hardware Física local (GPS, Câmera, Notificação)** (Rubrica **H38b**)
-    *   *Percentual de Conclusão*: `0%`
-    *   *Evidência*: (Ex: Codificação de conexões assíncronas nativas Expo/Flutter em src/mobile/)
-    *   *Feedback*: Conexões lógicas de sensores e recursos utilitários locais do smartphone.
-
----
-
-### 🏁 ETAPA 5 - Consolidação e Apresentação da Solução
-*   **Atividade 5.1: Fechamento Final e Revisão de SLAs** (Rubrica **H34a**)
-    *   *Percentual de Conclusão*: `0%`
-    *   *Evidência*: (Ex: Relatório de fechamento final em presentation/README.md)
-    *   *Feedback*: Aguardando consolidação operacional de serviços.
-*   **Atividade 5.2: Vídeo de Demonstração e MVP Integrado** (Rubricas **H35b**, **H37b**, **H38b**)
-    *   *Percentual de Conclusão*: `0%`
-    *   *Evidência*: (Ex: Link para vídeo público de demonstração do aplicativo web e mobile integrados)
-    *   *Feedback*: Aguardando upload do vídeo expositivo.
-
+### 🏗️ ETAPA 1 - Contexto e Planejamento da Solução Distribuída
+*   **Status**: `⚠️ Atenção` — Nota: `65%` — Commits: `4`
+*   **Atividades Entregues**:
+    - Definição do Problema, Objetivos e Justificativa (H34a, T1.1): seção 1 e 1.1 de `docs/contexto.md` — problema, objetivo geral, 3 objetivos específicos e justificativa foram redigidos por esta aluna, conforme histórico de commits (`adição da introdução, problema, objetivos e justificativa`, `ajustes...`). Conteúdo consistente e alinhado à proposta do projeto.
+*   **Atividades Pendentes/Incompletas**:
+    - O quadro de contribuição (`QUADRO DE CONTRIBUIÇÃO REAL`) da Etapa 1 não credita esta aluna: a linha `T1.1` ainda está com `[Nome do Aluno 1]` / `username1` e status `⌛ Não Iniciado`, apesar da entrega real ter sido feita. É preciso atualizar a tabela e o `STUDENTS.md` com seu nome e usuário do GitHub.
+*   **Parecer do Professor**: O conteúdo da seção 1.1 foi de fato escrito por você, mas todos os 4 commits ocorreram na mesma sessão, em um único dia (20/08), sem revisões posteriores nem atualização do quadro de contribuição para refletir a autoria real. Isso prejudica o rastreio da sua contribuição pelo processo de auditoria automática do curso. Atualize `STUDENTS.md` e o quadro de contribuição da etapa com seus dados corretos e distribua o trabalho em mais de uma sessão nas próximas entregas.
