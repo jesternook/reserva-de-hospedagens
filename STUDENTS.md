@@ -8,14 +8,12 @@ Esses dados servem como chave primária para realizar o acompanhamento do reposi
 
 ## 📋 Cadastro de Alunos e Autores do Repositório
 
-*Alunos: substituam as linhas abaixo com os dados reais de cada participante do grupo. Removam linhas sobressalentes se o grupo possuir menos de 6 membros.*
-
 | Aluno | Nome Completo | GitHub Username | Função Principal Pretendida |
 | :---: | :--- | :--- | :--- |
 | **Aluno 1** | [Insira Nome Completo] | `username_github_1` | [Ex: APIs Backend / DevOps] |
 | **Aluno 2** | [Insira Nome Completo] | `username_github_2` | [Ex: Designer / Frontend Web] |
 | **Aluno 3** | [Insira Nome Completo] | `username_github_3` | [Ex: Frontend Web / Testes] |
-| **Aluno 4** | [Insira Nome Completo] | `username_github_4` | [Ex: APIs Backend / Banco de Dados] |
+| **Aluno 4** |  Maria Eduarda Borges  |   `mariaesborges`   | APIs Backend / Banco de Dados] |
 | **Aluno 5** | [Insira Nome Completo] | `username_github_5` | [Ex: Frontend Mobile] |
 | **Aluno 6** | [Insira Nome Completo] | `username_github_6` | [Ex: Designer / Frontend Mobile] |
 
