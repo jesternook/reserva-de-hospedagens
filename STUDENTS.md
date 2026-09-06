@@ -10,7 +10,7 @@ Esses dados servem como chave primária para realizar o acompanhamento do reposi
 
 | Aluno | Nome Completo | GitHub Username | Função Principal Pretendida |
 | :---: | :--- | :--- | :--- |
-| **Aluno 1** | [Insira Nome Completo] | `username_github_1` | [Ex: APIs Backend / DevOps] |
+| **Aluno 1** | Gabriel Eger | `GabrielEger2` | APIs Backend / DevOps |
 | **Aluno 2** | [Insira Nome Completo] | `username_github_2` | [Ex: Designer / Frontend Web] |
 | **Aluno 3** | [Insira Nome Completo] | `username_github_3` | [Ex: Frontend Web / Testes] |
 | **Aluno 4** |  Maria Eduarda Borges  |   `mariaesborges`   | APIs Backend / Banco de Dados] |
