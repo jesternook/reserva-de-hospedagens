@@ -107,7 +107,7 @@ Abaixo se encontra os serviços web que serão fornecidos pela aplicação de re
 
 | Serviço de TI | Descrição de Serviço | Canal de Comunicação | Nível de Serviço (SLA) Esperado | Mecanismo de Monitoração | Responsável |
 | :--- | :---: | :---: | :--- | :---: | :---: |
-| **Serviço de Autenticação e Usuários** | Fornece registro e autenticação de usuários de diferentes perfis (Hóspede, Proprietário) | HTTPS / REST (JSON) | 99.9% de uptime / Latência máxima de sincronismo < 300ms | Logs de autenticação JWT | [Nome do Aluno] |
+| **Serviço de Autenticação e Usuários** | Fornece registro e autenticação de usuários de diferentes perfis (Hóspede, Proprietário) | HTTPS / REST (JSON) | 99.9% de uptime / Latência máxima de sincronismo < 300ms | Logs de autenticação JWT | Gabriel Eger |
 | **Serviço de Reservas** | Serviço central que permite usuário realizar reservas de hospedagens | HTTPS / REST (JSON) | 99.9% de uptime / Latência máxima de sincronismo < 1s | Transações de banco e controle de concorrência | [Nome do Aluno] |
 | **Serviço de Gestão de Hospedagens** | Permite usuário proprietário gerenciar suas hospedagens | HTTPS / REST (JSON) | 99.0% de uptime / Latência máxima de sincronismo < 500ms | Logs e status de erro HTTP | [Nome do Aluno] |
 | **Serviço de Busca e Disponibilidade de Hospedagens** | Permite usuário realizar busca por hospedagens e verificar sua disponibilidade, a partir de filtros de localização, data, preço e outros | HTTPS / REST (JSON) | 99.0% de uptime / Latência máxima de sincronismo < 500ms | Tempo de resposta da busca | [Nome do Aluno] |
