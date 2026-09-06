@@ -15,8 +15,8 @@
 | **H34a** | `T1.2` | `ATV1.1` | Descrição das Personas e Mapa de Stakeholders |  Luanna Gyovana | `luannagyo` | `✔️ Entregue` | [Seção 1.2](#12-personas-e-stakeholders) | [X] |
 | **H34a** | `T1.3` | `ATV1.1` | Definição de Requisitos Funcionais e Priorização | Luanna Gyovana | `luannagyo` | `✔️ Entregue` | [Seção 2.1](#21-requisitos-funcionais-e-não-funcionais) | [X] |
 | **H34a** | `T1.4` | `ATV1.1` | Catálogo de Serviços Web e Acordos de SLA | Nico Rocha da Costa | `jesternook` | `✔️ Entregue` | [Seção 3.0](#-catalogo-de-servicos-web) | [x] |
-| **H35a** | `T1.5` | `ATV1.2` | Diagrama de Componentes Físico e Lógico da Solução | Matheus Fernandes Otoni | `username4` | `✔️ Entregue` | [Seção 4.1](#41-diagrama-de-arquitetura) | [ ] |
-| **H35a** | `T1.6` | `ATV1.2` | Definição das Tecnologias Distribuídas e Hospedagem | Matheus Fernandes Otoni | `username5` | `✔️ Entregue` | [Seção 4.2](#42-tecnologias-e-hospedagem) | [ ] |
+| **H35a** | `T1.5` | `ATV1.2` | Diagrama de Componentes Físico e Lógico da Solução | Matheus Fernandes Otoni | `mfotoni` | `✔️ Entregue` | [Seção 4.1](#41-diagrama-de-arquitetura) | [ ] |
+| **H35a** | `T1.6` | `ATV1.2` | Definição das Tecnologias Distribuídas e Hospedagem | Matheus Fernandes Otoni | `mfotoni` | `✔️ Entregue` | [Seção 4.2](#42-tecnologias-e-hospedagem) | [ ] |
 | **H36a** | `T1.7` | `ATV1.2` | Especificação de Contratos de API (Endpoints/Verbos) | Gabriel Eger | `GabrielEger2` | `✔️ Entregue` | [Seção 5.0](#-especificacao-de-contratos-de-apis) | [x] |
 | **H37a** | `T1.8` | `ATV1.2` | Wireframes do Frontend Web e Fluxograma de Navegação | Nico Rocha da Costa | `jesternook` | `✔️ Entregue` | [Seção 6.0](#-projeto-do-frontend-web) | [x] |
 | **H38a** | `T1.9` | `ATV1.2` | Wireframes do Frontend Móvel e Fluxo de Gestos | Gabriel Eger | `GabrielEger2` | `✔️ Entregue` | [Seção 7.0](#-projeto-do-frontend-movel) | [x] |
