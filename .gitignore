@@ -3,3 +3,12 @@
 # criados a partir dele — apenas os documentos de conteúdo são propagados.
 /ai/
 /.claude/
+
+# Build .NET (backend)
+**/bin/
+**/obj/
+*.user
+
+# Ambiente e segredos
+.env
+.env.local
