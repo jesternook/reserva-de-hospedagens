@@ -33,7 +33,7 @@ Ao final desta Etapa, cada aluno será avaliado individualmente nestas 6 compet�
 | **H36b** | `T2.1` | `ATV2.1` | Configuração do Boilerplate da API, Roteamento e Inicialização | [Nome do Aluno 1] | `username1` | `⌛ Não Iniciado` | [Instalação/README](src/backend/README.md) | [ ] |
 | **H36b** | `T2.2` | `ATV2.1` | Modelagem e Persistência de Dados (Conexão DB, ORM, Schemas) | [Nome do Aluno 2] | `username2` | `⌛ Não Iniciado` | [Seção 2.1](#21-schema-e-diagrama-entidade-relacionamento) | [ ] |
 | **H36b** | `T2.3` | `ATV2.1` | Implementação de Endpoints CRUD e Lógica de Negócios Principal | [Nome do Aluno 3] | `username3` | `⌛ Não Iniciado` | [Seção 3.0](#3-especificacao-avancada-de-endpoints) | [ ] |
-| **H36b** | `T2.4` | `ATV2.1` | Mecanismo de Segurança da API (Autenticação/Autorização JWT) | [Nome do Aluno 4] | `username4` | `⌛ Não Iniciado` | [Seção 3.3](#33-seguranca-e-autorizacao) | [ ] |
+| **H36b** | `T2.4` | `ATV2.1` | Mecanismo de Segurança da API (Autenticação/Autorização JWT) | Gabriel Eger | `GabrielEger2` | `📝 Em Progresso` | [Seção 3.3](#33-seguranca-e-autorizacao) | [ ] |
 | **H35b** | `T2.5` | `ATV2.1` | Gateway, Integração de Serviços Web e Clientes HTTP Externos | [Nome do Aluno 5] | `username5` | `⌛ Não Iniciado` | [Seção 2.2](#22-integracao-e-infraestrutura-distribuida) | [ ] |
 | **H36c** | `T2.6` | `ATV2.2` | Desenvolvimento de Testes Automatizados (Unitários/Integração) | [Nome do Aluno 6] | `username6` | `⌛ Não Iniciado` | [Seção 4.0](#4-estrategia-e-relatorio-de-testes-automatizados) | [ ] |
 | **H35c** | `T2.7` | `ATV2.1` | Construção de Dockerfile e Configuração de docker-compose | [Nome do Aluno 1] | `username1` | `⌛ Não Iniciado` | [Seção 5.1](#51-conteinerizacao-de-servicos) | [ ] |
@@ -75,54 +75,106 @@ Abaixo devem estar listados os contratos reais que foram ou serão implementados
 
 | Método / Verbo | Caminho da Rota (URI) | Descrição do Recurso / Ação | Reclama Autenticação? | Responsável Técnico |
 | :---: | :--- | :--- | :---: | :---: |
-| `POST` | `/api/v1/users/register` | Criação de novos usuários na plataforma | Não | [Nome do Aluno] |
-| `POST` | `/api/v1/auth/login` | Autenticação e geração de JWT | Não | [Nome do Aluno] |
-| `GET` | `/api/v1/orders` | Listagem paginada de pedidos com filtros de busca | Sim | [Nome do Aluno] |
-| `POST` | `/api/v1/orders` | Criação e despacho de um novo pedido de transporte | Sim | [Nome do Aluno] |
+| `POST` | `/api/v1/usuarios` | Cadastro de usuário (hóspede ou proprietário) | Não | Gabriel Eger |
+| `POST` | `/api/v1/auth/login` | Autenticação e emissão de token JWT | Não | Gabriel Eger |
 
 ---
 
-### 3.2. Detalhamento dos Payloads de Requisição e Resposta (Exemplos)
+### 3.2. Detalhamento dos Payloads de Requisição e Resposta
 
-#### Endpoint: `/api/v1/orders` (Criação de Pedidos)
-- **Verbo**: `POST`
-- **Headers Requeridos**: `Authorization: Bearer <token_jwt>`
+As respostas de erro de toda a API seguem o envelope único definido na Etapa 1:
+
+```json
+{
+  "erro": "CODIGO_DO_ERRO",
+  "mensagem": "Descrição legível do problema.",
+  "detalhes": { }
+}
+```
+
+#### Endpoint: `POST /api/v1/usuarios` (Cadastro de Usuário)
+- **Autenticação**: não exige (endpoint público).
 - **Payload de Entrada (JSON)**:
   ```json
   {
-    "userId": 45,
-    "itens": [
-      { "produtoId": 302, "quantidade": 2 }
-    ],
-    "enderecoEntrega": {
-      "rua": "Av. Dom José Gaspar",
-      "numero": "500",
-      "cidade": "Belo Horizonte"
-    }
+    "nome": "Ana Souza",
+    "email": "ana.souza@email.com",
+    "senha": "senha_forte_123",
+    "perfil": "HOSPEDE"
   }
   ```
-- **Payload de Resposta de Sucesso (`201 Created`)**:
+- **Validações**: `nome` obrigatório; `email` obrigatório, formato válido e único na base; `senha` obrigatória com mínimo de 8 caracteres; `perfil` restrito a `HOSPEDE` ou `PROPRIETARIO`.
+- **Resposta de Sucesso (`201 Created`)** — a senha nunca retorna no payload:
+  ```json
+  { "id": 42, "nome": "Ana Souza", "email": "ana.souza@email.com", "perfil": "HOSPEDE" }
+  ```
+- **Erros**:
+  - `400 Bad Request` (`DADOS_INVALIDOS`): campo obrigatório ausente, e-mail malformado, senha curta ou perfil desconhecido.
+  - `409 Conflict` (`EMAIL_JA_CADASTRADO`): já existe usuário com o e-mail informado.
+
+#### Endpoint: `POST /api/v1/auth/login` (Autenticação)
+- **Autenticação**: não exige (endpoint público).
+- **Payload de Entrada (JSON)**:
+  ```json
+  { "email": "ana.souza@email.com", "senha": "senha_forte_123" }
+  ```
+- **Resposta de Sucesso (`200 OK`)**:
   ```json
   {
-    "orderId": 8092,
-    "status": "pending",
-    "createdAt": "2026-07-28T14:32:00Z",
-    "previsaoEntrega": "2026-07-28T16:00:00Z"
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+    "expiresIn": 3600,
+    "usuario": { "id": 42, "nome": "Ana Souza", "perfil": "HOSPEDE" }
   }
   ```
-- **Comportamento em caso de Erro (`400 Bad Request` - Parâmetro Ausente)**:
-  ```json
-  {
-    "errorCode": "INVALID_PARAMETERS",
-    "message": "O campo 'enderecoEntrega.cidade' é obrigatório."
-  }
-  ```
+- **Erros**:
+  - `401 Unauthorized` (`CREDENCIAIS_INVALIDAS`): e-mail inexistente **ou** senha incorreta — a mensagem é propositalmente a mesma nos dois casos para não revelar quais e-mails possuem cadastro (prevenção de enumeração de usuários).
+
+*(Os payloads detalhados dos demais endpoints — hospedagens, disponibilidade e reservas — devem ser adicionados aqui pelos respectivos responsáveis técnicos, seguindo a especificação da Etapa 1.)*
 
 ---
 
 ### 3.3. Segurança e Autorização
 
-[Descreva como a segurança do canal é implementada estruturalmente. Como é feita a geração de token, qual algoritmo criptográfico de assinatura é empregado (ex: RS256, HS256), tempo de expiração do JWT e se há distinção baseada em perfis de acesso (RBAC - Role Based Access Control) entre usuários (por exemplo, Administrador, Entregador, Cliente).]
+#### Visão Geral
+
+A segurança da API é baseada em **autenticação stateless via JWT (JSON Web Token)** sobre HTTPS, implementada com o middleware nativo do ASP.NET Core (`Microsoft.AspNetCore.Authentication.JwtBearer`). Não há sessão no servidor: após o login, o cliente (web React ou móvel React Native) envia o token em cada requisição no cabeçalho `Authorization: Bearer <token>`, e a API valida assinatura, expiração e emissor localmente, sem consulta ao banco. Essa escolha favorece a arquitetura distribuída da solução — qualquer instância da API consegue validar o token de forma independente, o que permite escala horizontal sem armazenamento compartilhado de sessão.
+
+#### Geração e Assinatura do Token
+
+| Aspecto | Decisão | Justificativa |
+| :--- | :--- | :--- |
+| Algoritmo de assinatura | `HS256` (HMAC-SHA256, chave simétrica) | A API é um monólito modular: emissor e validador do token são o mesmo serviço, então não há necessidade do par de chaves assimétrico do `RS256` (indicado quando serviços *distintos* precisam validar tokens sem conhecer a chave privada). `HS256` é mais simples de operar e igualmente seguro neste cenário. |
+| Chave de assinatura | Segredo de no mínimo 256 bits, fornecido por variável de ambiente (`Jwt__Secret`) / *user secrets* em desenvolvimento | A chave nunca é versionada no repositório (ver regra de não commitar segredos). Em produção seria injetada pelo Azure App Service (App Settings). |
+| Tempo de expiração | 3600 segundos (1 hora), refletido no campo `expiresIn` da resposta de login | Equilíbrio entre usabilidade (evitar relogins constantes durante uma busca/reserva) e janela de exposição em caso de vazamento do token. |
+| Claims incluídas | `sub` (id do usuário), `name` (nome), `email`, `role` (`HOSPEDE` \| `PROPRIETARIO`), `exp`, `iat`, `iss`, `aud` | O `sub` permite que os demais serviços identifiquem o dono da requisição (ex.: `proprietarioId` extraído do token no cadastro de hospedagem); o `role` alimenta o RBAC descrito abaixo. |
+
+#### Armazenamento de Senhas
+
+As senhas **nunca são armazenadas em texto claro nem trafegam em respostas**. No cadastro, a senha é processada com **BCrypt** (pacote `BCrypt.Net-Next`, *work factor* 12) e apenas o hash resultante é persistido na coluna `senha_hash` da tabela de usuários. O BCrypt foi escolhido por ser um algoritmo de hash adaptativo com *salt* embutido e custo computacional configurável, o que o torna resistente a ataques de força bruta e *rainbow tables* — ao contrário de hashes rápidos como SHA-256 puro, inadequados para senhas. No login, a comparação é feita com `BCrypt.Verify`, em tempo seguro.
+
+#### Autorização por Perfil (RBAC)
+
+O controle de acesso usa o mecanismo declarativo de *roles* do ASP.NET Core, alimentado pela claim `role` do token:
+
+| Nível de acesso | Implementação | Exemplos de rotas |
+| :--- | :--- | :--- |
+| Público | Sem atributo / `[AllowAnonymous]` | `POST /usuarios`, `POST /auth/login`, `GET /hospedagens` |
+| Autenticado (qualquer perfil) | `[Authorize]` | `POST /reservas`, `GET /reservas` |
+| Perfil específico | `[Authorize(Roles = "PROPRIETARIO")]` | `POST /hospedagens`, `PUT/DELETE /hospedagens/{id}` |
+| Dono do recurso | Verificação na camada de serviço comparando o `sub` do token com o dono do registro | `PUT/DELETE /hospedagens/{id}` (dono do anúncio), `GET/DELETE /reservas/{id}` (hóspede ou proprietário envolvido) |
+
+A distinção entre os dois últimos níveis é importante: o atributo de *role* barra um hóspede de criar hospedagens (`403 Forbidden`), mas não impede um proprietário de editar o anúncio *de outro* proprietário — essa checagem de posse é feita explicitamente no código do serviço, também retornando `403 Forbidden`.
+
+#### Convenções de Erro de Segurança
+
+- `401 Unauthorized` (`NAO_AUTENTICADO` / `CREDENCIAIS_INVALIDAS`): token ausente, expirado, com assinatura inválida, ou credenciais de login incorretas.
+- `403 Forbidden` (`ACESSO_NEGADO`): usuário autenticado, porém sem o perfil exigido ou sem posse do recurso.
+- O login retorna a mesma mensagem genérica para e-mail inexistente e senha incorreta, evitando enumeração de usuários.
+
+#### Limitações Conhecidas e Melhoria Contínua
+
+- **Sem refresh token nesta etapa**: expirado o JWT, o usuário refaz o login. A emissão de *refresh tokens* com revogação em banco está registrada como evolução futura (aderente à melhoria contínua da rubrica H36c).
+- **Sem verificação de e-mail e sem política de bloqueio por tentativas**: registradas como melhorias futuras; a superfície de risco é aceitável no escopo acadêmico do projeto.
 
 ---
 
