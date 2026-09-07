@@ -6,22 +6,23 @@
 
 ---
 
-## 📈 Histórico de Notas por Etapa
+## 📈 Histórico de Participação por Etapa
 
-| Etapa | Nota de Contribuição Real | Status | Commits |
-| :---: | :---: | :---: | :---: |
-| Etapa 1 | `72%` | ⚠️ Atenção | `7` |
+| Etapa | % Participação | Commits |
+| :---: | :---: | :---: |
+| Etapa 1 | `78%` | `8` |
 
 ---
 
 ## 🔍 Avaliação por Etapa
 
 ### 🏗️ ETAPA 1 - Contexto e Planejamento da Solução Distribuída
-*   **Status**: `⚠️ Atenção` — Nota: `72%` — Commits: `7`
+*   **Participação**: `78%` — Commits: `8`
 *   **Atividades Entregues**:
-    - Definição das Tecnologias Distribuídas e Hospedagem (H35a, T1.6): seção 4.2 de `docs/contexto.md`, com justificativa de stack (ASP.NET Core, React, React Native, SQL Server) e definição de hospedagem em nuvem (Azure, Vercel), revisada em dois commits (`Revise technology stack descriptions`, `Update cloud hosting details`).
-    - Diagrama de Componentes Físico e Lógico (H35a, T1.5): seção 4.1 de `docs/contexto.md`, com atualização do diagrama de arquitetura (`Update architecture diagram`).
-    - Configuração inicial do repositório (commit inicial e automação do GitHub Classroom).
+    - Definição das Tecnologias Distribuídas e Hospedagem (H35a, T1.6): seção 4.2 de `docs/contexto.md`, com justificativa de stack (ASP.NET Core, React, React Native, SQL Server) e definição de hospedagem em nuvem (Azure, Vercel) — commits `514df5b` (revisão da stack) e `5bd4a9c` (hospedagem em nuvem). Conteúdo coerente com o catálogo de serviços e com os contratos de API.
+    - Diagrama de Componentes Físico e Lógico (H35a, T1.5): seção 4.1 de `docs/contexto.md` — commits `c1baaac` e `466d771` (atualização e limpeza do diagrama de arquitetura).
+    - Configuração inicial do repositório (commits `713e892`, `da9d130`, `3c63131` — inicialização e automação do GitHub Classroom).
+    - Correção do próprio cadastro no quadro de contribuição: commit `c721dfc` substitui os placeholders `username4`/`username5` pelo seu username real (`mfotoni`) nas linhas `T1.5` e `T1.6` — pendência apontada na avaliação anterior, resolvida por você mesmo nesta rodada.
 *   **Atividades Pendentes/Incompletas**:
-    - O quadro de contribuição da Etapa 1 não credita este aluno: as linhas `T1.5` e `T1.6` seguem com `[Nome do Aluno 4]`/`[Nome do Aluno 5]` e status `⌛ Não Iniciado`, apesar do trabalho já realizado. É preciso atualizar `STUDENTS.md` e o quadro de contribuição.
-*   **Parecer do Professor**: As entregas técnicas de arquitetura e stack tecnológica são reais e de boa qualidade, com iteração ao longo de 4 dias distintos (18, 23, 25 e 28/08), o que indica acompanhamento contínuo do projeto. Falta, no entanto, formalizar a autoria no quadro de contribuição da etapa e em `STUDENTS.md` — sem isso, a auditoria automática do curso não reconhece corretamente seu trabalho. Regularize esse cadastro antes da Etapa 2.
+    - Você continua sem linha própria em `STUDENTS.md` (a tabela ainda só tem as linhas de Gabriel e Maria preenchidas com dados reais).
+*   **Parecer do Professor**: As entregas técnicas de arquitetura e stack tecnológica são reais e de boa qualidade, com iteração ao longo de 4 dias distintos (18, 23, 25 e 28/08). Nesta rodada você corrigiu pessoalmente o username no quadro de contribuição, exatamente como recomendado na avaliação anterior — ótimo sinal de resposta ao feedback. Falta apenas preencher sua própria linha em `STUDENTS.md` antes da Etapa 2.
