@@ -94,10 +94,9 @@ O setor de turismo e hospedagem tem apresentado crescimento contínuo nos últim
 | ID | Descrição do Requisito | Canal Prático (Onde ocorre?) | Prioridade | Rubrica Associada |
 | :--- | :--- | :--- | :--- | :--- |
 | **RNF-101** | O sistema deve garantir isolamento transacional e consistência de dados em requisições de reserva concorrentes. | API / Backend | Alta | **H36a** (Tratamento de Concorrência e Transações) |
-| **RNF-102** | A indisponibilidade de serviços secundários (ex.: serviço de notificações) não deve interromper o fluxo central de reservas. | API / Backend | Alta | **H36a** (Tolerância a Falhas e Resiliência) |
-| **RNF-103** | A comunicação entre clientes (Web/Mobile) e serviços deve ser protegida com HTTPS e autenticação stateless (JWT). | API / Backend | Alta | **H36a** (Segurança em Ambientes Distribuídos) |
-| **RNF-104** | A interface de usuário Web deve ser responsiva e adaptável aos principais navegadores modernos. | Web | Média | **H37a** (Design Responsivo e Usabilidade Web) |
-| **RNF-105** | A interface móvel deve ser intuitiva, leve e compatível com as diretrizes de design mobile (Android/iOS). | Móvel | Alta | **H38a** (Usabilidade e Diretrizes Mobile) |
+| **RNF-102** | A comunicação entre clientes (Web/Mobile) e serviços deve ser protegida com HTTPS e autenticação stateless (JWT). | API / Backend | Alta | **H36a** (Segurança em Ambientes Distribuídos) |
+| **RNF-103** | A interface de usuário Web deve ser responsiva e adaptável aos principais navegadores modernos. | Web | Média | **H37a** (Design Responsivo e Usabilidade Web) |
+| **RNF-104** | A interface móvel deve ser intuitiva, leve e compatível com as diretrizes de design mobile (Android/iOS). | Móvel | Alta | **H38a** (Usabilidade e Diretrizes Mobile) |
 ---
 
 # 3. Catálogo de Serviços Web
