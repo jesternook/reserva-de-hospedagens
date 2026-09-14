@@ -22,6 +22,7 @@ services:
     environment:
       ASPNETCORE_ENVIRONMENT: "Development"
       ConnectionStrings__Default: "Server=db,1433;Database=ReservaHospedagens;User Id=sa;Password=ReservaH0spedagens!;TrustServerCertificate=True"
+      Jwt__Secret: "chave-exclusiva-de-desenvolvimento-local-nao-usar-em-producao"
     depends_on:
       db:
         condition: service_healthy
