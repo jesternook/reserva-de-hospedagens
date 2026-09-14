@@ -85,6 +85,11 @@ Abaixo devem estar listados os contratos reais que foram ou serão implementados
 | :---: | :--- | :--- | :---: | :---: |
 | `POST` | `/api/v1/usuarios` | Cadastro de usuário (hóspede ou proprietário) | Não | Gabriel Eger |
 | `POST` | `/api/v1/auth/login` | Autenticação e emissão de token JWT | Não | Gabriel Eger |
+| `GET`	| `/api/v1/hospedagens` | Busca e listagem geral de acomodações com filtros | Não | Luanna |
+| `GET` |	`/api/v1/hospedagens/{id}`|	Detalhes completos de uma acomodação específica | Não | Luanna |
+| `POST` | `/api/v1/hospedagens`|	Cadastro de nova acomodação | Sim (Proprietário) | Luanna |
+| `PUT` |	`/api/v1/hospedagens/{id}`| Atualização integral dos dados do anúncio |Sim (Proprietário - Dono) | Luanna |
+| `DELETE` | `/api/v1/hospedagens/{id}`| Desativação lógica (soft delete) do anúncio |Sim (Proprietário - Dono) | Luanna |
 
 ---
 
