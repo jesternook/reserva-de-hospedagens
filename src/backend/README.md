@@ -13,7 +13,7 @@ Para manter a organização e a qualidade do projeto, garanta que:
 
 ## 🛠️ Como Executar a Aplicação
 
-A API é uma Web API REST em **ASP.NET Core 8 (C#)** com **SQL Server**, em [ReservaHospedagens.Api/](ReservaHospedagens.Api/). Os módulos de domínio (usuários/auth, hospedagens, reservas) serão adicionados em `Modules/<nome>/` seguindo camadas limpas (`Controllers → Services → Repositories → Models/Schemas`).
+A API é uma Web API REST em **ASP.NET Core 8 (C#)** com **SQL Server**, em [ReservaHospedagens.Api/](ReservaHospedagens.Api/), organizada em módulos de domínio (`Modules/<nome>/`) com camadas limpas (`Controllers → Services → Repositories → Models/Schemas`). O módulo `Usuarios` (cadastro + autenticação JWT) é a referência de estrutura para os próximos módulos (hospedagens, reservas).
 
 ### Opção 1 — Docker (recomendado)
 
@@ -34,14 +34,13 @@ cd src/backend
 dotnet run --project ReservaHospedagens.Api
 ```
 
-A connection string de desenvolvimento está em `appsettings.Development.json`; em produção ela é injetada por variável de ambiente (`ConnectionStrings__Default`).
+A connection string e o segredo JWT de desenvolvimento estão em `appsettings.Development.json`; em produção ambos são injetados por variáveis de ambiente (`ConnectionStrings__Default`, `Jwt__Secret`).
 
 ### Verificação
 
 - **Health check**: `GET http://localhost:8080/health` → `Healthy` (inclui checagem de conexão com o banco).
-- **Swagger UI**: `http://localhost:8080/swagger` — documentação interativa dos endpoints.
-
-Os contratos dos endpoints de negócio (usuários/auth, hospedagens, reservas) estão especificados em [docs/backend-apis.md](../../docs/backend-apis.md) e serão implementados nas tarefas da Etapa 2.
+- **Swagger UI**: `http://localhost:8080/swagger` — documentação interativa dos endpoints, com suporte a autorização Bearer.
+- **Fluxo de autenticação**: `POST /api/v1/usuarios` (cadastro) e `POST /api/v1/auth/login` (emissão de JWT) — contratos detalhados em [docs/backend-apis.md](../../docs/backend-apis.md).
 
 ### Testes
 
