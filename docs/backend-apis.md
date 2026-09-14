@@ -62,9 +62,12 @@ Ao final desta Etapa, cada aluno será avaliado individualmente nestas 6 compet�
 ## 2.2. Integração e Infraestrutura Distribuída
 
 [Descreva como a sua arquitetura backend gerencia concorrência e escalabilidade física. Por exemplo: pool de conexões com banco de dados, divisão em microsserviços, tratamento de chamadas síncronas/assíncronas ou persistências distribuídas (como cache Redis, clusterização, mensageria via RabbitMQ).]
-O projeto seguirá uma arquitetura baseada em serviços, organizada nas camadas de interface, aplicação, serviços e dados, conforme o diagrama. As interfaces Web e Mobile acessarão uma API central em ASP.NET Core com C# por HTTPS. A API encaminhará as solicitações aos serviços de Autenticação e Usuários, Hospedagens, Busca e Disponibilidade, Reservas, Avaliações e Notificações. Todos utilizarão o mesmo banco SQL Server.
+O projeto seguirá uma arquitetura baseada em serviços, organizada nas camadas de interface, aplicação, serviços e dados, conforme o diagrama.As interfaces Web e Mobile acessarão uma API central em ASP.NET Core com C# por HTTPS. A API encaminhará as solicitações aos serviços de Autenticação e Usuários, Hospedagens, Busca e Disponibilidade, Reservas, Avaliações e Notificações. Todos utilizarão o mesmo banco SQL Server.
+
 Os serviços trabalharão em conjunto para realizar as operações. Por exemplo, Reservas consultará os dados da hospedagem e sua disponibilidade; Avaliações verificará se a reserva foi concluída; e Notificações informará os usuários sobre mudanças no status das reservas. O acesso às operações protegidas será feito com JWT.
+
 Para atender vários acessos ao banco, será utilizado o pool de conexões, que reaproveita conexões disponíveis e reduz o custo de abrir novas conexões a cada consulta. Seu limite deverá considerar a capacidade do banco e o total de instâncias do backend em execução.
+
 O principal cuidado com a concorrência será evitar reservas duplicadas. O Serviço de Reservas verificará a disponibilidade e salvará a reserva na mesma transação, mantendo um bloqueio no registro da hospedagem até a operação terminar. Cancelamentos e bloqueios de datas também deverão seguir essa regra. Assim, se duas pessoas tentarem reservar períodos que se sobrepõem, apenas uma solicitação poderá ser confirmada, e a outra receberá 409 Conflict. A disponibilidade será conferida novamente ao reservar, pois ela pode mudar depois da busca.
 
 ---
