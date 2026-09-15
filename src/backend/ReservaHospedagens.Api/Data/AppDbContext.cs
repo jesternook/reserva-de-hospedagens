@@ -1,4 +1,6 @@
 using Microsoft.EntityFrameworkCore;
+using ReservaHospedagens.Api.Modules.Avaliacoes.Models;
+using ReservaHospedagens.Api.Modules.Hospedagens.Models;
 using ReservaHospedagens.Api.Modules.Usuarios.Models;
 
 namespace ReservaHospedagens.Api.Data;
@@ -6,8 +8,11 @@ namespace ReservaHospedagens.Api.Data;
 public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
 {
     public DbSet<UsuarioModel> Usuarios => Set<UsuarioModel>();
+    public DbSet<HospedagemModel> Hospedagens => Set<HospedagemModel>();
+    public DbSet<BloqueioDisponibilidadeModel> BloqueiosDisponibilidade => Set<BloqueioDisponibilidadeModel>();
+    public DbSet<FotoHospedagemModel> FotosHospedagem => Set<FotoHospedagemModel>();
 
-    protected override void OnModelCreating(ModelBuilder modelBuilder)
+	protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<UsuarioModel>(usuario =>
         {
@@ -17,5 +22,38 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             usuario.Property(u => u.Email).HasMaxLength(150);
             usuario.Property(u => u.Perfil).HasConversion<string>().HasMaxLength(20);
         });
-    }
+
+        modelBuilder.Entity<HospedagemModel>(hospedagem =>
+        {
+            hospedagem.ToTable("hospedagens");
+            hospedagem.Property(h => h.Titulo).HasMaxLength(150);
+            hospedagem.Property(h => h.Descricao).HasMaxLength(500);
+            hospedagem.Property(h => h.CEP).HasMaxLength(8);
+            hospedagem.Property(h => h.Logradouro).HasMaxLength(150);
+            hospedagem.Property(h => h.Numero).HasMaxLength(20);
+            hospedagem.Property(h => h.Complemento).HasMaxLength(150);
+            hospedagem.Property(h => h.Bairro).HasMaxLength(100);
+            hospedagem.Property(h => h.Cidade).HasMaxLength(100);
+            hospedagem.Property(h => h.Estado).HasMaxLength(2);
+            hospedagem.Property(h => h.PrecoPorNoite).HasColumnType("decimal(18,2)");
+            hospedagem.Property(h => h.CapacidadeHospedes).HasColumnType("int");
+			hospedagem.Property(h => h.Status).HasConversion<string>().HasMaxLength(20);
+			hospedagem.Property(h => h.ProprietarioId).HasColumnType("int");
+		});
+
+        modelBuilder.Entity<BloqueioDisponibilidadeModel>(bloqueio =>
+        {
+            bloqueio.ToTable("bloqueios_disponibilidade");
+            bloqueio.Property(b => b.CheckIn).HasColumnType("datetime");
+            bloqueio.Property(b => b.CheckOut).HasColumnType("datetime");
+            bloqueio.Property(b => b.Motivo).HasMaxLength(200);
+        });
+        modelBuilder.Entity<FotoHospedagemModel>(foto =>
+        {
+            foto.ToTable("fotos_hospedagem");
+            foto.Property(f => f.Url).HasMaxLength(500);
+            foto.Property(f => f.IsCapa).HasColumnType("bit");
+        });
+
+	}
 }
