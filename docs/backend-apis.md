@@ -142,6 +142,96 @@ As respostas de erro de toda a API seguem o envelope único definido na Etapa 1:
 - **Erros**:
   - `401 Unauthorized` (`CREDENCIAIS_INVALIDAS`): e-mail inexistente **ou** senha incorreta — a mensagem é propositalmente a mesma nos dois casos para não revelar quais e-mails possuem cadastro (prevenção de enumeração de usuários).
 
+#### Endpoint: POST /api/v1/hospedagens (Cadastro de Hospedagem)
+- **Autenticação**: Requer token JWT com claim role = "PROPRIETARIO". O proprietarioId é extraído do claim sub do token.
+- **Payload de Entrada (JSON)**:
+ ```json
+{
+  "titulo": "Chalé Vista da Serra",
+  "descricao": "Chalé acolhedor para 4 pessoas com lareira e vista panorâmica.",
+  "cidade": "Ouro Preto",
+  "estado": "MG",
+  "endereco": "Estrada da Serra, km 3",
+  "capacidade": 4,
+  "precoPorNoite": 250.00
+}
+```
+- **Validações**: titulo obrigatório (máx 150 caracteres); cidade, estado (2 dígitos) e endereco obrigatórios; capacidade maior que zero; precoPorNoite estritamente positivo.
+- **Resposta de Sucesso (`200 OK`)**:
+  ```json
+  {
+  "id": 12,
+  "proprietarioId": 15,
+  "titulo": "Chalé Vista da Serra",
+  "descricao": "Chalé acolhedor para 4 pessoas com lareira e vista panorâmica.",
+  "cidade": "Ouro Preto",
+  "estado": "MG",
+  "endereco": "Estrada da Serra, km 3",
+  "capacidade": 4,
+  "precoPorNoite": 250.00,
+  "status": "PUBLICADO",
+  "criadoEm": "2026-09-08T19:00:00Z"
+  }
+- **Erros**:
+  - `400 Bad Request` (`DADOS_INVALIDOS`): violação das restrições de validação.
+  - `401 Unauthorized`  (`NAO_AUTENTICADO`): token JWT ausente ou expirado.
+  - `403 Forbidden` (`ACESSO_NEGADO`): usuário autenticado possui perfil HOSPEDE.
+
+#### Endpoint: GET /api/v1/hospedagens/{id} (Detalhes da Hospedagem)
+- **Autenticação**: Pública (não requer token).
+- **Parâmetros de Rota**: id (inteiro).
+- **Resposta de Sucesso (`200 OK`)**:
+```json
+{
+  "id": 12,
+  "proprietarioId": 15,
+  "titulo": "Chalé Vista da Serra",
+  "descricao": "Chalé acolhedor para 4 pessoas com lareira e vista panorâmica.",
+  "cidade": "Ouro Preto",
+  "estado": "MG",
+  "endereco": "Estrada da Serra, km 3",
+  "capacidade": 4,
+  "precoPorNoite": 250.00,
+  "status": "PUBLICADO",
+  "fotos": [
+    { "id": 1, "url": "https://storage.exemplo.com/hosp12-1.jpg", "ordem": 1 }
+  ]
+}
+```
+- **Erros**:
+  - `404 Not Found` (`HOSPEDAGEM_NAO_ENCONTRADA`): acomodação inexistente ou inativa.
+
+#### Endpoint: PUT /api/v1/hospedagens/{id} (Edição de Hospedagem)
+- **Autenticação**: Requer token JWT com claim role = "PROPRIETARIO". O sub do token deve ser idêntico ao proprietarioId do registro.
+- **Payload de Entrada (JSON)**:
+```json
+{
+  "titulo": "Chalé Vista da Serra - Luxo",
+  "descricao": "Chalé reformado com banheira de hidromassagem e lareira.",
+  "cidade": "Ouro Preto",
+  "estado": "MG",
+  "endereco": "Estrada da Serra, km 3",
+  "capacidade": 4,
+  "precoPorNoite": 320.00
+}
+```
+- **Resposta de Sucesso (`200 OK`)**:
+- **Erros**:
+  - `400 Bad Request` (`DADOS_INVALIDOS`): dados em desacordo com as regras de validação.
+  - `401 Unauthorized` (`NAO_AUTENTICADO`): sem credenciais.
+  - `403 Forbidden` (`ACESSO_NEGADO`): usuário logado não é o proprietário desta hospedagem.
+  - `404 Not Found` (`HOSPEDAGEM_NAO_ENCONTRADA`): id informado não existe.
+
+ #### Endpoint: DELETE /api/v1/hospedagens/{id} (Exclusão Lógica)
+ - **Autenticação**: Requer token JWT de perfil PROPRIETARIO e verificação de posse do recurso.
+ - **Regra de Negócio**: Não remove fisicamente o registro da base para preservar histórico financeiro e integridade referencial. O status da hospedagem é alterado para **EXCLUIDO**
+ - **Resposta de Sucesso** (`204 No Content`).
+ - **Erros**:
+   - `403 Forbidden` (`ACESSO_NEGADO`): tentativa de exclusão por usuário que não é o anunciante.
+   - `409 Conflict` (`HOSPEDAGEM_POSSUI_RESERVAS_ATIVAS`): caso existam reservas com status CONFIRMADA em datas futuras associadas à acomodação.
+
+
+
 *(Os payloads detalhados dos demais endpoints — hospedagens, disponibilidade e reservas — devem ser adicionados aqui pelos respectivos responsáveis técnicos, seguindo a especificação da Etapa 1.)*
 
 ---
