@@ -53,11 +53,252 @@ Ao final desta Etapa, cada aluno será avaliado individualmente nestas 6 compet�
 
 ## 2.1. Schema e Diagrama Entidade-Relacionamento
 
-[Insira aqui o detalhamento lógico de banco de dados por meio de tabelas, relacionamentos, chaves primárias e estrangeiras. Também deve ser incluído o DER (Diagrama Entidade-Relacionamento) ou script de migração schema DDls.]
+### Detalhamento lógico de banco de dados
 
+#### Tabela `usuarios`
 
-![Diagrama Entidade-Relacionamento Completo](img/der-completo.png)
+A entidade centraliza os dados cadastrais e as credenciais de autenticação de todos os atores do sistema.
 
+* **Identificação e Contato:** Cada registro possui chave primária inteira autoincremental (`id`), nome completo (`nome`, `VARCHAR(150)`, não nulo) e endereço eletrônico exclusivo para acesso (`email`, `VARCHAR(150)`, não nulo e único).
+* **Controle de Acesso:** A credencial de autenticação é preservada de forma irreversível em `senha_hash` (`VARCHAR(255)`, não nulo), empregando o algoritmo BCrypt com fator de custo 12. O papel operacional é categorizado por `perfil` (`VARCHAR(20)`, não nulo), restrito aos domínios `HOSPEDE` e `PROPRIETARIO`.
+* **Auditoria:** O momento do cadastro é registrado em `criado_em` (`DATETIME2`, não nulo, UTC).
+
+#### Tabela `hospedagens`
+
+Representa as acomodações ofertadas pelos proprietários na plataforma.
+
+* **Identificação e Propriedade:** Identificador único (`id`, PK autoincremental) e vínculo relacional com o proprietário responsável via chave estrangeira `proprietario_id` (referência a `usuarios.id`, não nula).
+* **Detalhes da Acomodação:** Título descritivo público (`titulo`, `VARCHAR(150)`, não nulo) e descrição textual abrangente de regras e comodidades (`descricao`, `NVARCHAR(MAX)`, não nulo).
+* **Localização Geográfica:** Composta por `cidade` (`VARCHAR(100)`, não nulo), unidade federativa (`estado`, `VARCHAR(2)`, opcional) e logradouro detalhado (`endereco`, `VARCHAR(255)`, não nulo).
+* **Regras Comerciais e Operação:** Lotação máxima restrita por `capacidade` (`INT`, não nulo, $> 0$) e precificação nominal em `preco_por_noite` (`DECIMAL(10,2)`, não nulo, $> 0.00$). O ciclo de vida do anúncio é controlado por `status` (`VARCHAR(20)`, padrão `PUBLICADO`, admitindo `PAUSADO` e `EXCLUIDO`).
+* **Auditoria:** Rastreabilidade mantida pelos campos `criado_em` (`DATETIME2`, não nulo) e `atualizado_em` (`DATETIME2`, opcional).
+
+#### Tabela `hospedagem_fotos`
+
+Responsável pela galeria de imagens associada a cada propriedade.
+
+* **Estrutura:** Identificador próprio (`id`, PK autoincremental) e dependência com o anúncio em `hospedagem_id` (FK para `hospedagens.id`, não nula, com exclusão em cascata).
+* **Armazenamento e Ordenação:** A URI pública do arquivo reside em `url` (`VARCHAR(500)`, não nula), enquanto `ordem` (`INT`, padrão 0) define a sequência na galeria, sendo o valor `1` reservado para a imagem de capa.
+
+#### Tabela `disponibilidades_bloqueios`
+
+Permite a interdição manual do calendário de uma acomodação para manutenção ou uso próprio.
+
+* **Estrutura e Vínculo:** Identificada por `id` (PK autoincremental), vinculada à acomodação por `hospedagem_id` (FK para `hospedagens.id`, não nula, com exclusão em cascata).
+* **Período e Motivação:** O intervalo bloqueado é delimitado por `data_inicio` e `data_fim` (ambos `DATE`, não nulos), com justificativa opcional descrita em `motivo` (`VARCHAR(100)`).
+
+#### Tabela `reservas`
+
+Formaliza as transações de locação entre hóspedes e acomodações.
+
+* **Relações e Identificação:** Identificador transacional (`id`, PK autoincremental), chave estrangeira da acomodação (`hospedagem_id`, não nula) e chave estrangeira do contratante (`hospede_id`, referência a `usuarios.id`, não nula).
+* **Estadia e Lotação:** Intervalo da locação marcado por `check_in` e `check_out` (ambos `DATE`, não nulos), complementado pelo número de ocupantes em `quantidade_hospedes` (`INT`, não nulo).
+* **Financeiro e Status:** Consolidação financeira calculada em `valor_total` (`DECIMAL(10,2)`, não nulo) e ciclo de vida da transação em `status` (`VARCHAR(20)`, padrão `CONFIRMADA`, admitindo `CANCELADA` e `CONCLUIDA`).
+* **Auditoria:** Data e hora de criação registradas em `criado_em` (`DATETIME2`, não nulo).
+
+#### Tabela `avaliacoes`
+
+Registra a avaliação de satisfação do hóspede após a estadia.
+
+* **Restrições de Unicidade:** Identificador exclusivo (`id`, PK autoincremental) e vínculo unívoco com a estadia através de `reserva_id` (FK para `reservas.id`, não nula e única, garantindo regra de negócio 1:1).
+* **Vínculos e Métricas:** Relações diretas com `hospedagem_id` e `hospede_id` (não nulas), nota quantitativa em `nota` (`INT`, não nulo, escala de 1 a 5) e parecer dissertativo opcional em `comentario` (`NVARCHAR(MAX)`).
+* **Auditoria:** Momento do envio gravado em `criado_em` (`DATETIME2`, não nulo).
+
+#### Tabela `notificacoes`
+
+Mensageria interna para eventos assíncronos e avisos do sistema aos usuários.
+
+* **Estrutura e Endereçamento:** Identificador único (`id`, PK autoincremental) e destinatário em `usuario_id` (FK para `usuarios.id`, não nula).
+* **Contexto e Conteúdo:** Referência contextual opcional ao evento disparador em `reserva_id` (FK para `reservas.id`, opcional). O assunto sucinto reside em `titulo` (`VARCHAR(100)`, não nulo) e o corpo textual em `mensagem` (`VARCHAR(500)`, não nulo).
+* **Status e Auditoria:** Flag booleana de visualização em `lida` (`BIT`, padrão 0 para não lida) e carimbo de data/hora em `criado_em` (`DATETIME2`, não nulo).
+
+CREATE TABLE usuarios (
+    id INT IDENTITY(1,1) PRIMARY KEY,
+    nome VARCHAR(150) NOT NULL,
+    email VARCHAR(150) NOT NULL CONSTRAINT UQ_Usuarios_Email UNIQUE,
+    senha_hash VARCHAR(255) NOT NULL,
+    perfil VARCHAR(20) NOT NULL,
+    criado_em DATETIME2 NOT NULL DEFAULT SYSUTCDATETIME(),
+    CONSTRAINT CHK_Usuarios_Perfil CHECK (perfil IN ('HOSPEDE', 'PROPRIETARIO'))
+);
+#### Script DDL Schema (T-SQL)
+
+```sql
+    CREATE TABLE hospedagens (
+    id INT IDENTITY(1,1) PRIMARY KEY,
+    proprietario_id INT NOT NULL,
+    titulo VARCHAR(150) NOT NULL,
+    descricao NVARCHAR(MAX) NOT NULL,
+    cidade VARCHAR(100) NOT NULL,
+    estado VARCHAR(2) NULL,
+    endereco VARCHAR(255) NOT NULL,
+    capacidade INT NOT NULL,
+    preco_por_noite DECIMAL(10,2) NOT NULL,
+    status VARCHAR(20) NOT NULL DEFAULT 'PUBLICADO',
+    criado_em DATETIME2 NOT NULL DEFAULT SYSUTCDATETIME(),
+    atualizado_em DATETIME2 NULL,
+    CONSTRAINT FK_Hospedagens_Usuarios FOREIGN KEY (proprietario_id) REFERENCES usuarios(id),
+    CONSTRAINT CHK_Hospedagens_Status CHECK (status IN ('PUBLICADO', 'PAUSADO', 'EXCLUIDO')),
+    CONSTRAINT CHK_Hospedagens_Capacidade CHECK (capacidade > 0),
+    CONSTRAINT CHK_Hospedagens_Preco CHECK (preco_por_noite > 0.00)
+);
+
+CREATE INDEX IX_Hospedagens_ProprietarioId ON hospedagens(proprietario_id);
+CREATE INDEX IX_Hospedagens_Cidade_Status ON hospedagens(cidade, status);
+
+CREATE TABLE hospedagem_fotos (
+    id INT IDENTITY(1,1) PRIMARY KEY,
+    hospedagem_id INT NOT NULL,
+    url VARCHAR(500) NOT NULL,
+    ordem INT NOT NULL DEFAULT 0,
+    CONSTRAINT FK_Fotos_Hospedagens FOREIGN KEY (hospedagem_id) REFERENCES hospedagens(id) ON DELETE CASCADE
+);
+
+CREATE TABLE disponibilidades_bloqueios (
+    id INT IDENTITY(1,1) PRIMARY KEY,
+    hospedagem_id INT NOT NULL,
+    data_inicio DATE NOT NULL,
+    data_fim DATE NOT NULL,
+    motivo VARCHAR(100) NULL,
+    CONSTRAINT FK_Bloqueios_Hospedagens FOREIGN KEY (hospedagem_id) REFERENCES hospedagens(id) ON DELETE CASCADE,
+    CONSTRAINT CHK_Bloqueio_Datas CHECK (data_fim >= data_inicio)
+);
+
+CREATE TABLE reservas (
+    id INT IDENTITY(1,1) PRIMARY KEY,
+    hospedagem_id INT NOT NULL,
+    hospede_id INT NOT NULL,
+    check_in DATE NOT NULL,
+    check_out DATE NOT NULL,
+    quantidade_hospedes INT NOT NULL,
+    valor_total DECIMAL(10,2) NOT NULL,
+    status VARCHAR(20) NOT NULL DEFAULT 'CONFIRMADA',
+    criado_em DATETIME2 NOT NULL DEFAULT SYSUTCDATETIME(),
+    CONSTRAINT FK_Reservas_Hospedagens FOREIGN KEY (hospedagem_id) REFERENCES hospedagens(id),
+    CONSTRAINT FK_Reservas_Usuarios FOREIGN KEY (hospede_id) REFERENCES usuarios(id),
+    CONSTRAINT CHK_Reservas_Datas CHECK (check_out > check_in),
+    CONSTRAINT CHK_Reservas_Status CHECK (status IN ('CONFIRMADA', 'CANCELADA', 'CONCLUIDA')),
+    CONSTRAINT CHK_Reservas_Hospedes CHECK (quantidade_hospedes > 0),
+    CONSTRAINT CHK_Reservas_Valor CHECK (valor_total >= 0.00)
+);
+
+CREATE INDEX IX_Reservas_Hospedagem_Datas ON reservas(hospedagem_id, check_in, check_out, status);
+CREATE INDEX IX_Reservas_HospedeId ON reservas(hospede_id);
+
+CREATE TABLE avaliacoes (
+    id INT IDENTITY(1,1) PRIMARY KEY,
+    reserva_id INT NOT NULL CONSTRAINT UQ_Avaliacoes_Reserva UNIQUE,
+    hospedagem_id INT NOT NULL,
+    hospede_id INT NOT NULL,
+    nota INT NOT NULL,
+    comentario NVARCHAR(MAX) NULL,
+    criado_em DATETIME2 NOT NULL DEFAULT SYSUTCDATETIME(),
+    CONSTRAINT FK_Avaliacoes_Reservas FOREIGN KEY (reserva_id) REFERENCES reservas(id),
+    CONSTRAINT FK_Avaliacoes_Hospedagens FOREIGN KEY (hospedagem_id) REFERENCES hospedagens(id),
+    CONSTRAINT FK_Avaliacoes_Usuarios FOREIGN KEY (hospede_id) REFERENCES usuarios(id),
+    CONSTRAINT CHK_Avaliacoes_Nota CHECK (nota BETWEEN 1 AND 5)
+);
+
+CREATE TABLE notificacoes (
+    id INT IDENTITY(1,1) PRIMARY KEY,
+    usuario_id INT NOT NULL,
+    reserva_id INT NULL,
+    titulo VARCHAR(100) NOT NULL,
+    mensagem VARCHAR(500) NOT NULL,
+    lida BIT NOT NULL DEFAULT 0,
+    criado_em DATETIME2 NOT NULL DEFAULT SYSUTCDATETIME(),
+    CONSTRAINT FK_Notificacoes_Usuarios FOREIGN KEY (usuario_id) REFERENCES usuarios(id),
+    CONSTRAINT FK_Notificacoes_Reservas FOREIGN KEY (reserva_id) REFERENCES reservas(id) ON DELETE SET NULL
+);
+
+CREATE INDEX IX_Notificacoes_Usuario_Lida ON notificacoes(usuario_id, lida);
+```
+
+```mermaid
+erDiagram
+    USUARIOS ||--o{ HOSPEDAGENS : "anuncia (1:N)"
+    USUARIOS ||--o{ RESERVAS : "solicita (1:N)"
+    USUARIOS ||--o{ AVALIACOES : "escreve (1:N)"
+    USUARIOS ||--o{ NOTIFICACOES : "recebe (1:N)"
+
+    HOSPEDAGENS ||--o{ HOSPEDAGEM_FOTOS : "possui (1:N)"
+    HOSPEDAGENS ||--o{ DISPONIBILIDADES_BLOQUEIOS : "bloqueia (1:N)"
+    HOSPEDAGENS ||--o{ RESERVAS : "recebe (1:N)"
+    HOSPEDAGENS ||--o{ AVALIACOES : "acumula (1:N)"
+
+    RESERVAS ||--o| AVALIACOES : "origina (1:1)"
+    RESERVAS ||--o{ NOTIFICACOES : "dispara (1:N)"
+
+    USUARIOS {
+        int id PK
+        string nome
+        string email
+        string senha_hash
+        string perfil
+        datetime criado_em
+    }
+
+    HOSPEDAGENS {
+        int id PK
+        int proprietario_id FK
+        string titulo
+        string cidade
+        string estado
+        string endereco
+        int capacidade
+        decimal preco_por_noite
+        string status
+        datetime criado_em
+        datetime atualizado_em
+    }
+
+    HOSPEDAGEM_FOTOS {
+        int id PK
+        int hospedagem_id FK
+        string url
+        int ordem
+    }
+
+    DISPONIBILIDADES_BLOQUEIOS {
+        int id PK
+        int hospedagem_id FK
+        date data_inicio
+        date data_fim
+        string motivo
+    }
+
+    RESERVAS {
+        int id PK
+        int hospedagem_id FK
+        int hospede_id FK
+        date check_in
+        date check_out
+        int quantidade_hospedes
+        decimal valor_total
+        string status
+        datetime criado_em
+    }
+
+    AVALIACOES {
+        int id PK
+        int reserva_id FK
+        int hospedagem_id FK
+        int hospede_id FK
+        int nota
+        string comentario
+        datetime criado_em
+    }
+
+    NOTIFICACOES {
+        int id PK
+        int usuario_id FK
+        int reserva_id FK
+        string titulo
+        string mensagem
+        bit lida
+        datetime criado_em
+    }
+```
 
 ## 2.2. Integração e Infraestrutura Distribuída
 
