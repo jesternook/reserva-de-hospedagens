@@ -55,9 +55,9 @@ Ao final desta Etapa, cada aluno será avaliado individualmente nestas 6 compet�
 
 [Insira aqui o detalhamento lógico de banco de dados por meio de tabelas, relacionamentos, chaves primárias e estrangeiras. Também deve ser incluído o DER (Diagrama Entidade-Relacionamento) ou script de migração schema DDls.]
 
-```
-[Insira o Diagrama de Classes, DER ou representação lógica das entidades aqui]
-```
+
+![Diagrama Entidade-Relacionamento Completo](img/der-completo.png)
+
 
 ## 2.2. Integração e Infraestrutura Distribuída
 
