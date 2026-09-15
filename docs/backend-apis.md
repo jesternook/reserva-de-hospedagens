@@ -60,7 +60,7 @@ Ao final desta Etapa, cada aluno será avaliado individualmente nestas 6 compet�
 A entidade centraliza os dados cadastrais e as credenciais de autenticação de todos os atores do sistema.
 
 * **Identificação e Contato:** Cada registro possui chave primária inteira autoincremental (`id`), nome completo (`nome`, `VARCHAR(150)`, não nulo) e endereço eletrônico exclusivo para acesso (`email`, `VARCHAR(150)`, não nulo e único).
-* **Controle de Acesso:** A credencial de autenticação é preservada de forma irreversível em `senha_hash` (`VARCHAR(255)`, não nulo), empregando o algoritmo BCrypt com fator de custo 12. O papel operacional é categorizado por `perfil` (`VARCHAR(20)`, não nulo), restrito aos domínios `HOSPEDE` e `PROPRIETARIO`.
+* **Controle de Acesso:** A credencial de autenticação é preservada de forma irreversível em `senha` (`VARCHAR(255)`, não nulo), empregando o algoritmo BCrypt com fator de custo 12. O papel operacional é categorizado por `perfil` (`VARCHAR(20)`, não nulo), restrito aos domínios `HOSPEDE` e `PROPRIETARIO`.
 * **Auditoria:** O momento do cadastro é registrado em `criado_em` (`DATETIME2`, não nulo, UTC).
 
 #### Tabela `hospedagens`
@@ -70,7 +70,7 @@ Representa as acomodações ofertadas pelos proprietários na plataforma.
 * **Identificação e Propriedade:** Identificador único (`id`, PK autoincremental) e vínculo relacional com o proprietário responsável via chave estrangeira `proprietario_id` (referência a `usuarios.id`, não nula).
 * **Detalhes da Acomodação:** Título descritivo público (`titulo`, `VARCHAR(150)`, não nulo) e descrição textual abrangente de regras e comodidades (`descricao`, `NVARCHAR(MAX)`, não nulo).
 * **Localização Geográfica:** Composta por `cidade` (`VARCHAR(100)`, não nulo), unidade federativa (`estado`, `VARCHAR(2)`, opcional) e logradouro detalhado (`endereco`, `VARCHAR(255)`, não nulo).
-* **Regras Comerciais e Operação:** Lotação máxima restrita por `capacidade` (`INT`, não nulo, $> 0$) e precificação nominal em `preco_por_noite` (`DECIMAL(10,2)`, não nulo, $> 0.00$). O ciclo de vida do anúncio é controlado por `status` (`VARCHAR(20)`, padrão `PUBLICADO`, admitindo `PAUSADO` e `EXCLUIDO`).
+* **Regras Comerciais e Operação:** Lotação máxima restrita por `capacidade` (`INT`, não nulo, $> 0$) e precificação nominal em `preco_por_noite` (`Decimal)`, não nulo, $> 0.00$). O ciclo de vida do anúncio é controlado por `status` (`VARCHAR(20)`, padrão `PUBLICADO`, admitindo `PAUSADO` e `EXCLUIDO`).
 * **Auditoria:** Rastreabilidade mantida pelos campos `criado_em` (`DATETIME2`, não nulo) e `atualizado_em` (`DATETIME2`, opcional).
 
 #### Tabela `hospedagem_fotos`
@@ -233,7 +233,7 @@ erDiagram
         int id PK
         string nome
         string email
-        string senha_hash
+        string senha
         string perfil
         datetime criado_em
     }
