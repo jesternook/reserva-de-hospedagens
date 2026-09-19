@@ -40,7 +40,7 @@ namespace ReservaHospedagens.Api.Modules.Hospedagens.Controllers
 			var hospedagem = await _buscaService.GetByIdAsync(id);
 
 			if(hospedagem == null)
-				return NotFound(new { messagem = "Hospedagem não encontrada ou indisponível." });
+				return NotFound(new { mensagem = "Hospedagem não encontrada ou indisponível." });
 
 			return Ok(hospedagem);
 		}
