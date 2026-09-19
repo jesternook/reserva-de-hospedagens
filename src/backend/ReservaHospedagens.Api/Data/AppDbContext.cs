@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using ReservaHospedagens.Api.Modules.Avaliacoes.Models;
 using ReservaHospedagens.Api.Modules.Hospedagens.Models;
+using ReservaHospedagens.Api.Modules.Reservas.Models;
 using ReservaHospedagens.Api.Modules.Usuarios.Models;
 
 namespace ReservaHospedagens.Api.Data;
@@ -11,6 +12,8 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     public DbSet<HospedagemModel> Hospedagens => Set<HospedagemModel>();
     public DbSet<BloqueioDisponibilidadeModel> BloqueiosDisponibilidade => Set<BloqueioDisponibilidadeModel>();
     public DbSet<FotoHospedagemModel> FotosHospedagem => Set<FotoHospedagemModel>();
+    public DbSet<AvaliacaoModel> Avaliacoes => Set<AvaliacaoModel>();
+    public DbSet<ReservaModel> Reservas => Set<ReservaModel>();
 
 	protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -35,25 +38,38 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             hospedagem.Property(h => h.Bairro).HasMaxLength(100);
             hospedagem.Property(h => h.Cidade).HasMaxLength(100);
             hospedagem.Property(h => h.Estado).HasMaxLength(2);
-            hospedagem.Property(h => h.PrecoPorNoite).HasColumnType("decimal(18,2)");
-            hospedagem.Property(h => h.CapacidadeHospedes).HasColumnType("int");
+            hospedagem.Property(h => h.PrecoPorNoite).HasPrecision(10, 2);
 			hospedagem.Property(h => h.Status).HasConversion<string>().HasMaxLength(20);
-			hospedagem.Property(h => h.ProprietarioId).HasColumnType("int");
+            hospedagem.HasOne(h => h.Proprietario)
+                .WithMany()
+                .HasForeignKey(h => h.ProprietarioId)
+                .OnDelete(DeleteBehavior.Restrict);
 		});
 
         modelBuilder.Entity<BloqueioDisponibilidadeModel>(bloqueio =>
         {
-            bloqueio.ToTable("bloqueios_disponibilidade");
-            bloqueio.Property(b => b.CheckIn).HasColumnType("datetime");
-            bloqueio.Property(b => b.CheckOut).HasColumnType("datetime");
+            bloqueio.ToTable("disponibilidades_bloqueios");
+            bloqueio.Property(b => b.CheckIn).HasColumnType("datetime2");
+            bloqueio.Property(b => b.CheckOut).HasColumnType("datetime2");
             bloqueio.Property(b => b.Motivo).HasMaxLength(200);
         });
         modelBuilder.Entity<FotoHospedagemModel>(foto =>
         {
-            foto.ToTable("fotos_hospedagem");
-            foto.Property(f => f.Url).HasMaxLength(500);
-            foto.Property(f => f.IsCapa).HasColumnType("bit");
+            foto.ToTable("hospedagem_fotos");
+            foto.Property(f => f.Url).HasMaxLength(500);            
         });
 
+        modelBuilder.Entity<AvaliacaoModel>(avaliacao =>
+        {
+            avaliacao.ToTable("avaliacoes");
+            avaliacao.HasOne(a => a.Hospede)
+                .WithMany()
+                .HasForeignKey(a => a.HospedeId)
+                .OnDelete(DeleteBehavior.Restrict);
+            avaliacao.HasOne(a => a.Reserva)
+                .WithMany()
+                .HasForeignKey(a => a.ReservaId)
+                .OnDelete(DeleteBehavior.Restrict);
+		});
 	}
 }
