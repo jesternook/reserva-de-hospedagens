@@ -19,6 +19,7 @@ namespace ReservaHospedagens.Api.Modules.Hospedagens.Controllers
 		//GET: api/v1/hospedagens?{filtros}
 		[HttpGet]
 		[AllowAnonymous]
+		[ProducesResponseType(typeof(HospedagemBuscaResponse), StatusCodes.Status200OK)]
 		public async Task<IActionResult> Buscar([FromQuery] FiltroBuscaRequest filtro)
 		{
 			var (hospedagens, totalRegistros) = await _buscaService.BuscaAsync(filtro);

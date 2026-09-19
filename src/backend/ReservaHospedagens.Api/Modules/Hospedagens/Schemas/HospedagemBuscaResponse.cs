@@ -10,7 +10,7 @@
 		public decimal PrecoPorNoite { get; set; }
 		public int CapacidadeHospedes { get; set; }
 		public string? FotoCapa {  get; set; }
-		public List<string> Fotos {  get; set; }
+		public List<string> Fotos { get; set; } = [];
 		public double MediaAvaliacao { get; set; }
 		public int TotalAvaliacoes { get; set; }
 	}

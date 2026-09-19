@@ -20,28 +20,49 @@ namespace ReservaHospedagens.Api.Modules.Hospedagens.Services
 		//busca de hospedagens (listagem) 
 		public async Task<(List<HospedagemBuscaResponse> Hospedagens, int TotalRegistros)> BuscaAsync(FiltroBuscaRequest filtro)
 		{
-			var hoje = DateTime.Today;
+			var hoje = DateTime.UtcNow.Date;
 
 			//verificar validade da data de checkin e checkout do filtro
-			
-			if(filtro.CheckIn.HasValue && filtro.CheckIn.Value.Date < hoje)
+
+			if (filtro.CheckIn.HasValue && !filtro.CheckOut.HasValue)
+			{
+				filtro.CheckOut = filtro.CheckIn.Value.Date.AddDays(1);
+			} 
+			else if (!filtro.CheckIn.HasValue && filtro.CheckOut.HasValue)
+			{
+				filtro.CheckIn = hoje;
+			}
+
+			if (filtro.CheckIn.HasValue && filtro.CheckOut.HasValue)
+			{
+				if (filtro.CheckIn.Value.Date < hoje)
+				{
+					throw new ApiException(
+						StatusCodes.Status400BadRequest,
+						"REGRA_DE_NEGOCIO",
+						"Data de check-in inválida."
+						);
+				}
+
+				if (filtro.CheckOut.Value.Date <= hoje)
+				{
+					throw new ApiException(
+						StatusCodes.Status400BadRequest,
+						"REGRA_DE_NEGOCIO",
+						"Data de check-out inválida."
+						);
+				}
+			}
+
+			//verificar validade do preço minimo
+			if (filtro.PrecoMinimo.HasValue && filtro.PrecoMaximo.HasValue && filtro.PrecoMinimo > filtro.PrecoMaximo)
 			{
 				throw new ApiException(
 					StatusCodes.Status400BadRequest,
 					"REGRA_DE_NEGOCIO",
-					"Data de check-in inválida."
+					"Preço minimo inválido."
 					);
 			}
-
-			if(filtro.CheckIn.HasValue && filtro.CheckOut.HasValue && filtro.CheckOut.Value.Date <= filtro.CheckIn)
-			{
-				throw new ApiException(
-					StatusCodes.Status400BadRequest,
-					"REGRA_DE_NEGOCIO",
-					"Data de check-out inválida."
-					);
-			}
-
 
 			var (hospedagens, totalRegistros) = await _repository.BuscarComFiltrosAsync(filtro);
 
@@ -66,7 +87,7 @@ namespace ReservaHospedagens.Api.Modules.Hospedagens.Services
 			var h = await _repository.GetByIdAsync(id);
 			if (h == null) return null;
 
-			var ultimasAvaliacoes = await _repository.geUltimasAvaliacoesAsync(id, 5);
+			var ultimasAvaliacoes = await _repository.getUltimasAvaliacoesAsync(id, 5);
 
 			return new HospedagemDetalhesPublicoResponse
 			{
@@ -84,7 +105,7 @@ namespace ReservaHospedagens.Api.Modules.Hospedagens.Services
 				{
 					Nota = a.Nota,
 					Comentario = a.Comentario,
-					NomeHospede = a.Hospede.Nome,
+					NomeHospede = a.Hospede?.Nome ?? "Usuário",
 					CriadoEm = a.CriadoEm
 				}).ToList()
 			};

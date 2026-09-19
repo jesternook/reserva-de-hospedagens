@@ -43,7 +43,7 @@ namespace ReservaHospedagens.Api.Modules.Hospedagens.Models
 		public required string Cidade { get; set; } = string.Empty;
 
 		[MaxLength(2)]
-		public required string? Estado { get; set; }
+		public required string Estado { get; set; }
 
 		[Column(TypeName = "decimal(18,2)")]
 		public required decimal PrecoPorNoite { get; set; }

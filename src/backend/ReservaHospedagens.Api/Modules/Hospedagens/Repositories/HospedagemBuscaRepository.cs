@@ -19,9 +19,9 @@ namespace ReservaHospedagens.Api.Modules.Hospedagens.Repositories
 		//metodo de busca publica 
 		public async Task<(List<HospedagemModel> Hospedagens, int TotalRegistros)> BuscarComFiltrosAsync(FiltroBuscaRequest filtro) 
 		{
-var busca = _context.Hospedagens
+			var busca = _context.Hospedagens
 				.AsNoTracking()
-				.AsSplitQuery()
+				//.AsSplitQuery()
 				.Include(h => h.Fotos)
 				.Include(h => h.Avaliacoes)
 				.Where(h => h.Status == HospedagemModel.StatusHospedagem.PUBLICADO);
@@ -49,7 +49,7 @@ var busca = _context.Hospedagens
 
 				//busca hospedagens que não tenham datas de reserva/bloqueio que sobreponham a data do filtro 
 				busca = busca.Where(h => !h.Bloqueios.Any(
-					b => b.CheckIn < dataFim && b.CheckOut > dataInicio
+					b => b.CheckIn <= dataFim && b.CheckOut >= dataInicio
 					));
 			}
 
@@ -57,6 +57,7 @@ var busca = _context.Hospedagens
 			int totalRegistros = await busca.CountAsync();
 
 			var hospedagens = await busca
+				.OrderBy(h => h.PrecoPorNoite)
 				.Skip((filtro.Pagina - 1) * filtro.TamanhoPagina)
 				.Take(filtro.TamanhoPagina)
 				.ToListAsync();
@@ -71,11 +72,12 @@ var busca = _context.Hospedagens
 			return await _context.Hospedagens
 				.AsNoTracking()
 				.Include(h => h.Avaliacoes)
+					.ThenInclude(a => a.Hospede)
 				.Include(h => h.Fotos)
 				.FirstOrDefaultAsync(h => h.Id == id && h.Status == HospedagemModel.StatusHospedagem.PUBLICADO);
 		}
 
-		public async Task<List<AvaliacaoModel>> geUltimasAvaliacoesAsync(int hospedagemId, int quantidade)
+		public async Task<List<AvaliacaoModel>> getUltimasAvaliacoesAsync(int hospedagemId, int quantidade)
 		{
 			return await _context.Avaliacoes
 				.AsNoTracking()
