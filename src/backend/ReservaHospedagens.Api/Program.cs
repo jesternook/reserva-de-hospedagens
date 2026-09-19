@@ -7,6 +7,8 @@ using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using ReservaHospedagens.Api.Common;
 using ReservaHospedagens.Api.Data;
+using ReservaHospedagens.Api.Modules.Hospedagens.Repositories;
+using ReservaHospedagens.Api.Modules.Hospedagens.Services;
 using ReservaHospedagens.Api.Modules.Usuarios.Repositories;
 using ReservaHospedagens.Api.Modules.Usuarios.Services;
 
@@ -38,6 +40,9 @@ builder.Services.AddScoped<IUsuarioRepository, UsuarioRepository>();
 builder.Services.AddScoped<IUsuarioService, UsuarioService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<ITokenService, TokenService>();
+
+builder.Services.AddScoped<IHospedagemBuscaRepository, HospedagemBuscaRepository>();
+builder.Services.AddScoped<IHospedagemBuscaService, HospedagemBuscaService>();
 
 builder.Services
     .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
