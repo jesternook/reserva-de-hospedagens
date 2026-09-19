@@ -19,8 +19,9 @@ namespace ReservaHospedagens.Api.Modules.Hospedagens.Repositories
 		//metodo de busca publica 
 		public async Task<(List<HospedagemModel> Hospedagens, int TotalRegistros)> BuscarComFiltrosAsync(FiltroBuscaRequest filtro) 
 		{
-			var busca = _context.Hospedagens
+var busca = _context.Hospedagens
 				.AsNoTracking()
+				.AsSplitQuery()
 				.Include(h => h.Fotos)
 				.Include(h => h.Avaliacoes)
 				.Where(h => h.Status == HospedagemModel.StatusHospedagem.PUBLICADO);
