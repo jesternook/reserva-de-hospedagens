@@ -12,3 +12,4 @@
 # Ambiente e segredos
 .env
 .env.local
+/src/backend/.vs/ReservaHospedagens/FileContentIndex
