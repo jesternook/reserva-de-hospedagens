@@ -1,4 +1,5 @@
-﻿using ReservaHospedagens.Api.Modules.Hospedagens.Schemas;
+﻿using ReservaHospedagens.Api.Modules.Hospedagens.Models;
+using ReservaHospedagens.Api.Modules.Hospedagens.Schemas;
 
 namespace ReservaHospedagens.Api.Modules.Hospedagens.Services
 {
@@ -7,6 +8,6 @@ namespace ReservaHospedagens.Api.Modules.Hospedagens.Services
 		//definição de metodos para busca de hospedagens - listagem publica com filtros e busca por id da hospedagen
 
 		Task<(List<HospedagemBuscaResponse> Hospedagens, int TotalRegistros)> BuscaAsync(FiltroBuscaRequest filtro);
-		Task<HospedagemDetalhesPublicoResponse?> GetByIdAsync(int id);
+		Task<HospedagemDetalhesPublicoResponse?> GetHospedagemByIdAsync(int id);
 	}
 }

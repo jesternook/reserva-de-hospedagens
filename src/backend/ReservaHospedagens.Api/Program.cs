@@ -6,6 +6,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using ReservaHospedagens.Api.Common;
+using ReservaHospedagens.Api.Common.Disponibilidade;
 using ReservaHospedagens.Api.Data;
 using ReservaHospedagens.Api.Modules.Hospedagens.Repositories;
 using ReservaHospedagens.Api.Modules.Hospedagens.Services;
@@ -43,6 +44,11 @@ builder.Services.AddScoped<ITokenService, TokenService>();
 
 builder.Services.AddScoped<IHospedagemBuscaRepository, HospedagemBuscaRepository>();
 builder.Services.AddScoped<IHospedagemBuscaService, HospedagemBuscaService>();
+builder.Services.AddScoped<IHospedagemDisponibilidadeRepository, HospedagemDisponibilidadeRepository>();
+builder.Services.AddScoped<IHospedagemDisponibilidadeService, HospedagemDisponibilidadeService>();
+
+//temp
+builder.Services.AddScoped<IReservaDisponibilidadeProvider, ReservaDisponibilidadeProviderTemp>();
 
 builder.Services
     .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)

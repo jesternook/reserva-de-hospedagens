@@ -7,16 +7,12 @@ namespace ReservaHospedagens.Api.Modules.Hospedagens.Models
 	{
 		[Key]
 		public int Id { get; set; }
-
 		public required int HospedagemId { get; set; }
 
 		[ForeignKey("HospedagemId")]
 		public HospedagemModel? Hospedagem { get; set; }
-
-		public required DateTime CheckIn { get; set; }
-
-		public required DateTime CheckOut { get; set; }
-
+		public required DateTime DataInicio { get; set; }
+		public required DateTime DataFim { get; set; }
 		public string? Motivo { get; set; }
 	}
 }

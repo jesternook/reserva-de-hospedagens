@@ -7,6 +7,7 @@ namespace ReservaHospedagens.Api.Modules.Hospedagens.Schemas
 		// dto de parametros do filtro de busca
 
 		public string? Cidade { get; set; }
+		public string? Estado { get; set; }
 		public DateTime? CheckIn { get; set; }
 		public DateTime? CheckOut { get; set; }
 

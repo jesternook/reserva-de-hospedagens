@@ -49,8 +49,8 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
         modelBuilder.Entity<BloqueioDisponibilidadeModel>(bloqueio =>
         {
             bloqueio.ToTable("disponibilidades_bloqueios");
-            bloqueio.Property(b => b.CheckIn).HasColumnType("datetime2");
-            bloqueio.Property(b => b.CheckOut).HasColumnType("datetime2");
+            bloqueio.Property(b => b.DataInicio).HasColumnType("datetime2");
+            bloqueio.Property(b => b.DataFim).HasColumnType("datetime2");
             bloqueio.Property(b => b.Motivo).HasMaxLength(200);
         });
         modelBuilder.Entity<FotoHospedagemModel>(foto =>
