@@ -30,6 +30,10 @@ namespace ReservaHospedagens.Api.Modules.Hospedagens.Repositories
 			if (!String.IsNullOrWhiteSpace(filtro.Cidade))
 				busca = busca.Where(h => h.Cidade.ToLower().Contains(filtro.Cidade.ToLower()));
 
+			//filtro estado
+			if (!String.IsNullOrWhiteSpace(filtro.Estado))
+				busca = busca.Where(h => h.Estado.ToLower().Contains(filtro.Estado.ToLower()));
+
 			//filtro preço
 			if (filtro.PrecoMinimo.HasValue)
 				busca = busca.Where(h => h.PrecoPorNoite >= filtro.PrecoMinimo.Value);
@@ -37,11 +41,11 @@ namespace ReservaHospedagens.Api.Modules.Hospedagens.Repositories
 			if(filtro.PrecoMaximo.HasValue)
 				busca = busca.Where(h => h.PrecoPorNoite <= filtro.PrecoMaximo.Value);
 
-			//filtro quaantidade de hospedes
+			//filtro quantidade de hospedes
 			if(filtro.CapacidadeHospedes.HasValue) 
 				busca = busca.Where(h => h.CapacidadeHospedes >= filtro.CapacidadeHospedes.Value);
 
-			//filtro interseção de datas reservadas/bloqueadas
+			//filtro interseção de datas reservadas/bloqueadas (no momento considerando apenas bloqueios -> ALTERAR DEPOIS PARA CONSIDERAR RESERVAS)
 			if(filtro.CheckIn.HasValue && filtro.CheckOut.HasValue)
 			{
 				var dataInicio = filtro.CheckIn.Value;
@@ -49,7 +53,7 @@ namespace ReservaHospedagens.Api.Modules.Hospedagens.Repositories
 
 				//busca hospedagens que não tenham datas de reserva/bloqueio que sobreponham a data do filtro 
 				busca = busca.Where(h => !h.Bloqueios.Any(
-					b => b.CheckIn <= dataFim && b.CheckOut >= dataInicio
+					b => b.DataInicio <= dataFim && b.DataFim >= dataInicio //definir regra de interseção correta e ajustar futuramente
 					));
 			}
 
@@ -63,11 +67,10 @@ namespace ReservaHospedagens.Api.Modules.Hospedagens.Repositories
 				.ToListAsync();
 
 			return (hospedagens, totalRegistros);
-	
 		} 
 
 		//metodo de buscar por id
-		public async Task<HospedagemModel?> GetByIdAsync(int id)
+		public async Task<HospedagemModel?> GetHospedagemByIdAsync(int id)
 		{
 			return await _context.Hospedagens
 				.AsNoTracking()
@@ -77,7 +80,7 @@ namespace ReservaHospedagens.Api.Modules.Hospedagens.Repositories
 				.FirstOrDefaultAsync(h => h.Id == id && h.Status == HospedagemModel.StatusHospedagem.PUBLICADO);
 		}
 
-		public async Task<List<AvaliacaoModel>> getUltimasAvaliacoesAsync(int hospedagemId, int quantidade)
+		public async Task<List<AvaliacaoModel>> GetUltimasAvaliacoesAsync(int hospedagemId, int quantidade)
 		{
 			return await _context.Avaliacoes
 				.AsNoTracking()
