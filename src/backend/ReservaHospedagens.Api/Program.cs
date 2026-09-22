@@ -40,9 +40,10 @@ builder.Services.AddScoped<IUsuarioRepository, UsuarioRepository>();
 builder.Services.AddScoped<IUsuarioService, UsuarioService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<ITokenService, TokenService>();
-
 builder.Services.AddScoped<IHospedagemBuscaRepository, HospedagemBuscaRepository>();
 builder.Services.AddScoped<IHospedagemBuscaService, HospedagemBuscaService>();
+builder.Services.AddScoped<ReservaHospedagens.Api.Modules.GestaoHospedagens.Repositories.IGestaoHospedagensRepository, ReservaHospedagens.Api.Modules.GestaoHospedagens.Repositories.GestaoHospedagensRepository>();
+builder.Services.AddScoped<ReservaHospedagens.Api.Modules.GestaoHospedagens.Services.IGestaoHospedagensService, ReservaHospedagens.Api.Modules.GestaoHospedagens.Services.GestaoHospedagensService>();
 
 builder.Services
     .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
