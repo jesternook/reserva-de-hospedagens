@@ -1,0 +1,183 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Luanna\\OneDrive - sga.pucminas.br\\26-2\\Nova pasta\\src\\backend\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{40C4B405-3BDF-43C9-B62D-02C10AD1B3DD}|ReservaHospedagens.Api\\ReservaHospedagens.Api.csproj|c:\\users\\luanna\\onedrive - sga.pucminas.br\\26-2\\nova pasta\\src\\backend\\reservahospedagens.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{40C4B405-3BDF-43C9-B62D-02C10AD1B3DD}|ReservaHospedagens.Api\\ReservaHospedagens.Api.csproj|solutionrelative:reservahospedagens.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{40C4B405-3BDF-43C9-B62D-02C10AD1B3DD}|ReservaHospedagens.Api\\ReservaHospedagens.Api.csproj|c:\\users\\luanna\\onedrive - sga.pucminas.br\\26-2\\nova pasta\\src\\backend\\reservahospedagens.api\\modules\\gestaohospedagens\\controllers\\gestaohospedagenscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{40C4B405-3BDF-43C9-B62D-02C10AD1B3DD}|ReservaHospedagens.Api\\ReservaHospedagens.Api.csproj|solutionrelative:reservahospedagens.api\\modules\\gestaohospedagens\\controllers\\gestaohospedagenscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{40C4B405-3BDF-43C9-B62D-02C10AD1B3DD}|ReservaHospedagens.Api\\ReservaHospedagens.Api.csproj|c:\\users\\luanna\\onedrive - sga.pucminas.br\\26-2\\nova pasta\\src\\backend\\reservahospedagens.api\\modules\\gestaohospedagens\\services\\gestaohospedagensservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{40C4B405-3BDF-43C9-B62D-02C10AD1B3DD}|ReservaHospedagens.Api\\ReservaHospedagens.Api.csproj|solutionrelative:reservahospedagens.api\\modules\\gestaohospedagens\\services\\gestaohospedagensservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{40C4B405-3BDF-43C9-B62D-02C10AD1B3DD}|ReservaHospedagens.Api\\ReservaHospedagens.Api.csproj|c:\\users\\luanna\\onedrive - sga.pucminas.br\\26-2\\nova pasta\\src\\backend\\reservahospedagens.api\\modules\\gestaohospedagens\\schemas\\acomodacaoresponse.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{40C4B405-3BDF-43C9-B62D-02C10AD1B3DD}|ReservaHospedagens.Api\\ReservaHospedagens.Api.csproj|solutionrelative:reservahospedagens.api\\modules\\gestaohospedagens\\schemas\\acomodacaoresponse.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{40C4B405-3BDF-43C9-B62D-02C10AD1B3DD}|ReservaHospedagens.Api\\ReservaHospedagens.Api.csproj|c:\\users\\luanna\\onedrive - sga.pucminas.br\\26-2\\nova pasta\\src\\backend\\reservahospedagens.api\\modules\\gestaohospedagens\\schemas\\criarbloqueiorequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{40C4B405-3BDF-43C9-B62D-02C10AD1B3DD}|ReservaHospedagens.Api\\ReservaHospedagens.Api.csproj|solutionrelative:reservahospedagens.api\\modules\\gestaohospedagens\\schemas\\criarbloqueiorequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{40C4B405-3BDF-43C9-B62D-02C10AD1B3DD}|ReservaHospedagens.Api\\ReservaHospedagens.Api.csproj|c:\\users\\luanna\\onedrive - sga.pucminas.br\\26-2\\nova pasta\\src\\backend\\reservahospedagens.api\\modules\\gestaohospedagens\\repositories\\gestaohospedagensrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{40C4B405-3BDF-43C9-B62D-02C10AD1B3DD}|ReservaHospedagens.Api\\ReservaHospedagens.Api.csproj|solutionrelative:reservahospedagens.api\\modules\\gestaohospedagens\\repositories\\gestaohospedagensrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{40C4B405-3BDF-43C9-B62D-02C10AD1B3DD}|ReservaHospedagens.Api\\ReservaHospedagens.Api.csproj|c:\\users\\luanna\\onedrive - sga.pucminas.br\\26-2\\nova pasta\\src\\backend\\reservahospedagens.api\\modules\\gestaohospedagens\\schemas\\atualizaracomodacaorequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{40C4B405-3BDF-43C9-B62D-02C10AD1B3DD}|ReservaHospedagens.Api\\ReservaHospedagens.Api.csproj|solutionrelative:reservahospedagens.api\\modules\\gestaohospedagens\\schemas\\atualizaracomodacaorequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{40C4B405-3BDF-43C9-B62D-02C10AD1B3DD}|ReservaHospedagens.Api\\ReservaHospedagens.Api.csproj|c:\\users\\luanna\\onedrive - sga.pucminas.br\\26-2\\nova pasta\\src\\backend\\reservahospedagens.api\\modules\\gestaohospedagens\\schemas\\criaracomodacaorequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{40C4B405-3BDF-43C9-B62D-02C10AD1B3DD}|ReservaHospedagens.Api\\ReservaHospedagens.Api.csproj|solutionrelative:reservahospedagens.api\\modules\\gestaohospedagens\\schemas\\criaracomodacaorequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{40C4B405-3BDF-43C9-B62D-02C10AD1B3DD}|ReservaHospedagens.Api\\ReservaHospedagens.Api.csproj|c:\\users\\luanna\\onedrive - sga.pucminas.br\\26-2\\nova pasta\\src\\backend\\reservahospedagens.api\\modules\\gestaohospedagens\\repositories\\igestaohospedagensrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{40C4B405-3BDF-43C9-B62D-02C10AD1B3DD}|ReservaHospedagens.Api\\ReservaHospedagens.Api.csproj|solutionrelative:reservahospedagens.api\\modules\\gestaohospedagens\\repositories\\igestaohospedagensrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{40C4B405-3BDF-43C9-B62D-02C10AD1B3DD}|ReservaHospedagens.Api\\ReservaHospedagens.Api.csproj|c:\\users\\luanna\\onedrive - sga.pucminas.br\\26-2\\nova pasta\\src\\backend\\reservahospedagens.api\\modules\\gestaohospedagens\\services\\igestaohospedagensservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{40C4B405-3BDF-43C9-B62D-02C10AD1B3DD}|ReservaHospedagens.Api\\ReservaHospedagens.Api.csproj|solutionrelative:reservahospedagens.api\\modules\\gestaohospedagens\\services\\igestaohospedagensservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\Luanna\\OneDrive - sga.pucminas.br\\26-2\\Nova pasta\\src\\backend\\ReservaHospedagens.Api\\Program.cs",
+              "RelativeDocumentMoniker": "ReservaHospedagens.Api\\Program.cs",
+              "ToolTip": "C:\\Users\\Luanna\\OneDrive - sga.pucminas.br\\26-2\\Nova pasta\\src\\backend\\ReservaHospedagens.Api\\Program.cs",
+              "RelativeToolTip": "ReservaHospedagens.Api\\Program.cs",
+              "ViewState": "AgIAAC4AAAAAAAAAAAAiwDIAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-22T14:24:02.871Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "GestaoHospedagensController.cs",
+              "DocumentMoniker": "C:\\Users\\Luanna\\OneDrive - sga.pucminas.br\\26-2\\Nova pasta\\src\\backend\\ReservaHospedagens.Api\\Modules\\GestaoHospedagens\\Controllers\\GestaoHospedagensController.cs",
+              "RelativeDocumentMoniker": "ReservaHospedagens.Api\\Modules\\GestaoHospedagens\\Controllers\\GestaoHospedagensController.cs",
+              "ToolTip": "C:\\Users\\Luanna\\OneDrive - sga.pucminas.br\\26-2\\Nova pasta\\src\\backend\\ReservaHospedagens.Api\\Modules\\GestaoHospedagens\\Controllers\\GestaoHospedagensController.cs",
+              "RelativeToolTip": "ReservaHospedagens.Api\\Modules\\GestaoHospedagens\\Controllers\\GestaoHospedagensController.cs",
+              "ViewState": "AgIAACwAAAAAAAAAAAAIwDwAAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-22T14:20:56.492Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "GestaoHospedagensService.cs",
+              "DocumentMoniker": "C:\\Users\\Luanna\\OneDrive - sga.pucminas.br\\26-2\\Nova pasta\\src\\backend\\ReservaHospedagens.Api\\Modules\\GestaoHospedagens\\Services\\GestaoHospedagensService.cs",
+              "RelativeDocumentMoniker": "ReservaHospedagens.Api\\Modules\\GestaoHospedagens\\Services\\GestaoHospedagensService.cs",
+              "ToolTip": "C:\\Users\\Luanna\\OneDrive - sga.pucminas.br\\26-2\\Nova pasta\\src\\backend\\ReservaHospedagens.Api\\Modules\\GestaoHospedagens\\Services\\GestaoHospedagensService.cs",
+              "RelativeToolTip": "ReservaHospedagens.Api\\Modules\\GestaoHospedagens\\Services\\GestaoHospedagensService.cs",
+              "ViewState": "AgIAAHsAAAAAAAAAAAAswIYAAABLAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-21T17:59:46.174Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "GestaoHospedagensRepository.cs",
+              "DocumentMoniker": "C:\\Users\\Luanna\\OneDrive - sga.pucminas.br\\26-2\\Nova pasta\\src\\backend\\ReservaHospedagens.Api\\Modules\\GestaoHospedagens\\Repositories\\GestaoHospedagensRepository.cs",
+              "RelativeDocumentMoniker": "ReservaHospedagens.Api\\Modules\\GestaoHospedagens\\Repositories\\GestaoHospedagensRepository.cs",
+              "ToolTip": "C:\\Users\\Luanna\\OneDrive - sga.pucminas.br\\26-2\\Nova pasta\\src\\backend\\ReservaHospedagens.Api\\Modules\\GestaoHospedagens\\Repositories\\GestaoHospedagensRepository.cs",
+              "RelativeToolTip": "ReservaHospedagens.Api\\Modules\\GestaoHospedagens\\Repositories\\GestaoHospedagensRepository.cs",
+              "ViewState": "AgIAABEAAAAAAAAAAAAwwCUAAABAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-21T17:49:48.642Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "IGestaoHospedagensRepository.cs",
+              "DocumentMoniker": "C:\\Users\\Luanna\\OneDrive - sga.pucminas.br\\26-2\\Nova pasta\\src\\backend\\ReservaHospedagens.Api\\Modules\\GestaoHospedagens\\Repositories\\IGestaoHospedagensRepository.cs",
+              "RelativeDocumentMoniker": "ReservaHospedagens.Api\\Modules\\GestaoHospedagens\\Repositories\\IGestaoHospedagensRepository.cs",
+              "ToolTip": "C:\\Users\\Luanna\\OneDrive - sga.pucminas.br\\26-2\\Nova pasta\\src\\backend\\ReservaHospedagens.Api\\Modules\\GestaoHospedagens\\Repositories\\IGestaoHospedagensRepository.cs",
+              "RelativeToolTip": "ReservaHospedagens.Api\\Modules\\GestaoHospedagens\\Repositories\\IGestaoHospedagensRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAABRAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-21T17:47:52.723Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "AcomodacaoResponse.cs",
+              "DocumentMoniker": "C:\\Users\\Luanna\\OneDrive - sga.pucminas.br\\26-2\\Nova pasta\\src\\backend\\ReservaHospedagens.Api\\Modules\\GestaoHospedagens\\Schemas\\AcomodacaoResponse.cs",
+              "RelativeDocumentMoniker": "ReservaHospedagens.Api\\Modules\\GestaoHospedagens\\Schemas\\AcomodacaoResponse.cs",
+              "ToolTip": "C:\\Users\\Luanna\\OneDrive - sga.pucminas.br\\26-2\\Nova pasta\\src\\backend\\ReservaHospedagens.Api\\Modules\\GestaoHospedagens\\Schemas\\AcomodacaoResponse.cs",
+              "RelativeToolTip": "ReservaHospedagens.Api\\Modules\\GestaoHospedagens\\Schemas\\AcomodacaoResponse.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAAACAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-21T17:41:04.145Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "CriarAcomodacaoRequest.cs",
+              "DocumentMoniker": "C:\\Users\\Luanna\\OneDrive - sga.pucminas.br\\26-2\\Nova pasta\\src\\backend\\ReservaHospedagens.Api\\Modules\\GestaoHospedagens\\Schemas\\CriarAcomodacaoRequest.cs",
+              "RelativeDocumentMoniker": "ReservaHospedagens.Api\\Modules\\GestaoHospedagens\\Schemas\\CriarAcomodacaoRequest.cs",
+              "ToolTip": "C:\\Users\\Luanna\\OneDrive - sga.pucminas.br\\26-2\\Nova pasta\\src\\backend\\ReservaHospedagens.Api\\Modules\\GestaoHospedagens\\Schemas\\CriarAcomodacaoRequest.cs",
+              "RelativeToolTip": "ReservaHospedagens.Api\\Modules\\GestaoHospedagens\\Schemas\\CriarAcomodacaoRequest.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-21T17:27:15.285Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "AtualizarAcomodacaoRequest.cs",
+              "DocumentMoniker": "C:\\Users\\Luanna\\OneDrive - sga.pucminas.br\\26-2\\Nova pasta\\src\\backend\\ReservaHospedagens.Api\\Modules\\GestaoHospedagens\\Schemas\\AtualizarAcomodacaoRequest.cs",
+              "RelativeDocumentMoniker": "ReservaHospedagens.Api\\Modules\\GestaoHospedagens\\Schemas\\AtualizarAcomodacaoRequest.cs",
+              "ToolTip": "C:\\Users\\Luanna\\OneDrive - sga.pucminas.br\\26-2\\Nova pasta\\src\\backend\\ReservaHospedagens.Api\\Modules\\GestaoHospedagens\\Schemas\\AtualizarAcomodacaoRequest.cs",
+              "RelativeToolTip": "ReservaHospedagens.Api\\Modules\\GestaoHospedagens\\Schemas\\AtualizarAcomodacaoRequest.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAACAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-21T17:36:06.998Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "CriarBloqueioRequest.cs",
+              "DocumentMoniker": "C:\\Users\\Luanna\\OneDrive - sga.pucminas.br\\26-2\\Nova pasta\\src\\backend\\ReservaHospedagens.Api\\Modules\\GestaoHospedagens\\Schemas\\CriarBloqueioRequest.cs",
+              "RelativeDocumentMoniker": "ReservaHospedagens.Api\\Modules\\GestaoHospedagens\\Schemas\\CriarBloqueioRequest.cs",
+              "ToolTip": "C:\\Users\\Luanna\\OneDrive - sga.pucminas.br\\26-2\\Nova pasta\\src\\backend\\ReservaHospedagens.Api\\Modules\\GestaoHospedagens\\Schemas\\CriarBloqueioRequest.cs",
+              "RelativeToolTip": "ReservaHospedagens.Api\\Modules\\GestaoHospedagens\\Schemas\\CriarBloqueioRequest.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAACAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-21T17:37:42.664Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "IGestaoHospedagensService.cs",
+              "DocumentMoniker": "C:\\Users\\Luanna\\OneDrive - sga.pucminas.br\\26-2\\Nova pasta\\src\\backend\\ReservaHospedagens.Api\\Modules\\GestaoHospedagens\\Services\\IGestaoHospedagensService.cs",
+              "RelativeDocumentMoniker": "ReservaHospedagens.Api\\Modules\\GestaoHospedagens\\Services\\IGestaoHospedagensService.cs",
+              "ToolTip": "C:\\Users\\Luanna\\OneDrive - sga.pucminas.br\\26-2\\Nova pasta\\src\\backend\\ReservaHospedagens.Api\\Modules\\GestaoHospedagens\\Services\\IGestaoHospedagensService.cs",
+              "RelativeToolTip": "ReservaHospedagens.Api\\Modules\\GestaoHospedagens\\Services\\IGestaoHospedagensService.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAQwAgAAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-21T17:59:12.372Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
