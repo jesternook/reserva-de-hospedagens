@@ -6,6 +6,7 @@
 		public int Id { get; set; }
 		public string Titulo { get; set; } = string.Empty;
 		public string Cidade { get; set; } = string.Empty;
+		public string Estado {  get; set; } = string.Empty;
 		public string Descricao {  get; set; } = string.Empty;
 		public decimal PrecoPorNoite { get; set; }
 		public int CapacidadeHospedes { get; set; }

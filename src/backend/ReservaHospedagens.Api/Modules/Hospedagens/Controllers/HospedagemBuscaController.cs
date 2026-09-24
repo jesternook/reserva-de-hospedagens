@@ -36,9 +36,9 @@ namespace ReservaHospedagens.Api.Modules.Hospedagens.Controllers
 		//GET : api/v1/hospedagens/{id}
 		[HttpGet("{id:int}")]
 		[AllowAnonymous]
-		public async Task<IActionResult> GetById(int id)
+		public async Task<IActionResult> GetHospedagemById(int id)
 		{
-			var hospedagem = await _buscaService.GetByIdAsync(id);
+			var hospedagem = await _buscaService.GetHospedagemByIdAsync(id);
 
 			if(hospedagem == null)
 				return NotFound(new { mensagem = "Hospedagem não encontrada ou indisponível." });

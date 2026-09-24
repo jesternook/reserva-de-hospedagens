@@ -9,8 +9,8 @@ namespace ReservaHospedagens.Api.Modules.Hospedagens.Repositories
 	{
 		//metodos de busca 
 		Task<(List<HospedagemModel> Hospedagens, int TotalRegistros)> BuscarComFiltrosAsync(FiltroBuscaRequest filtro);
-		Task<HospedagemModel?> GetByIdAsync(int id);
-		Task<List<AvaliacaoModel>> getUltimasAvaliacoesAsync(int hospedagemId, int quantidade);
+		Task<HospedagemModel?> GetHospedagemByIdAsync(int id);
+		Task<List<AvaliacaoModel>> GetUltimasAvaliacoesAsync(int hospedagemId, int quantidade);
 	}
 
 }

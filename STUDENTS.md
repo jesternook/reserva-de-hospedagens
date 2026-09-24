@@ -12,7 +12,7 @@ Esses dados servem como chave primária para realizar o acompanhamento do reposi
 | :---: | :--- | :--- | :--- |
 | **Aluno 1** | Gabriel Eger | `GabrielEger2` | APIs Backend / DevOps |
 | **Aluno 2** | [Luanna Gyovana Rodrigues da Silva] | `luannagyo` | [APIs Backend] |
-| **Aluno 3** | [Insira Nome Completo] | `username_github_3` | [Ex: Frontend Web / Testes] |
+| **Aluno 3** | Matheus Fernandes da Silva Otoni | `mfotoni` | [Ex: Frontend Web / Testes] |
 | **Aluno 4** |  Maria Eduarda Borges  |   `mariaesborges`   | APIs Backend / Banco de Dados] |
 | **Aluno 5** | [Insira Nome Completo] | `username_github_5` | [Ex: Frontend Mobile] |
 | **Aluno 6** | [Insira Nome Completo] | `username_github_6` | [Ex: Designer / Frontend Mobile] |

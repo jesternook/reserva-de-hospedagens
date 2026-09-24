@@ -44,7 +44,7 @@ namespace ReservaHospedagens.Api.Modules.Hospedagens.Services
 						);
 				}
 
-				if (filtro.CheckOut.Value.Date <= hoje)
+				if (filtro.CheckOut.Value.Date <= filtro.CheckIn.Value.Date)
 				{
 					throw new ApiException(
 						StatusCodes.Status400BadRequest,
@@ -71,6 +71,7 @@ namespace ReservaHospedagens.Api.Modules.Hospedagens.Services
 				Id = h.Id,
 				Titulo = h.Titulo,
 				Cidade = h.Cidade,
+				Estado = h.Estado,
 				PrecoPorNoite = h.PrecoPorNoite,
 				CapacidadeHospedes = h.CapacidadeHospedes,
 				FotoCapa = h.FotoCapa,
@@ -82,12 +83,12 @@ namespace ReservaHospedagens.Api.Modules.Hospedagens.Services
 		}
 
 		//busca de hospedagem por id (detalhes)
-		public async Task<HospedagemDetalhesPublicoResponse?> GetByIdAsync(int id)
+		public async Task<HospedagemDetalhesPublicoResponse?> GetHospedagemByIdAsync(int id)
 		{
-			var h = await _repository.GetByIdAsync(id);
+			var h = await _repository.GetHospedagemByIdAsync(id);
 			if (h == null) return null;
 
-			var ultimasAvaliacoes = await _repository.getUltimasAvaliacoesAsync(id, 5);
+			var ultimasAvaliacoes = await _repository.GetUltimasAvaliacoesAsync(id, 5);
 
 			return new HospedagemDetalhesPublicoResponse
 			{
@@ -95,6 +96,7 @@ namespace ReservaHospedagens.Api.Modules.Hospedagens.Services
 				Titulo = h.Titulo,
 				Descricao = h.Descricao,
 				Cidade = h.Cidade,
+				Estado = h.Estado,
 				PrecoPorNoite = h.PrecoPorNoite,
 				CapacidadeHospedes = h.CapacidadeHospedes,
 				FotoCapa = h.FotoCapa,
