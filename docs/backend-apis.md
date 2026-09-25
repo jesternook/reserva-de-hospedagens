@@ -32,7 +32,7 @@ Ao final desta Etapa, cada aluno será avaliado individualmente nestas 6 compet�
 | :---: | :---: | :---: | :--- | :--- | :---: | :---: | :--- | :---: |
 | **H36b** | `T2.1` | `ATV2.1` | Configuração do Boilerplate da API, Roteamento e Inicialização | Gabriel Eger | `GabrielEger2` | `✔️ Entregue` | [Instalação/README](../src/backend/README.md) | [x] |
 | **H36b** | `T2.2` | `ATV2.1` | Modelagem e Persistência de Dados (Conexão DB, ORM, Schemas) | Luanna Gyovana Rodrigues da Silva | `luannagyo` | `✔️ Entregue` | [Seção 2.1](#21-schema-e-diagrama-entidade-relacionamento) | [ ] |
-| **H36b** | `T2.3` | `ATV2.1` | Implementação de Endpoints CRUD e Lógica de Negócios Principal | [Luanna Gyovana Rodrigues da Silva] | `luannagyo` | `✔️ Entregue` | [Seção 3.0](#3-especificacao-avancada-de-endpoints) | [ ] |
+| **H36b** | `T2.3` | `ATV2.1` | Implementação de Endpoints CRUD e Lógica de Negócios Principal | Luanna Gyovana Rodrigues da Silva | `luannagyo` | `✔️ Entregue` | [Seção 3.0](#3-especificacao-avancada-de-endpoints) | [ ] |
 | **H36b** | `T2.4` | `ATV2.1` | Mecanismo de Segurança da API (Autenticação/Autorização JWT) | Gabriel Eger | `GabrielEger2` | `✔️ Entregue` | [Seção 3.3](#33-seguranca-e-autorizacao) | [x] |
 | **H35b** | `T2.5` | `ATV2.1` | Gateway, Integração de Serviços Web e Clientes HTTP Externos | [Nome do Aluno 5] | `username5` | `⌛ Não Iniciado` | [Seção 2.2](#22-integracao-e-infraestrutura-distribuida) | [ ] |
 | **H36c** | `T2.6` | `ATV2.2` | Desenvolvimento de Testes Automatizados (Unitários/Integração) | [Nome do Aluno 6] | `username6` | `⌛ Não Iniciado` | [Seção 4.0](#4-estrategia-e-relatorio-de-testes-automatizados) | [ ] |
@@ -326,11 +326,14 @@ Abaixo devem estar listados os contratos reais que foram ou serão implementados
 | :---: | :--- | :--- | :---: | :---: |
 | `POST` | `/api/v1/usuarios` | Cadastro de usuário (hóspede ou proprietário) | Não | Gabriel Eger |
 | `POST` | `/api/v1/auth/login` | Autenticação e emissão de token JWT | Não | Gabriel Eger |
-| `GET`	| `/api/v1/hospedagens` | Busca e listagem geral de acomodações com filtros | Não | Luanna |
-| `GET` |	`/api/v1/hospedagens/{id}`|	Detalhes completos de uma acomodação específica | Não | Luanna |
-| `POST` | `/api/v1/hospedagens`|	Cadastro de nova acomodação | Sim (Proprietário) | Luanna |
-| `PUT` |	`/api/v1/hospedagens/{id}`| Atualização integral dos dados do anúncio |Sim (Proprietário - Dono) | Luanna |
-| `DELETE` | `/api/v1/hospedagens/{id}`| Desativação lógica (soft delete) do anúncio |Sim (Proprietário - Dono) | Luanna |
+| `GET` | `/api/v1/hospedagens` | Busca e listagem geral de acomodações com filtros | Não | Luanna Gyovana |
+| `GET` | `/api/v1/hospedagens/{id}` | Detalhes públicos de uma acomodação específica | Não | Luanna Gyovana |
+| `POST` | `/api/v1/gestao-hospedagens` | Cadastro de nova acomodação com fotos e endereço completo | Sim (`PROPRIETARIO`) | Luanna Gyovana |
+| `GET` | `/api/v1/gestao-hospedagens/{id}` | Detalhes completos da acomodação para o proprietário | Não (`AllowAnonymous`) | Luanna Gyovana |
+| `GET` | `/api/v1/gestao-hospedagens/minhas-propriedades` | Listagem das acomodações pertencentes ao proprietário autenticado | Sim (`PROPRIETARIO`) | Luanna Gyovana |
+| `PUT` | `/api/v1/gestao-hospedagens/{id}` | Atualização integral dos dados cadastrais do anúncio | Sim (`PROPRIETARIO` - Dono) | Luanna Gyovana |
+| `DELETE` | `/api/v1/gestao-hospedagens/{id}` | Desativação lógica (*soft delete*) alterando status para `EXCLUIDO` | Sim (`PROPRIETARIO` - Dono) | Luanna Gyovana |
+| `POST` | `/api/v1/gestao-hospedagens/{id}/bloqueios` | Bloqueio manual de datas na agenda da acomodação | Sim (`PROPRIETARIO` - Dono) | Luanna Gyovana |
 
 ---
 
@@ -383,21 +386,29 @@ As respostas de erro de toda a API seguem o envelope único definido na Etapa 1:
 - **Erros**:
   - `401 Unauthorized` (`CREDENCIAIS_INVALIDAS`): e-mail inexistente **ou** senha incorreta — a mensagem é propositalmente a mesma nos dois casos para não revelar quais e-mails possuem cadastro (prevenção de enumeração de usuários).
 
-#### Endpoint: POST /api/v1/hospedagens (Cadastro de Hospedagem)
+#### Endpoint:` POST /api/v1/hospedagens` (Cadastro de Hospedagem)
 - **Autenticação**: Requer token JWT com claim role = "PROPRIETARIO". O proprietarioId é extraído do claim sub do token.
 - **Payload de Entrada (JSON)**:
  ```json
 {
   "titulo": "Chalé Vista da Serra",
   "descricao": "Chalé acolhedor para 4 pessoas com lareira e vista panorâmica.",
+  "cep": "35400-000",
+  "logradouro": "Estrada da Serra",
+  "numero": "km 3",
+  "complemento": "Sítio Primavera",
+  "bairro": "Zona Rural",
   "cidade": "Ouro Preto",
   "estado": "MG",
-  "endereco": "Estrada da Serra, km 3",
-  "capacidade": 4,
-  "precoPorNoite": 250.00
+  "capacidadeHospedes": 4,
+  "precoPorNoite": 250.00,
+  "fotosUrls": [
+    "https://storage.exemplo.com/hosp12-capa.jpg",
+    "https://storage.exemplo.com/hosp12-quarto.jpg"
+  ]
 }
 ```
-- **Validações**: titulo obrigatório (máx 150 caracteres); cidade, estado (2 dígitos) e endereco obrigatórios; capacidade maior que zero; precoPorNoite estritamente positivo.
+- **Validações**: titulo, descricao, cep, logradouro, numero, bairro, cidade e estado obrigatórios; capacidadeHospedes superior a zero; precoPorNoite estritamente positivo.
 - **Resposta de Sucesso (`200 OK`)**:
   ```json
   {
@@ -407,71 +418,101 @@ As respostas de erro de toda a API seguem o envelope único definido na Etapa 1:
   "descricao": "Chalé acolhedor para 4 pessoas com lareira e vista panorâmica.",
   "cidade": "Ouro Preto",
   "estado": "MG",
-  "endereco": "Estrada da Serra, km 3",
-  "capacidade": 4,
+  "capacidadeHospedes": 4,
   "precoPorNoite": 250.00,
   "status": "PUBLICADO",
-  "criadoEm": "2026-09-08T19:00:00Z"
-  }
-- **Erros**:
-  - `400 Bad Request` (`DADOS_INVALIDOS`): violação das restrições de validação.
-  - `401 Unauthorized`  (`NAO_AUTENTICADO`): token JWT ausente ou expirado.
-  - `403 Forbidden` (`ACESSO_NEGADO`): usuário autenticado possui perfil HOSPEDE.
-
-#### Endpoint: GET /api/v1/hospedagens/{id} (Detalhes da Hospedagem)
-- **Autenticação**: Pública (não requer token).
-- **Parâmetros de Rota**: id (inteiro).
-- **Resposta de Sucesso (`200 OK`)**:
-```json
-{
-  "id": 12,
-  "proprietarioId": 15,
-  "titulo": "Chalé Vista da Serra",
-  "descricao": "Chalé acolhedor para 4 pessoas com lareira e vista panorâmica.",
-  "cidade": "Ouro Preto",
-  "estado": "MG",
-  "endereco": "Estrada da Serra, km 3",
-  "capacidade": 4,
-  "precoPorNoite": 250.00,
-  "status": "PUBLICADO",
+  "criadoEm": "2026-09-08T19:00:00Z",
   "fotos": [
-    { "id": 1, "url": "https://storage.exemplo.com/hosp12-1.jpg", "ordem": 1 }
+    { "id": 1, "url": "https://storage.exemplo.com/hosp12-capa.jpg", "ordem": 1 },
+    { "id": 2, "url": "https://storage.exemplo.com/hosp12-quarto.jpg", "ordem": 2 }
   ]
 }
+- **Erros**:
+  - `400 Bad Request` (`DADOS_INVALIDOS`): dados em desacordo com as regras de validação.
+  - `401 Unauthorized`  (`NAO_AUTENTICADO`): token JWT ausente ou expirado.
+  - `403 Forbidden` (`ACESSO_NEGADO`): utilizador sem perfil de proprietário.
+
+#### Endpoint:` GET /api/v1/gestao-hospedagens/minhas-propriedades`(Listagem do Proprietário)
+- **Autenticação**: Requer token JWT com perfil PROPRIETARIO. O filtro é realizado automaticamente pelo identificador extraído do token.
+- **Resposta de Sucesso (`200 OK`)**:
+```json
+[
+  {
+    "id": 12,
+    "proprietarioId": 15,
+    "titulo": "Chalé Vista da Serra",
+    "descricao": "Chalé acolhedor para 4 pessoas com lareira e vista panorâmica.",
+    "cidade": "Ouro Preto",
+    "estado": "MG",
+    "capacidadeHospedes": 4,
+    "precoPorNoite": 250.00,
+    "status": "PUBLICADO",
+    "criadoEm": "2026-09-08T19:00:00Z",
+    "fotos": [
+      { "id": 1, "url": "https://storage.exemplo.com/hosp12-capa.jpg", "ordem": 1 }
+    ]
+  }
+]
 ```
 - **Erros**:
-  - `404 Not Found` (`HOSPEDAGEM_NAO_ENCONTRADA`): acomodação inexistente ou inativa.
+  - `401 Unauthorized` (`NAO_AUTENTICADO`): credenciais ausentes.
+  - `403 Forbidden` (`ACESSO_NEGADO`): perfil inválido.
 
-#### Endpoint: PUT /api/v1/hospedagens/{id} (Edição de Hospedagem)
-- **Autenticação**: Requer token JWT com claim role = "PROPRIETARIO". O sub do token deve ser idêntico ao proprietarioId do registro.
+#### Endpoint:` PUT/api/v1/gestao-hospedagens/{id} `(Edição de Hospedagem)
+- **Autenticação**:Requer token JWT de perfil PROPRIETARIO. O serviço valida se o solicitante é o titular do registo.
+- **Parâmetros de Rota**: id (inteiro).
 - **Payload de Entrada (JSON)**:
 ```json
 {
   "titulo": "Chalé Vista da Serra - Luxo",
   "descricao": "Chalé reformado com banheira de hidromassagem e lareira.",
-  "cidade": "Ouro Preto",
-  "estado": "MG",
-  "endereco": "Estrada da Serra, km 3",
-  "capacidade": 4,
-  "precoPorNoite": 320.00
+  "capacidadeHospedes": 4,
+  "precoPorNoite": 320.00,
+  "status": "PUBLICADO"
 }
 ```
-- **Resposta de Sucesso (`200 OK`)**:
+- **Resposta de Sucesso (`200 OK`)**: Retorna o objeto AcomodacaoResponse com os dados atualizados e atualizadoEm registado
 - **Erros**:
   - `400 Bad Request` (`DADOS_INVALIDOS`): dados em desacordo com as regras de validação.
   - `401 Unauthorized` (`NAO_AUTENTICADO`): sem credenciais.
   - `403 Forbidden` (`ACESSO_NEGADO`): usuário logado não é o proprietário desta hospedagem.
   - `404 Not Found` (`HOSPEDAGEM_NAO_ENCONTRADA`): id informado não existe.
 
- #### Endpoint: DELETE /api/v1/hospedagens/{id} (Exclusão Lógica)
- - **Autenticação**: Requer token JWT de perfil PROPRIETARIO e verificação de posse do recurso.
- - **Regra de Negócio**: Não remove fisicamente o registro da base para preservar histórico financeiro e integridade referencial. O status da hospedagem é alterado para **EXCLUIDO**
+ #### Endpoint:` DELETE /api/v1/gestao-hospedagens/{id} `(Exclusão Lógica)
+ - **Autenticação**: Requer token JWT de perfil PROPRIETARIO e posse comprovada sobre o recurso.
+ - **Regra de Negócio**: Aplicação de exclusão lógica (soft delete). O registo não é eliminado fisicamente do banco de dados para preservar o histórico financeiro e integridade de reservas/avaliações passadas; o campo status é alterado para **EXCLUIDO**.
  - **Resposta de Sucesso** (`204 No Content`).
  - **Erros**:
-   - `403 Forbidden` (`ACESSO_NEGADO`): tentativa de exclusão por usuário que não é o anunciante.
-   - `409 Conflict` (`HOSPEDAGEM_POSSUI_RESERVAS_ATIVAS`): caso existam reservas com status CONFIRMADA em datas futuras associadas à acomodação.
+   - `401 Unauthorized` (`NAO_AUTENTICADO`): sem token válido.
+   - `403 Forbidden` (`ACESSO_NEGADO`): utilizador não é o proprietário do anúncio.
+   - `404 Not Found` (`HOSPEDAGEM_NAO_ENCONTRADA`): ID inexistente.
+   - `409 Conflict` (`HOSPEDAGEM_POSSUI_RESERVAS_ATIVAS`): caso existam reservas confirmadas em datas futuras.
 
-
+ #### Endpoint:`POST /api/v1/gestao-hospedagens/{id}/bloqueios `(Bloqueio de Agenda)
+ - **Autenticação**: Requer token JWT de perfil PROPRIETARIO e verificação de posse.
+ - **Parâmetros de Rota**: id (inteiro correspondente à acomodação).
+ - **Payload de Entrada (JSON)**:
+   ```json
+   {
+   "checkIn": "2026-10-10T00:00:00Z",
+   "checkOut": "2026-10-15T00:00:00Z",
+   "motivo": "Reforma do telhado e pintura interna"
+   }
+**Validações**: checkIn e checkOut obrigatórios; checkOut não pode ser inferior ou igual ao checkIn
+ - **Resposta de Sucesso** (`201 Created `):
+```json
+{
+  "id": 5,
+  "hospedagemId": 12,
+  "checkIn": "2026-10-10T00:00:00Z",
+  "checkOut": "2026-10-15T00:00:00Z",
+  "motivo": "Reforma do telhado e pintura interna"
+}
+```
+- **Erros**:
+  - `400 Bad Request` (`DATAS_INVALIDAS`): inconsistência no intervalo de datas.
+  - `403 Forbidden` (`ACESSO_NEGADO`): utilizador autenticado não é o titular do imóvel.
+  - `404 Not Found` (`HOSPEDAGEM_NAO_ENCONTRADA`):acomodação não localizada.
 
 *(Os payloads detalhados dos demais endpoints — hospedagens, disponibilidade e reservas — devem ser adicionados aqui pelos respectivos responsáveis técnicos, seguindo a especificação da Etapa 1.)*
 
@@ -574,5 +615,7 @@ O `docker-compose.yml` sobe dois contêineres na mesma rede: `db` (SQL Server 20
 
 1. **DATE, C. J**. *Introdução a Sistemas de Bancos de Dados*. Rio de Janeiro: Elsevier, 2004.
 2. **RICHARDSON, Leonard; RUBY, Sam**. *RESTful Web Services*. O'Reilly Media, 2007.
-3. [Adicione referências de documentação oficial, SGBDs ou bibliotecas utilizadas].
-
+3. **MICROSOFT. *ASP.NET Core Documentation*: Dependency injection in ASP.NET Core**. Microsoft Learn, 2024. Disponível em: <https://learn.microsoft.com/aspnet/core/fundamentals/dependency-injection>.
+4. *MICROSOFT. *Entity Framework Core: Modeling entity types and relationships**. Microsoft Learn, 2024. Disponível em: <https://learn.microsoft.com/ef/core/modeling/>.
+5. *MARTIN, Robert C. *Clean Architecture: A Craftsman's Guide to Software Structure and Design**. Boston: Prentice Hall, 2017.
+[Adicione referências de documentação oficial, SGBDs ou bibliotecas utilizadas].
