@@ -30,10 +30,10 @@ Ao final desta Etapa, cada aluno será avaliado individualmente nestas 6 compet�
 
 | Rubrica Curricular | ID Tarefa | Atividade Semanal | Descrição Detalhada da Tarefa | Estudante Responsável | GitHub Username | Status de Entrega | Evidência/Seção Temática | Autoria Git |
 | :---: | :---: | :---: | :--- | :--- | :---: | :---: | :--- | :---: |
-| **H36b** | `T2.1` | `ATV2.1` | Configuração do Boilerplate da API, Roteamento e Inicialização | Gabriel Eger | `GabrielEger2` | `✔️ Entregue` | [Instalação/README](../src/backend/README.md) | [x] |
-| **H36b** | `T2.2` | `ATV2.1` | Modelagem e Persistência de Dados (Conexão DB, ORM, Schemas) | Luanna Gyovana Rodrigues da Silva | `luannagyo` | `✔️ Entregue` | [Seção 2.1](#21-schema-e-diagrama-entidade-relacionamento) | [ ] |
-| **H36b** | `T2.3` | `ATV2.1` | Implementação de Endpoints CRUD e Lógica de Negócios Principal | Luanna Gyovana Rodrigues da Silva | `luannagyo` | `✔️ Entregue` | [Seção 3.0](#3-especificacao-avancada-de-endpoints) | [ ] |
-| **H36b** | `T2.4` | `ATV2.1` | Mecanismo de Segurança da API (Autenticação/Autorização JWT) | Gabriel Eger | `GabrielEger2` | `✔️ Entregue` | [Seção 3.3](#33-seguranca-e-autorizacao) | [x] |
+| **H36b** | `T2.1` | `ATV2.1` | Configuração do Boilerplate da API, Roteamento e Inicialização | Gabriel Eger | `GabrielEger2` | `✔️ Entregue` | [Instalação/README](../src/backend/README.md), [Seção 1](#1-escopo-e-objetivos-do-backend) | [x] |
+| **H36b** | `T2.2` | `ATV2.1` | Modelagem e Persistência de Dados (Conexão DB, ORM, Schemas) | Luanna Gyovana Rodrigues da Silva | `luannagyo` | `📝 Em Progresso` | [Seção 2.1](#21-schema-e-diagrama-entidade-relacionamento) | [ ] |
+| **H36b** | `T2.3` | `ATV2.1` | Implementação de Endpoints CRUD e Lógica de Negócios Principal | Luanna Gyovana Rodrigues da Silva | `luannagyo` | `📝 Em Progresso` | [Seção 3.0](#3-especificação-avançada-de-endpoints) | [ ] |
+| **H36b** | `T2.4` | `ATV2.1` | Mecanismo de Segurança da API (Autenticação/Autorização JWT) | Gabriel Eger | `GabrielEger2` | `✔️ Entregue` | [Seção 3.3](#33-segurança-e-autorização) | [x] |
 | **H35b** | `T2.5` | `ATV2.1` | Gateway, Integração de Serviços Web e Clientes HTTP Externos | [Nome do Aluno 5] | `username5` | `⌛ Não Iniciado` | [Seção 2.2](#22-integracao-e-infraestrutura-distribuida) | [ ] |
 | **H36c** | `T2.6` | `ATV2.2` | Desenvolvimento de Testes Automatizados (Unitários/Integração) | [Nome do Aluno 6] | `username6` | `⌛ Não Iniciado` | [Seção 4.0](#4-estrategia-e-relatorio-de-testes-automatizados) | [ ] |
 | **H35c** | `T2.7` | `ATV2.1` | Construção de Dockerfile e Configuração de docker-compose | Gabriel Eger | `GabrielEger2` | `✔️ Entregue` | [Seção 5.1](#51-conteinerizacao-de-servicos) | [x] |
@@ -43,7 +43,26 @@ Ao final desta Etapa, cada aluno será avaliado individualmente nestas 6 compet�
 
 # 1. Escopo e Objetivos do Backend
 
-[Insira aqui uma breve introdução descrevendo o papel e os objetivos técnicos do seu ecossistema de APIs de backend. Esclareça quais microserviços ou módulos compõem a solução, a escolha de tecnologias de desenvolvimento (SGBDs, frameworks) e o que se espera em termos de volumetria e capacidade transacional.]
+O backend é a camada de serviços da plataforma de reservas: concentra as regras de negócio, a persistência e a segurança, e expõe contratos REST (JSON sob `/api/v1`) consumidos pelas interfaces Web e Mobile. Nenhum cliente acessa o banco diretamente.
+
+**Decisão de arquitetura — uma única Web API modular.** A equipe decidiu manter uma única Web API ASP.NET Core 8, organizada internamente em módulos de domínio (`src/backend/ReservaHospedagens.Api/Modules/<Domínio>`, cada um com controllers, services, repositories, models e schemas próprios), em vez de separar serviços implantáveis.
+
+- **Por quê**: a separação lógica por módulos, com contratos REST versionados e fronteiras explícitas entre eles (por exemplo, a disponibilidade consulta reservas apenas por uma interface), cumpre a arquitetura baseada em serviços definida na Etapa 1; uma única implantação cabe em uma instância de hospedagem de baixo custo e evita consistência entre bancos distintos.
+- **Alternativa descartada**: microsserviços com implantação e banco próprios — custo de deploy, observabilidade e consistência distribuída sem ganho proporcional no escopo acadêmico.
+- **Autorização**: perfil verificado de forma declarativa no controller (`[Authorize(Roles = ...)]`) e posse do recurso verificada no service (ver [Seção 3.3](#33-segurança-e-autorização)).
+
+**Módulos no estado atual do código:**
+
+| Módulo | Responsabilidade | Endpoints |
+| :--- | :--- | :--- |
+| `Usuarios` | Cadastro de usuários, login e emissão do JWT | `/api/v1/usuarios`, `/api/v1/auth/login` |
+| `Hospedagens` | Busca pública, detalhe público e consulta de disponibilidade | `/api/v1/hospedagens`, `/api/v1/hospedagens/{id}`, `/api/v1/hospedagens/{id}/disponibilidade` |
+| `GestaoHospedagens` | Cadastro, edição, exclusão lógica e bloqueio de datas pelo proprietário | `/api/v1/gestao-hospedagens` |
+| `Reservas`, `Avaliacoes` | Apenas o modelo de dados; ainda sem endpoints | — |
+
+**Stack**: ASP.NET Core 8 (C#), Entity Framework Core 8 com SQL Server, autenticação JWT assinada com HS256, hash de senha com BCrypt, documentação interativa com Swagger/OpenAPI e execução em contêiner (Docker Compose).
+
+**Volumetria e capacidade**: o sistema é dimensionado para escala acadêmica (dezenas de usuários e hospedagens, uso concorrente baixo em demonstrações). Não há SLA nem medição de latência ou vazão nesta etapa; as metas de desempenho da Etapa 1 permanecem como referência de evolução, não como resultado medido.
 
 ---
 
@@ -328,12 +347,17 @@ Abaixo devem estar listados os contratos reais que foram ou serão implementados
 | `POST` | `/api/v1/auth/login` | Autenticação e emissão de token JWT | Não | Gabriel Eger |
 | `GET` | `/api/v1/hospedagens` | Busca e listagem geral de acomodações com filtros | Não | Luanna Gyovana |
 | `GET` | `/api/v1/hospedagens/{id}` | Detalhes públicos de uma acomodação específica | Não | Luanna Gyovana |
+| `GET` | `/api/v1/hospedagens/{id}/disponibilidade` | Períodos indisponíveis (bloqueios do proprietário) em uma janela de datas | Não | Luanna Gyovana |
 | `POST` | `/api/v1/gestao-hospedagens` | Cadastro de nova acomodação com fotos e endereço completo | Sim (`PROPRIETARIO`) | Luanna Gyovana |
 | `GET` | `/api/v1/gestao-hospedagens/{id}` | Detalhes completos da acomodação para o proprietário | Não (`AllowAnonymous`) | Luanna Gyovana |
 | `GET` | `/api/v1/gestao-hospedagens/minhas-propriedades` | Listagem das acomodações pertencentes ao proprietário autenticado | Sim (`PROPRIETARIO`) | Luanna Gyovana |
 | `PUT` | `/api/v1/gestao-hospedagens/{id}` | Atualização integral dos dados cadastrais do anúncio | Sim (`PROPRIETARIO` - Dono) | Luanna Gyovana |
 | `DELETE` | `/api/v1/gestao-hospedagens/{id}` | Desativação lógica (*soft delete*) alterando status para `EXCLUIDO` | Sim (`PROPRIETARIO` - Dono) | Luanna Gyovana |
 | `POST` | `/api/v1/gestao-hospedagens/{id}/bloqueios` | Bloqueio manual de datas na agenda da acomodação | Sim (`PROPRIETARIO` - Dono) | Luanna Gyovana |
+
+As rotas marcadas `PROPRIETARIO` são protegidas por `[Authorize(Roles = "PROPRIETARIO")]` na classe `GestaoHospedagensController`; apenas `GET /api/v1/gestao-hospedagens/{id}` é liberada com `[AllowAnonymous]`. Um token de `HOSPEDE` recebe `403 ACESSO_NEGADO` e uma requisição sem token recebe `401 NAO_AUTENTICADO`.
+
+**Divergência em relação à Etapa 1 (decisão da equipe):** a Etapa 1 previa leitura e escrita de hospedagens no mesmo recurso (`POST/PUT/DELETE /api/v1/hospedagens`). A equipe separou a leitura pública (`/api/v1/hospedagens`, módulo `Hospedagens`) da gestão pelo proprietário (`/api/v1/gestao-hospedagens`, módulo `GestaoHospedagens`), para que cada controller tenha uma única política de acesso — público de um lado, `PROPRIETARIO` do outro — sem misturar `[AllowAnonymous]` e restrição de perfil rota a rota. Alternativa descartada: manter um único controller em `/hospedagens` com autorização por método. A listagem do proprietário ficou em `/gestao-hospedagens/minhas-propriedades` (a Etapa 1 citava `/hospedagens/meus-anuncios`).
 
 ---
 
@@ -348,6 +372,8 @@ As respostas de erro de toda a API seguem o envelope único definido na Etapa 1:
   "detalhes": { }
 }
 ```
+
+**Enumerações como texto.** Valores de enumeração (por exemplo, `origem` na disponibilidade) são serializados pelo nome (`"BLOQUEIO"`), e não pelo número, por meio do `JsonStringEnumConverter` registrado globalmente na API. Antes o campo saía como `0`, o que obrigava os clientes a conhecer a ordem interna do enum. Alternativa descartada: converter enum para string em cada DTO, que espalharia a mesma regra por vários schemas.
 
 #### Endpoint: `POST /api/v1/usuarios` (Cadastro de Usuário)
 - **Autenticação**: não exige (endpoint público).
@@ -386,7 +412,54 @@ As respostas de erro de toda a API seguem o envelope único definido na Etapa 1:
 - **Erros**:
   - `401 Unauthorized` (`CREDENCIAIS_INVALIDAS`): e-mail inexistente **ou** senha incorreta — a mensagem é propositalmente a mesma nos dois casos para não revelar quais e-mails possuem cadastro (prevenção de enumeração de usuários).
 
-#### Endpoint:` POST /api/v1/hospedagens` (Cadastro de Hospedagem)
+#### Endpoint: `GET /api/v1/hospedagens` (Busca de Hospedagens)
+- **Autenticação**: não exige (endpoint público).
+- **Parâmetros de consulta (todos opcionais)**: `cidade`, `estado`, `checkIn`, `checkOut`, `precoMinimo`, `precoMaximo`, `capacidadeHospedes`, `pagina` (padrão `1`), `tamanhoPagina` (padrão `10`, máximo `50`).
+  Exemplo: `/api/v1/hospedagens?cidade=Ouro%20Preto&capacidadeHospedes=2&pagina=1&tamanhoPagina=10`
+- **Resposta de Sucesso (`200 OK`)**:
+  ```json
+  {
+    "hospedagens": [
+      {
+        "id": 12,
+        "titulo": "Chalé Vista da Serra",
+        "cidade": "Ouro Preto",
+        "estado": "MG",
+        "precoPorNoite": 250.00,
+        "capacidadeHospedes": 4,
+        "fotoCapa": null,
+        "fotos": [],
+        "mediaAvaliacao": 0,
+        "totalAvaliacoes": 0
+      }
+    ],
+    "totalRegistros": 1,
+    "pagina": 1,
+    "tamanhoPagina": 10
+  }
+  ```
+- **Erros**: `400 Bad Request` (`DADOS_INVALIDOS`): parâmetro fora do intervalo aceito (preço negativo, capacidade menor que 1, página ou tamanho de página inválidos).
+
+#### Endpoint: `GET /api/v1/hospedagens/{id}/disponibilidade` (Consulta de Disponibilidade)
+- **Autenticação**: não exige (endpoint público).
+- **Parâmetros de consulta (opcionais)**: `inicio` (padrão: hoje) e `fim` (padrão: hoje + 6 meses). A janela não pode começar no passado, ultrapassar 6 meses a partir de hoje, nem ter `fim` menor ou igual a `inicio`.
+- **Resposta de Sucesso (`200 OK`)** — `origem` é serializado como texto:
+  ```json
+  {
+    "hospedagemId": 12,
+    "inicio": "2026-12-01T00:00:00",
+    "fim": "2026-12-31T00:00:00",
+    "periodosIndisponiveis": [
+      { "dataInicio": "2026-12-20T00:00:00", "dataFim": "2026-12-27T00:00:00", "origem": "BLOQUEIO" }
+    ]
+  }
+  ```
+- **Estado atual**: os períodos indisponíveis vêm dos bloqueios cadastrados pelo proprietário. O módulo de reservas ainda não expõe endpoints, portanto nenhum período com origem de reserva é retornado.
+- **Erros**:
+  - `400 Bad Request` (`REGRA_DE_NEGOCIO`): janela de datas inválida.
+  - `404 Not Found`: hospedagem inexistente ou não publicada.
+
+#### Endpoint: `POST /api/v1/gestao-hospedagens` (Cadastro de Hospedagem)
 - **Autenticação**: Requer token JWT com claim role = "PROPRIETARIO". O proprietarioId é extraído do claim sub do token.
 - **Payload de Entrada (JSON)**:
  ```json
@@ -409,24 +482,32 @@ As respostas de erro de toda a API seguem o envelope único definido na Etapa 1:
 }
 ```
 - **Validações**: titulo, descricao, cep, logradouro, numero, bairro, cidade e estado obrigatórios; capacidadeHospedes superior a zero; precoPorNoite estritamente positivo.
-- **Resposta de Sucesso (`200 OK`)**:
+- **Resposta de Sucesso (`201 Created`)**, com cabeçalho `Location` apontando para `GET /api/v1/gestao-hospedagens/{id}`:
   ```json
   {
-  "id": 12,
-  "proprietarioId": 15,
-  "titulo": "Chalé Vista da Serra",
-  "descricao": "Chalé acolhedor para 4 pessoas com lareira e vista panorâmica.",
-  "cidade": "Ouro Preto",
-  "estado": "MG",
-  "capacidadeHospedes": 4,
-  "precoPorNoite": 250.00,
-  "status": "PUBLICADO",
-  "criadoEm": "2026-09-08T19:00:00Z",
-  "fotos": [
-    { "id": 1, "url": "https://storage.exemplo.com/hosp12-capa.jpg", "ordem": 1 },
-    { "id": 2, "url": "https://storage.exemplo.com/hosp12-quarto.jpg", "ordem": 2 }
-  ]
-}
+    "id": 12,
+    "proprietarioId": 15,
+    "titulo": "Chalé Vista da Serra",
+    "descricao": "Chalé acolhedor para 4 pessoas com lareira e vista panorâmica.",
+    "cep": "35400000",
+    "logradouro": "Estrada da Serra",
+    "numero": "km 3",
+    "complemento": "Sítio Primavera",
+    "bairro": "Zona Rural",
+    "cidade": "Ouro Preto",
+    "estado": "MG",
+    "capacidadeHospedes": 4,
+    "precoPorNoite": 250.00,
+    "status": "PUBLICADO",
+    "fotoCapa": "https://storage.exemplo.com/hosp12-capa.jpg",
+    "fotos": [
+      { "id": 1, "url": "https://storage.exemplo.com/hosp12-capa.jpg", "isCapa": true },
+      { "id": 2, "url": "https://storage.exemplo.com/hosp12-quarto.jpg", "isCapa": false }
+    ],
+    "criadoEm": "2026-09-08T19:00:00Z",
+    "atualizadoEm": "2026-09-08T19:00:00Z"
+  }
+  ```
 - **Erros**:
   - `400 Bad Request` (`DADOS_INVALIDOS`): dados em desacordo com as regras de validação.
   - `401 Unauthorized`  (`NAO_AUTENTICADO`): token JWT ausente ou expirado.
@@ -498,23 +579,26 @@ As respostas de erro de toda a API seguem o envelope único definido na Etapa 1:
    "checkOut": "2026-10-15T00:00:00Z",
    "motivo": "Reforma do telhado e pintura interna"
    }
-**Validações**: checkIn e checkOut obrigatórios; checkOut não pode ser inferior ou igual ao checkIn
+**Validações**: checkIn e checkOut obrigatórios; checkOut não pode ser anterior ao checkIn.
+ - **Persistência**: `checkIn`/`checkOut` do contrato são gravados nos campos `DataInicio`/`DataFim` do modelo de bloqueio (tabela `disponibilidades_bloqueios`); os nomes do contrato publicado foram mantidos para não quebrar os clientes.
  - **Resposta de Sucesso** (`201 Created `):
 ```json
 {
   "id": 5,
-  "hospedagemId": 12,
-  "checkIn": "2026-10-10T00:00:00Z",
-  "checkOut": "2026-10-15T00:00:00Z",
+  "checkIn": "2026-10-10T00:00:00",
+  "checkOut": "2026-10-15T00:00:00",
   "motivo": "Reforma do telhado e pintura interna"
 }
 ```
 - **Erros**:
-  - `400 Bad Request` (`DATAS_INVALIDAS`): inconsistência no intervalo de datas.
-  - `403 Forbidden` (`ACESSO_NEGADO`): utilizador autenticado não é o titular do imóvel.
-  - `404 Not Found` (`HOSPEDAGEM_NAO_ENCONTRADA`):acomodação não localizada.
+  - `400 Bad Request`: data final anterior à inicial.
+  - `401 Unauthorized` (`NAO_AUTENTICADO`): sem token válido.
+  - `403 Forbidden` (`ACESSO_NEGADO`): usuário sem perfil `PROPRIETARIO` ou que não é o titular do imóvel.
+  - `404 Not Found`: acomodação não localizada.
 
-*(Os payloads detalhados dos demais endpoints — hospedagens, disponibilidade e reservas — devem ser adicionados aqui pelos respectivos responsáveis técnicos, seguindo a especificação da Etapa 1.)*
+> **Limitação atual**: nos endpoints de gestão e de leitura pública de hospedagens, as respostas `400` de regra de negócio e `404` ainda retornam apenas `{ "mensagem": "..." }`, sem o envelope `{ erro, mensagem, detalhes }`. Erros de validação de campos (`DADOS_INVALIDOS`), de autenticação (`NAO_AUTENTICADO`) e de perfil (`ACESSO_NEGADO`) já seguem o envelope.
+
+*(Os payloads de reservas serão adicionados quando o módulo de reservas expuser endpoints.)*
 
 ---
 
@@ -539,16 +623,17 @@ As senhas **nunca são armazenadas em texto claro nem trafegam em respostas**. N
 
 #### Autorização por Perfil (RBAC)
 
-O controle de acesso usa o mecanismo declarativo de *roles* do ASP.NET Core, alimentado pela claim `role` do token:
+O controle de acesso usa o mecanismo declarativo de *roles* do ASP.NET Core, alimentado pela claim `role` do token. Rotas reais da API neste momento:
 
-| Nível de acesso | Implementação | Exemplos de rotas |
+| Nível de acesso | Implementação | Rotas |
 | :--- | :--- | :--- |
-| Público | Sem atributo / `[AllowAnonymous]` | `POST /usuarios`, `POST /auth/login`, `GET /hospedagens` |
-| Autenticado (qualquer perfil) | `[Authorize]` | `POST /reservas`, `GET /reservas` |
-| Perfil específico | `[Authorize(Roles = "PROPRIETARIO")]` | `POST /hospedagens`, `PUT/DELETE /hospedagens/{id}` |
-| Dono do recurso | Verificação na camada de serviço comparando o `sub` do token com o dono do registro | `PUT/DELETE /hospedagens/{id}` (dono do anúncio), `GET/DELETE /reservas/{id}` (hóspede ou proprietário envolvido) |
+| Público | Sem atributo / `[AllowAnonymous]` | `POST /usuarios`, `POST /auth/login`, `GET /hospedagens`, `GET /hospedagens/{id}`, `GET /hospedagens/{id}/disponibilidade`, `GET /gestao-hospedagens/{id}` |
+| Perfil específico | `[Authorize(Roles = "PROPRIETARIO")]` na classe `GestaoHospedagensController` | `POST /gestao-hospedagens`, `GET /gestao-hospedagens/minhas-propriedades`, `PUT/DELETE /gestao-hospedagens/{id}`, `POST /gestao-hospedagens/{id}/bloqueios` |
+| Dono do recurso | Verificação na camada de serviço comparando o `sub` do token com o `proprietarioId` do registro | `PUT/DELETE /gestao-hospedagens/{id}`, `POST /gestao-hospedagens/{id}/bloqueios` |
 
-A distinção entre os dois últimos níveis é importante: o atributo de *role* barra um hóspede de criar hospedagens (`403 Forbidden`), mas não impede um proprietário de editar o anúncio *de outro* proprietário — essa checagem de posse é feita explicitamente no código do serviço, também retornando `403 Forbidden`.
+A distinção entre os dois últimos níveis é importante: o atributo de *role* barra um hóspede de criar ou gerenciar hospedagens (`403 ACESSO_NEGADO`), mas não impede um proprietário de editar o anúncio *de outro* proprietário — essa checagem de posse é feita explicitamente no código do serviço, também retornando `403 Forbidden`. Antes, o controller de gestão exigia apenas autenticação (`[Authorize]` sem perfil), o que permitia a um hóspede cadastrar hospedagens; a restrição por perfil foi aplicada na classe, mantendo apenas o detalhe por id como público.
+
+**Leitura das claims do token.** O token é emitido com as claims `sub` e `role`. O middleware `JwtBearer` do ASP.NET Core remapeia, por padrão, as claims recebidas para os tipos de `ClaimTypes` (`sub` → `ClaimTypes.NameIdentifier`, `role` → `ClaimTypes.Role`). A configuração anterior declarava `RoleClaimType = "role"`, que não corresponde ao nome da claim após o remapeamento: verificado em execução, com essa configuração **todo** token recebia `403`, inclusive o de proprietário. A equipe corrigiu para `RoleClaimType = ClaimTypes.Role` e manteve o remapeamento padrão, do qual depende a leitura do usuário logado por `ClaimTypes.NameIdentifier`. Alternativa descartada: desligar o remapeamento (`MapInboundClaims = false`), que exigiria alterar também a leitura do `sub` nos controllers. Verificação em execução após a correção: proprietário → `201` no cadastro e no bloqueio; hóspede → `403 ACESSO_NEGADO`; sem token → `401 NAO_AUTENTICADO`.
 
 #### Convenções de Erro de Segurança
 

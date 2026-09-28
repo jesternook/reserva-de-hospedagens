@@ -122,14 +122,14 @@ public class GestaoHospedagensService : IGestaoHospedagensService
         var bloqueio = new BloqueioDisponibilidadeModel
         {
             HospedagemId = acomodacaoId,
-            CheckIn = request.CheckIn,
-            CheckOut = request.CheckOut,
+            DataInicio = request.CheckIn,
+            DataFim = request.CheckOut,
             Motivo = request.Motivo
         };
 
         await _repository.AdicionarBloqueioAsync(bloqueio);
 
-        return new BloqueioResponse(bloqueio.Id, bloqueio.CheckIn, bloqueio.CheckOut, bloqueio.Motivo);
+        return new BloqueioResponse(bloqueio.Id, bloqueio.DataInicio, bloqueio.DataFim, bloqueio.Motivo);
     }
 
     private static AcomodacaoResponse MapearParaResponse(HospedagemModel h)

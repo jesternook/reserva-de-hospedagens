@@ -3,6 +3,14 @@
 # criados a partir dele — apenas os documentos de conteúdo são propagados.
 /ai/
 /.claude/
+/contexto.ia/
+/jmk.context.ai/
+/CLAUDE.local.md
+/.mcp.json
+/.codex/
+/docs/specs/
+/PLANO_MESTRE_BACKEND.md
+/.metrics/
 
 # Build .NET (backend)
 **/bin/
@@ -12,4 +20,4 @@
 # Ambiente e segredos
 .env
 .env.local
-/src/backend/.vs/ReservaHospedagens/FileContentIndex
+.vs/

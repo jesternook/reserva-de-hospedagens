@@ -1,5 +1,7 @@
+using System.Security.Claims;
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -15,7 +17,9 @@ using ReservaHospedagens.Api.Modules.Usuarios.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddControllers().ConfigureApiBehaviorOptions(options =>
+builder.Services.AddControllers()
+    .AddJsonOptions(options => options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()))
+    .ConfigureApiBehaviorOptions(options =>
 {
     options.InvalidModelStateResponseFactory = context =>
     {
@@ -63,7 +67,9 @@ builder.Services
             ValidAudience = jwtSettings.Audience,
             ValidateLifetime = true,
             IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSettings.Secret)),
-            RoleClaimType = "role",
+            // O JwtBearer remapeia as claims recebidas (MapInboundClaims): "role" chega como
+            // ClaimTypes.Role e "sub" como ClaimTypes.NameIdentifier. [Authorize(Roles)] lê daqui.
+            RoleClaimType = ClaimTypes.Role,
             NameClaimType = "name",
         };
         options.Events = new JwtBearerEvents
