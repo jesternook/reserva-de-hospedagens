@@ -36,6 +36,22 @@ dotnet run --project ReservaHospedagens.Api
 
 A connection string e o segredo JWT de desenvolvimento estão em `appsettings.Development.json`; em produção ambos são injetados por variáveis de ambiente (`ConnectionStrings__Default`, `Jwt__Secret`).
 
+### Schema do banco (migrations)
+
+O schema é versionado por migrations do EF Core em [ReservaHospedagens.Api/Migrations/](ReservaHospedagens.Api/Migrations/) e aplicado automaticamente quando a API sobe (`Database.Migrate()`), nas duas opções acima. Detalhes e DDL em [docs/backend-apis.md, Seção 2.1](../../docs/backend-apis.md#21-schema-e-diagrama-entidade-relacionamento).
+
+**Criar uma nova migration** após alterar entidades ou o mapeamento em `Data/AppDbContext.cs` (requer a ferramenta `dotnet-ef` 8: `dotnet tool install --global dotnet-ef --version 8.*`):
+
+```bash
+cd src/backend
+ASPNETCORE_ENVIRONMENT=Development dotnet ef migrations add <NomeDaMudanca> --project ReservaHospedagens.Api
+dotnet ef migrations script --project ReservaHospedagens.Api   # confere o SQL gerado
+```
+
+O ambiente `Development` é necessário porque a ferramenta executa a inicialização da API, que exige um segredo JWT configurado. A nova migration é aplicada na próxima subida da API.
+
+**Zerar o banco local**: `docker compose down -v` apaga o volume `mssql-data`; o próximo `docker compose up -d --build` recria o banco pelas migrations. Faça isso uma vez se o volume foi criado pela versão anterior do backend, que gerava o schema com `EnsureCreated` (sem a tabela `__EFMigrationsHistory`, a migration falha com "objeto já existe").
+
 ### Verificação
 
 - **Health check**: `GET http://localhost:8080/health` → `Healthy` (inclui checagem de conexão com o banco).

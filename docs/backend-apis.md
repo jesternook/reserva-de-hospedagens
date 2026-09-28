@@ -30,10 +30,10 @@ Ao final desta Etapa, cada aluno será avaliado individualmente nestas 6 compet�
 
 | Rubrica Curricular | ID Tarefa | Atividade Semanal | Descrição Detalhada da Tarefa | Estudante Responsável | GitHub Username | Status de Entrega | Evidência/Seção Temática | Autoria Git |
 | :---: | :---: | :---: | :--- | :--- | :---: | :---: | :--- | :---: |
-| **H36b** | `T2.1` | `ATV2.1` | Configuração do Boilerplate da API, Roteamento e Inicialização | Gabriel Eger | `GabrielEger2` | `✔️ Entregue` | [Instalação/README](../src/backend/README.md), [Seção 1](#1-escopo-e-objetivos-do-backend) | [x] |
-| **H36b** | `T2.2` | `ATV2.1` | Modelagem e Persistência de Dados (Conexão DB, ORM, Schemas) | Luanna Gyovana Rodrigues da Silva | `luannagyo` | `📝 Em Progresso` | [Seção 2.1](#21-schema-e-diagrama-entidade-relacionamento) | [ ] |
-| **H36b** | `T2.3` | `ATV2.1` | Implementação de Endpoints CRUD e Lógica de Negócios Principal | Luanna Gyovana Rodrigues da Silva | `luannagyo` | `📝 Em Progresso` | [Seção 3.0](#3-especificação-avançada-de-endpoints) | [ ] |
-| **H36b** | `T2.4` | `ATV2.1` | Mecanismo de Segurança da API (Autenticação/Autorização JWT) | Gabriel Eger | `GabrielEger2` | `✔️ Entregue` | [Seção 3.3](#33-segurança-e-autorização) | [x] |
+| **H36b** | `T2.1` | `ATV2.1` | Configuração do Boilerplate da API, Roteamento e Inicialização | Gabriel Eger | `GabrielEger2` | `✔️ Entregue` | [Instalação/README](../src/backend/README.md) | [x] |
+| **H36b** | `T2.2` | `ATV2.1` | Modelagem e Persistência de Dados (Conexão DB, ORM, Schemas) | Luanna Gyovana Rodrigues da Silva | `luannagyo` | `✔️ Entregue` | [Seção 2.1](#21-schema-e-diagrama-entidade-relacionamento) | [ ] |
+| **H36b** | `T2.3` | `ATV2.1` | Implementação de Endpoints CRUD e Lógica de Negócios Principal | Luanna Gyovana Rodrigues da Silva | `luannagyo` | `✔️ Entregue` | [Seção 3.0](#3-especificacao-avancada-de-endpoints) | [ ] |
+| **H36b** | `T2.4` | `ATV2.1` | Mecanismo de Segurança da API (Autenticação/Autorização JWT) | Gabriel Eger | `GabrielEger2` | `✔️ Entregue` | [Seção 3.3](#33-seguranca-e-autorizacao) | [x] |
 | **H35b** | `T2.5` | `ATV2.1` | Gateway, Integração de Serviços Web e Clientes HTTP Externos | [Nome do Aluno 5] | `username5` | `⌛ Não Iniciado` | [Seção 2.2](#22-integracao-e-infraestrutura-distribuida) | [ ] |
 | **H36c** | `T2.6` | `ATV2.2` | Desenvolvimento de Testes Automatizados (Unitários/Integração) | [Nome do Aluno 6] | `username6` | `⌛ Não Iniciado` | [Seção 4.0](#4-estrategia-e-relatorio-de-testes-automatizados) | [ ] |
 | **H35c** | `T2.7` | `ATV2.1` | Construção de Dockerfile e Configuração de docker-compose | Gabriel Eger | `GabrielEger2` | `✔️ Entregue` | [Seção 5.1](#51-conteinerizacao-de-servicos) | [x] |
@@ -72,165 +72,168 @@ O backend é a camada de serviços da plataforma de reservas: concentra as regra
 
 ## 2.1. Schema e Diagrama Entidade-Relacionamento
 
+### Origem do schema: migrations do EF Core
+
+**Decisão — o schema é versionado por migrations do EF Core e aplicado na inicialização da API (`Database.Migrate()`).** O mapeamento fluente em `Data/AppDbContext.cs` é a fonte do modelo; a pasta [`Migrations/`](../src/backend/ReservaHospedagens.Api/Migrations/) guarda a migration `InitialCreate` e o snapshot do modelo, versionados junto do código. Ao subir, a API aplica as migrations pendentes e registra cada uma na tabela `__EFMigrationsHistory`.
+
+- **Por quê**: o schema fica reprodutível em qualquer ambiente (contêiner local ou banco gerenciado em nuvem) e evolui sem apagar dados — cada mudança de modelo vira uma nova migration.
+- **Rastro da decisão**: na primeira versão do backend o schema era criado por `Database.EnsureCreated()`, adotado como solução provisória. `EnsureCreated` só cria o banco do zero e não aplica alterações num banco existente, o que obrigava apagar o volume a cada coluna nova. Com a entidade `Reserva` completa e as próximas mudanças de modelo previstas, o projeto passou a migrations.
+- **Alternativas descartadas**: script DDL manual (diverge do mapeamento e não é versionado junto do código) e manter `EnsureCreated` (exige recriar o banco a cada mudança).
+- **Consequência para bancos antigos**: um banco criado pela versão com `EnsureCreated` não tem `__EFMigrationsHistory`, e a migration falha com "objeto já existe". Basta recriá-lo uma vez (ver [Seção 5.1](#51-conteinerização-de-serviços)).
+
+**Convenções do mapeamento**: tabelas em snake_case minúsculo; colunas com o nome da propriedade C# (PascalCase); textos como `nvarchar`; datas e horas em `datetime2`, com as de auditoria (`CriadoEm`, `AtualizadoEm`) em UTC; enums de perfil e status persistidos como texto (`nvarchar(20)`). As regras de domínio (valores mínimos, datas coerentes, domínio dos enums) são validadas na API — nos DTOs de entrada e nos services — e não por `CHECK` no banco.
+
+**Integridade referencial**: as FKs entre `usuarios`, `hospedagens`, `reservas` e `avaliacoes` usam `DeleteBehavior.Restrict` (`ON DELETE NO ACTION`). Assim o SQL Server não encontra múltiplos caminhos de cascata (uma avaliação alcança o usuário por `hospedagens` e por `reservas`) e nenhum histórico de reserva ou avaliação é apagado fisicamente por acidente — a remoção de hospedagem já é lógica (`Status = EXCLUIDO`). Apenas `hospedagem_fotos` e `disponibilidades_bloqueios`, que não têm sentido sem a hospedagem, mantêm exclusão em cascata.
+
 ### Detalhamento lógico de banco de dados
 
 #### Tabela `usuarios`
 
-A entidade centraliza os dados cadastrais e as credenciais de autenticação de todos os atores do sistema.
+Dados cadastrais e credenciais de todos os atores do sistema.
 
-* **Identificação e Contato:** Cada registro possui chave primária inteira autoincremental (`id`), nome completo (`nome`, `VARCHAR(150)`, não nulo) e endereço eletrônico exclusivo para acesso (`email`, `VARCHAR(150)`, não nulo e único).
-* **Controle de Acesso:** A credencial de autenticação é preservada de forma irreversível em `senha` (`VARCHAR(255)`, não nulo), empregando o algoritmo BCrypt com fator de custo 12. O papel operacional é categorizado por `perfil` (`VARCHAR(20)`, não nulo), restrito aos domínios `HOSPEDE` e `PROPRIETARIO`.
-* **Auditoria:** O momento do cadastro é registrado em `criado_em` (`DATETIME2`, não nulo, UTC).
+* **Identificação e contato:** `Id` (PK autoincremental), `Nome` (`nvarchar(150)`, não nulo) e `Email` (`nvarchar(150)`, não nulo, índice único `IX_usuarios_Email`).
+* **Controle de acesso:** `SenhaHash` (`nvarchar(max)`, não nulo) guarda apenas o hash BCrypt da senha. `Perfil` (`nvarchar(20)`, não nulo) admite `HOSPEDE` e `PROPRIETARIO`.
+* **Auditoria:** `CriadoEm` (`datetime2`, não nulo, UTC).
 
 #### Tabela `hospedagens`
 
-Representa as acomodações ofertadas pelos proprietários na plataforma.
+Acomodações ofertadas pelos proprietários.
 
-* **Identificação e Propriedade:** Identificador único (`id`, PK autoincremental) e vínculo relacional com o proprietário responsável via chave estrangeira `proprietario_id` (referência a `usuarios.id`, não nula).
-* **Detalhes da Acomodação:** Título descritivo público (`titulo`, `VARCHAR(150)`, não nulo) e descrição textual abrangente de regras e comodidades (`descricao`, `NVARCHAR(MAX)`, não nulo).
-* **Localização Geográfica:** Composta por `cidade` (`VARCHAR(100)`, não nulo), unidade federativa (`estado`, `VARCHAR(2)`, opcional) e logradouro detalhado (`endereco`, `VARCHAR(255)`, não nulo).
-* **Regras Comerciais e Operação:** Lotação máxima restrita por `capacidade` (`INT`, não nulo, $> 0$) e precificação nominal em `preco_por_noite` (`Decimal)`, não nulo, $> 0.00$). O ciclo de vida do anúncio é controlado por `status` (`VARCHAR(20)`, padrão `PUBLICADO`, admitindo `PAUSADO` e `EXCLUIDO`).
-* **Auditoria:** Rastreabilidade mantida pelos campos `criado_em` (`DATETIME2`, não nulo) e `atualizado_em` (`DATETIME2`, opcional).
+* **Identificação e propriedade:** `Id` (PK autoincremental) e `ProprietarioId` (FK para `usuarios.Id`, não nula, `Restrict`).
+* **Detalhes:** `Titulo` (`nvarchar(150)`, não nulo) e `Descricao` (`nvarchar(500)`, não nulo).
+* **Endereço em campos:** `CEP` (`nvarchar(8)`), `Logradouro` (`nvarchar(150)`), `Numero` (`nvarchar(20)`), `Complemento` (`nvarchar(150)`, opcional), `Bairro` (`nvarchar(100)`), `Cidade` (`nvarchar(100)`) e `Estado` (`nvarchar(2)`, UF).
+* **Regras comerciais:** `CapacidadeHospedes` (`int`, não nulo), `PrecoPorNoite` (`decimal(18,2)`, não nulo) e `Status` (`nvarchar(20)`, padrão `PUBLICADO` definido na entidade, admitindo `PAUSADO` e `EXCLUIDO`).
+* **Auditoria:** `CriadoEm` e `AtualizadoEm` (`datetime2`, não nulos).
 
 #### Tabela `hospedagem_fotos`
 
-Responsável pela galeria de imagens associada a cada propriedade.
+Galeria de imagens de cada hospedagem.
 
-* **Estrutura:** Identificador próprio (`id`, PK autoincremental) e dependência com o anúncio em `hospedagem_id` (FK para `hospedagens.id`, não nula, com exclusão em cascata).
-* **Armazenamento e Ordenação:** A URI pública do arquivo reside em `url` (`VARCHAR(500)`, não nula), enquanto `ordem` (`INT`, padrão 0) define a sequência na galeria, sendo o valor `1` reservado para a imagem de capa.
+* **Estrutura:** `Id` (PK autoincremental) e `HospedagemId` (FK para `hospedagens.Id`, não nula, exclusão em cascata).
+* **Conteúdo:** `Url` (`nvarchar(500)`, não nulo) e `IsCapa` (`bit`, não nulo), que marca a foto de capa; sem capa marcada, a primeira foto é usada.
 
 #### Tabela `disponibilidades_bloqueios`
 
-Permite a interdição manual do calendário de uma acomodação para manutenção ou uso próprio.
+Interdição manual do calendário pelo proprietário.
 
-* **Estrutura e Vínculo:** Identificada por `id` (PK autoincremental), vinculada à acomodação por `hospedagem_id` (FK para `hospedagens.id`, não nula, com exclusão em cascata).
-* **Período e Motivação:** O intervalo bloqueado é delimitado por `data_inicio` e `data_fim` (ambos `DATE`, não nulos), com justificativa opcional descrita em `motivo` (`VARCHAR(100)`).
+* **Estrutura:** `Id` (PK autoincremental) e `HospedagemId` (FK para `hospedagens.Id`, não nula, exclusão em cascata).
+* **Período:** `DataInicio` e `DataFim` (`datetime2`, não nulos) e `Motivo` (`nvarchar(200)`, opcional).
 
 #### Tabela `reservas`
 
-Formaliza as transações de locação entre hóspedes e acomodações.
+Locação de uma hospedagem por um hóspede. Nesta versão a tabela existe com o modelo completo; os endpoints de reserva ainda não fazem parte da API.
 
-* **Relações e Identificação:** Identificador transacional (`id`, PK autoincremental), chave estrangeira da acomodação (`hospedagem_id`, não nula) e chave estrangeira do contratante (`hospede_id`, referência a `usuarios.id`, não nula).
-* **Estadia e Lotação:** Intervalo da locação marcado por `check_in` e `check_out` (ambos `DATE`, não nulos), complementado pelo número de ocupantes em `quantidade_hospedes` (`INT`, não nulo).
-* **Financeiro e Status:** Consolidação financeira calculada em `valor_total` (`DECIMAL(10,2)`, não nulo) e ciclo de vida da transação em `status` (`VARCHAR(20)`, padrão `CONFIRMADA`, admitindo `CANCELADA` e `CONCLUIDA`).
-* **Auditoria:** Data e hora de criação registradas em `criado_em` (`DATETIME2`, não nulo).
+* **Relações:** `Id` (PK autoincremental), `HospedagemId` (FK para `hospedagens.Id`, não nula, `Restrict`) e `HospedeId` (FK para `usuarios.Id`, não nula, `Restrict`).
+* **Estadia:** `CheckIn` e `CheckOut` (`date`, não nulos) e `QuantidadeHospedes` (`int`, não nulo). O período é semiaberto `[CheckIn, CheckOut)`: o dia do check-out fica livre para uma nova entrada.
+* **Financeiro e status:** `ValorTotal` (`decimal(10,2)`, não nulo) e `Status` (`nvarchar(20)`, padrão `CONFIRMADA` definido na entidade, admitindo `CANCELADA` e `CONCLUIDA`).
+* **Auditoria:** `CriadoEm` (`datetime2`, não nulo, UTC).
+* **Índice:** `IX_reservas_HospedagemId_CheckIn_CheckOut_Status`, que atende à consulta de períodos ocupados de uma hospedagem.
+
+**Decisão — `CheckIn`/`CheckOut` como `date`.** A reserva é contada em diárias inteiras, como definido na Etapa 1, então hora não tem significado e `date` elimina ambiguidade de fuso na comparação de períodos. Alternativa descartada: `datetime2`, igual aos bloqueios — os bloqueios permanecem em `datetime2` porque já estavam em uso e não foram alterados nesta versão.
 
 #### Tabela `avaliacoes`
 
-Registra a avaliação de satisfação do hóspede após a estadia.
+Avaliação do hóspede após a estadia. Nesta versão existe apenas o modelo de dados, sem endpoints.
 
-* **Restrições de Unicidade:** Identificador exclusivo (`id`, PK autoincremental) e vínculo unívoco com a estadia através de `reserva_id` (FK para `reservas.id`, não nula e única, garantindo regra de negócio 1:1).
-* **Vínculos e Métricas:** Relações diretas com `hospedagem_id` e `hospede_id` (não nulas), nota quantitativa em `nota` (`INT`, não nulo, escala de 1 a 5) e parecer dissertativo opcional em `comentario` (`NVARCHAR(MAX)`).
-* **Auditoria:** Momento do envio gravado em `criado_em` (`DATETIME2`, não nulo).
+* **Vínculos:** `Id` (PK autoincremental), `ReservaId` (FK para `reservas.Id`), `HospedagemId` (FK para `hospedagens.Id`) e `HospedeId` (FK para `usuarios.Id`), todas não nulas e `Restrict`.
+* **Conteúdo:** `Nota` (`float`, não nulo, escala de 1 a 5 validada na entidade) e `Comentario` (`nvarchar(max)`, opcional).
+* **Auditoria:** `CriadoEm` (`datetime2`, não nulo).
 
-#### Tabela `notificacoes`
+**Notificações**: a tabela `notificacoes`, prevista no modelo inicial, não foi implementada nesta etapa e foi retirada do schema documentado.
 
-Mensageria interna para eventos assíncronos e avisos do sistema aos usuários.
-
-* **Estrutura e Endereçamento:** Identificador único (`id`, PK autoincremental) e destinatário em `usuario_id` (FK para `usuarios.id`, não nula).
-* **Contexto e Conteúdo:** Referência contextual opcional ao evento disparador em `reserva_id` (FK para `reservas.id`, opcional). O assunto sucinto reside em `titulo` (`VARCHAR(100)`, não nulo) e o corpo textual em `mensagem` (`VARCHAR(500)`, não nulo).
-* **Status e Auditoria:** Flag booleana de visualização em `lida` (`BIT`, padrão 0 para não lida) e carimbo de data/hora em `criado_em` (`DATETIME2`, não nulo).
-
-CREATE TABLE usuarios (
-    id INT IDENTITY(1,1) PRIMARY KEY,
-    nome VARCHAR(150) NOT NULL,
-    email VARCHAR(150) NOT NULL CONSTRAINT UQ_Usuarios_Email UNIQUE,
-    senha_hash VARCHAR(255) NOT NULL,
-    perfil VARCHAR(20) NOT NULL,
-    criado_em DATETIME2 NOT NULL DEFAULT SYSUTCDATETIME(),
-    CONSTRAINT CHK_Usuarios_Perfil CHECK (perfil IN ('HOSPEDE', 'PROPRIETARIO'))
-);
 #### Script DDL Schema (T-SQL)
 
+Gerado a partir da migration `InitialCreate` com `dotnet ef migrations script --project src/backend/ReservaHospedagens.Api`. Abaixo, as tabelas e índices do script (o script completo também cria `__EFMigrationsHistory`, registra a migration e separa os lotes com `GO`).
+
 ```sql
-    CREATE TABLE hospedagens (
-    id INT IDENTITY(1,1) PRIMARY KEY,
-    proprietario_id INT NOT NULL,
-    titulo VARCHAR(150) NOT NULL,
-    descricao NVARCHAR(MAX) NOT NULL,
-    cidade VARCHAR(100) NOT NULL,
-    estado VARCHAR(2) NULL,
-    endereco VARCHAR(255) NOT NULL,
-    capacidade INT NOT NULL,
-    preco_por_noite DECIMAL(10,2) NOT NULL,
-    status VARCHAR(20) NOT NULL DEFAULT 'PUBLICADO',
-    criado_em DATETIME2 NOT NULL DEFAULT SYSUTCDATETIME(),
-    atualizado_em DATETIME2 NULL,
-    CONSTRAINT FK_Hospedagens_Usuarios FOREIGN KEY (proprietario_id) REFERENCES usuarios(id),
-    CONSTRAINT CHK_Hospedagens_Status CHECK (status IN ('PUBLICADO', 'PAUSADO', 'EXCLUIDO')),
-    CONSTRAINT CHK_Hospedagens_Capacidade CHECK (capacidade > 0),
-    CONSTRAINT CHK_Hospedagens_Preco CHECK (preco_por_noite > 0.00)
+CREATE TABLE [usuarios] (
+    [Id] int NOT NULL IDENTITY,
+    [Nome] nvarchar(150) NOT NULL,
+    [Email] nvarchar(150) NOT NULL,
+    [SenhaHash] nvarchar(max) NOT NULL,
+    [Perfil] nvarchar(20) NOT NULL,
+    [CriadoEm] datetime2 NOT NULL,
+    CONSTRAINT [PK_usuarios] PRIMARY KEY ([Id])
 );
 
-CREATE INDEX IX_Hospedagens_ProprietarioId ON hospedagens(proprietario_id);
-CREATE INDEX IX_Hospedagens_Cidade_Status ON hospedagens(cidade, status);
-
-CREATE TABLE hospedagem_fotos (
-    id INT IDENTITY(1,1) PRIMARY KEY,
-    hospedagem_id INT NOT NULL,
-    url VARCHAR(500) NOT NULL,
-    ordem INT NOT NULL DEFAULT 0,
-    CONSTRAINT FK_Fotos_Hospedagens FOREIGN KEY (hospedagem_id) REFERENCES hospedagens(id) ON DELETE CASCADE
+CREATE TABLE [hospedagens] (
+    [Id] int NOT NULL IDENTITY,
+    [Titulo] nvarchar(150) NOT NULL,
+    [Descricao] nvarchar(500) NOT NULL,
+    [CEP] nvarchar(8) NOT NULL,
+    [Logradouro] nvarchar(150) NOT NULL,
+    [Numero] nvarchar(20) NOT NULL,
+    [Complemento] nvarchar(150) NULL,
+    [Bairro] nvarchar(100) NOT NULL,
+    [Cidade] nvarchar(100) NOT NULL,
+    [Estado] nvarchar(2) NOT NULL,
+    [PrecoPorNoite] decimal(18,2) NOT NULL,
+    [CapacidadeHospedes] int NOT NULL,
+    [Status] nvarchar(20) NOT NULL,
+    [ProprietarioId] int NOT NULL,
+    [CriadoEm] datetime2 NOT NULL,
+    [AtualizadoEm] datetime2 NOT NULL,
+    CONSTRAINT [PK_hospedagens] PRIMARY KEY ([Id]),
+    CONSTRAINT [FK_hospedagens_usuarios_ProprietarioId] FOREIGN KEY ([ProprietarioId]) REFERENCES [usuarios] ([Id]) ON DELETE NO ACTION
 );
 
-CREATE TABLE disponibilidades_bloqueios (
-    id INT IDENTITY(1,1) PRIMARY KEY,
-    hospedagem_id INT NOT NULL,
-    data_inicio DATE NOT NULL,
-    data_fim DATE NOT NULL,
-    motivo VARCHAR(100) NULL,
-    CONSTRAINT FK_Bloqueios_Hospedagens FOREIGN KEY (hospedagem_id) REFERENCES hospedagens(id) ON DELETE CASCADE,
-    CONSTRAINT CHK_Bloqueio_Datas CHECK (data_fim >= data_inicio)
+CREATE TABLE [disponibilidades_bloqueios] (
+    [Id] int NOT NULL IDENTITY,
+    [HospedagemId] int NOT NULL,
+    [DataInicio] datetime2 NOT NULL,
+    [DataFim] datetime2 NOT NULL,
+    [Motivo] nvarchar(200) NULL,
+    CONSTRAINT [PK_disponibilidades_bloqueios] PRIMARY KEY ([Id]),
+    CONSTRAINT [FK_disponibilidades_bloqueios_hospedagens_HospedagemId] FOREIGN KEY ([HospedagemId]) REFERENCES [hospedagens] ([Id]) ON DELETE CASCADE
 );
 
-CREATE TABLE reservas (
-    id INT IDENTITY(1,1) PRIMARY KEY,
-    hospedagem_id INT NOT NULL,
-    hospede_id INT NOT NULL,
-    check_in DATE NOT NULL,
-    check_out DATE NOT NULL,
-    quantidade_hospedes INT NOT NULL,
-    valor_total DECIMAL(10,2) NOT NULL,
-    status VARCHAR(20) NOT NULL DEFAULT 'CONFIRMADA',
-    criado_em DATETIME2 NOT NULL DEFAULT SYSUTCDATETIME(),
-    CONSTRAINT FK_Reservas_Hospedagens FOREIGN KEY (hospedagem_id) REFERENCES hospedagens(id),
-    CONSTRAINT FK_Reservas_Usuarios FOREIGN KEY (hospede_id) REFERENCES usuarios(id),
-    CONSTRAINT CHK_Reservas_Datas CHECK (check_out > check_in),
-    CONSTRAINT CHK_Reservas_Status CHECK (status IN ('CONFIRMADA', 'CANCELADA', 'CONCLUIDA')),
-    CONSTRAINT CHK_Reservas_Hospedes CHECK (quantidade_hospedes > 0),
-    CONSTRAINT CHK_Reservas_Valor CHECK (valor_total >= 0.00)
+CREATE TABLE [hospedagem_fotos] (
+    [Id] int NOT NULL IDENTITY,
+    [HospedagemId] int NOT NULL,
+    [Url] nvarchar(500) NOT NULL,
+    [IsCapa] bit NOT NULL,
+    CONSTRAINT [PK_hospedagem_fotos] PRIMARY KEY ([Id]),
+    CONSTRAINT [FK_hospedagem_fotos_hospedagens_HospedagemId] FOREIGN KEY ([HospedagemId]) REFERENCES [hospedagens] ([Id]) ON DELETE CASCADE
 );
 
-CREATE INDEX IX_Reservas_Hospedagem_Datas ON reservas(hospedagem_id, check_in, check_out, status);
-CREATE INDEX IX_Reservas_HospedeId ON reservas(hospede_id);
-
-CREATE TABLE avaliacoes (
-    id INT IDENTITY(1,1) PRIMARY KEY,
-    reserva_id INT NOT NULL CONSTRAINT UQ_Avaliacoes_Reserva UNIQUE,
-    hospedagem_id INT NOT NULL,
-    hospede_id INT NOT NULL,
-    nota INT NOT NULL,
-    comentario NVARCHAR(MAX) NULL,
-    criado_em DATETIME2 NOT NULL DEFAULT SYSUTCDATETIME(),
-    CONSTRAINT FK_Avaliacoes_Reservas FOREIGN KEY (reserva_id) REFERENCES reservas(id),
-    CONSTRAINT FK_Avaliacoes_Hospedagens FOREIGN KEY (hospedagem_id) REFERENCES hospedagens(id),
-    CONSTRAINT FK_Avaliacoes_Usuarios FOREIGN KEY (hospede_id) REFERENCES usuarios(id),
-    CONSTRAINT CHK_Avaliacoes_Nota CHECK (nota BETWEEN 1 AND 5)
+CREATE TABLE [reservas] (
+    [Id] int NOT NULL IDENTITY,
+    [HospedagemId] int NOT NULL,
+    [HospedeId] int NOT NULL,
+    [CheckIn] date NOT NULL,
+    [CheckOut] date NOT NULL,
+    [QuantidadeHospedes] int NOT NULL,
+    [ValorTotal] decimal(10,2) NOT NULL,
+    [Status] nvarchar(20) NOT NULL,
+    [CriadoEm] datetime2 NOT NULL,
+    CONSTRAINT [PK_reservas] PRIMARY KEY ([Id]),
+    CONSTRAINT [FK_reservas_hospedagens_HospedagemId] FOREIGN KEY ([HospedagemId]) REFERENCES [hospedagens] ([Id]) ON DELETE NO ACTION,
+    CONSTRAINT [FK_reservas_usuarios_HospedeId] FOREIGN KEY ([HospedeId]) REFERENCES [usuarios] ([Id]) ON DELETE NO ACTION
 );
 
-CREATE TABLE notificacoes (
-    id INT IDENTITY(1,1) PRIMARY KEY,
-    usuario_id INT NOT NULL,
-    reserva_id INT NULL,
-    titulo VARCHAR(100) NOT NULL,
-    mensagem VARCHAR(500) NOT NULL,
-    lida BIT NOT NULL DEFAULT 0,
-    criado_em DATETIME2 NOT NULL DEFAULT SYSUTCDATETIME(),
-    CONSTRAINT FK_Notificacoes_Usuarios FOREIGN KEY (usuario_id) REFERENCES usuarios(id),
-    CONSTRAINT FK_Notificacoes_Reservas FOREIGN KEY (reserva_id) REFERENCES reservas(id) ON DELETE SET NULL
+CREATE TABLE [avaliacoes] (
+    [Id] int NOT NULL IDENTITY,
+    [ReservaId] int NOT NULL,
+    [HospedagemId] int NOT NULL,
+    [HospedeId] int NOT NULL,
+    [Nota] float NOT NULL,
+    [Comentario] nvarchar(max) NULL,
+    [CriadoEm] datetime2 NOT NULL,
+    CONSTRAINT [PK_avaliacoes] PRIMARY KEY ([Id]),
+    CONSTRAINT [FK_avaliacoes_hospedagens_HospedagemId] FOREIGN KEY ([HospedagemId]) REFERENCES [hospedagens] ([Id]) ON DELETE NO ACTION,
+    CONSTRAINT [FK_avaliacoes_reservas_ReservaId] FOREIGN KEY ([ReservaId]) REFERENCES [reservas] ([Id]) ON DELETE NO ACTION,
+    CONSTRAINT [FK_avaliacoes_usuarios_HospedeId] FOREIGN KEY ([HospedeId]) REFERENCES [usuarios] ([Id]) ON DELETE NO ACTION
 );
 
-CREATE INDEX IX_Notificacoes_Usuario_Lida ON notificacoes(usuario_id, lida);
+CREATE INDEX [IX_avaliacoes_HospedagemId] ON [avaliacoes] ([HospedagemId]);
+CREATE INDEX [IX_avaliacoes_HospedeId] ON [avaliacoes] ([HospedeId]);
+CREATE INDEX [IX_avaliacoes_ReservaId] ON [avaliacoes] ([ReservaId]);
+CREATE INDEX [IX_disponibilidades_bloqueios_HospedagemId] ON [disponibilidades_bloqueios] ([HospedagemId]);
+CREATE INDEX [IX_hospedagem_fotos_HospedagemId] ON [hospedagem_fotos] ([HospedagemId]);
+CREATE INDEX [IX_hospedagens_ProprietarioId] ON [hospedagens] ([ProprietarioId]);
+CREATE INDEX [IX_reservas_HospedagemId_CheckIn_CheckOut_Status] ON [reservas] ([HospedagemId], [CheckIn], [CheckOut], [Status]);
+CREATE INDEX [IX_reservas_HospedeId] ON [reservas] ([HospedeId]);
+CREATE UNIQUE INDEX [IX_usuarios_Email] ON [usuarios] ([Email]);
 ```
 
 ```mermaid
@@ -238,84 +241,77 @@ erDiagram
     USUARIOS ||--o{ HOSPEDAGENS : "anuncia (1:N)"
     USUARIOS ||--o{ RESERVAS : "solicita (1:N)"
     USUARIOS ||--o{ AVALIACOES : "escreve (1:N)"
-    USUARIOS ||--o{ NOTIFICACOES : "recebe (1:N)"
 
     HOSPEDAGENS ||--o{ HOSPEDAGEM_FOTOS : "possui (1:N)"
     HOSPEDAGENS ||--o{ DISPONIBILIDADES_BLOQUEIOS : "bloqueia (1:N)"
     HOSPEDAGENS ||--o{ RESERVAS : "recebe (1:N)"
     HOSPEDAGENS ||--o{ AVALIACOES : "acumula (1:N)"
 
-    RESERVAS ||--o| AVALIACOES : "origina (1:1)"
-    RESERVAS ||--o{ NOTIFICACOES : "dispara (1:N)"
+    RESERVAS ||--o{ AVALIACOES : "origina"
 
     USUARIOS {
-        int id PK
-        string nome
-        string email
-        string senha
-        string perfil
-        datetime criado_em
+        int Id PK
+        string Nome
+        string Email
+        string SenhaHash
+        string Perfil
+        datetime CriadoEm
     }
 
     HOSPEDAGENS {
-        int id PK
-        int proprietario_id FK
-        string titulo
-        string cidade
-        string estado
-        string endereco
-        int capacidade
-        decimal preco_por_noite
-        string status
-        datetime criado_em
-        datetime atualizado_em
+        int Id PK
+        int ProprietarioId FK
+        string Titulo
+        string Descricao
+        string CEP
+        string Logradouro
+        string Numero
+        string Complemento
+        string Bairro
+        string Cidade
+        string Estado
+        decimal PrecoPorNoite
+        int CapacidadeHospedes
+        string Status
+        datetime CriadoEm
+        datetime AtualizadoEm
     }
 
     HOSPEDAGEM_FOTOS {
-        int id PK
-        int hospedagem_id FK
-        string url
-        int ordem
+        int Id PK
+        int HospedagemId FK
+        string Url
+        bit IsCapa
     }
 
     DISPONIBILIDADES_BLOQUEIOS {
-        int id PK
-        int hospedagem_id FK
-        date data_inicio
-        date data_fim
-        string motivo
+        int Id PK
+        int HospedagemId FK
+        datetime DataInicio
+        datetime DataFim
+        string Motivo
     }
 
     RESERVAS {
-        int id PK
-        int hospedagem_id FK
-        int hospede_id FK
-        date check_in
-        date check_out
-        int quantidade_hospedes
-        decimal valor_total
-        string status
-        datetime criado_em
+        int Id PK
+        int HospedagemId FK
+        int HospedeId FK
+        date CheckIn
+        date CheckOut
+        int QuantidadeHospedes
+        decimal ValorTotal
+        string Status
+        datetime CriadoEm
     }
 
     AVALIACOES {
-        int id PK
-        int reserva_id FK
-        int hospedagem_id FK
-        int hospede_id FK
-        int nota
-        string comentario
-        datetime criado_em
-    }
-
-    NOTIFICACOES {
-        int id PK
-        int usuario_id FK
-        int reserva_id FK
-        string titulo
-        string mensagem
-        bit lida
-        datetime criado_em
+        int Id PK
+        int ReservaId FK
+        int HospedagemId FK
+        int HospedeId FK
+        float Nota
+        string Comentario
+        datetime CriadoEm
     }
 ```
 
@@ -676,12 +672,17 @@ Abaixo detalhe como a aplicação backend é empacotada de forma portável e com
 
 ## 5.1. Conteinerização de Serviços
 
-[Insira aqui a justificativa e os caminhos de arquivos das imagens Docker criadas. Demonstre como múltiplos contêineres se comunicam na mesma rede por meio de um arquivo `docker-compose.yml` que sobe a API de backend juntamente com quaisquer instâncias de banco de dados ou mensageria de forma auto-contida para execução e testes locais.]
-
 - **Caminho do Dockerfile do Backend**: [src/backend/Dockerfile](../src/backend/Dockerfile)
 - **Caminho do Docker Compose**: [docker-compose.yml](../docker-compose.yml) (raiz do repositório)
 
 O `docker-compose.yml` sobe dois contêineres na mesma rede: `db` (SQL Server 2022) e `api` (imagem construída pelo Dockerfile multi-stage do backend). A API só inicia após o *healthcheck* do banco passar (`depends_on: condition: service_healthy`), e recebe a connection string e o segredo JWT por variáveis de ambiente — nenhum segredo fica na imagem. Um volume nomeado (`mssql-data`) persiste os dados entre execuções. Comando único para executar e testar localmente: `docker compose up -d --build`.
+
+**Schema do banco**: ao subir, o contêiner `api` aplica as migrations do EF Core pendentes (`Database.Migrate()`, ver [Seção 2.1](#21-schema-e-diagrama-entidade-relacionamento)); não há script de banco a executar à mão. Se o banco ainda não estiver pronto, a API sobe mesmo assim e o `/health` responde `Unhealthy` até a conexão ser restabelecida. Para recriar o banco do zero — por exemplo, um volume criado pela versão anterior, que usava `EnsureCreated` e não tem o histórico de migrations — apague o volume uma vez e suba de novo:
+
+```bash
+docker compose down -v
+docker compose up -d --build
+```
 
 ---
 

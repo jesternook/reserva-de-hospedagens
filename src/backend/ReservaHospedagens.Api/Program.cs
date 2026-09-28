@@ -131,13 +131,13 @@ app.UseAuthorization();
 app.MapControllers();
 app.MapHealthChecks("/health");
 
-// Criação provisória do schema até a tarefa T2.2 introduzir migrations do EF Core.
+// Aplica as migrations pendentes do EF Core (pasta Migrations/) ao subir a API.
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
     try
     {
-        db.Database.EnsureCreated();
+        db.Database.Migrate();
     }
     catch (Exception ex)
     {
