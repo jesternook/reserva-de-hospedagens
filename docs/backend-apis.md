@@ -594,7 +594,67 @@ As respostas de erro de toda a API seguem o envelope único definido na Etapa 1:
 
 > **Limitação atual**: nos endpoints de gestão e de leitura pública de hospedagens, as respostas `400` de regra de negócio e `404` ainda retornam apenas `{ "mensagem": "..." }`, sem o envelope `{ erro, mensagem, detalhes }`. Erros de validação de campos (`DADOS_INVALIDOS`), de autenticação (`NAO_AUTENTICADO`) e de perfil (`ACESSO_NEGADO`) já seguem o envelope.
 
-*(Os payloads de reservas serão adicionados quando o módulo de reservas expuser endpoints.)*
+#### Endpoint: `POST /api/v1/reservas` (Criação de Reserva)
+- **Autenticação**: requer token JWT de qualquer perfil. O hóspede da reserva é o usuário do token (claim `sub`); o corpo não aceita `hospedeId`.
+- **Payload de Entrada (JSON)** — datas no formato `AAAA-MM-DD` (diárias inteiras):
+  ```json
+  {
+    "hospedagemId": 12,
+    "checkIn": "2026-10-10",
+    "checkOut": "2026-10-13",
+    "quantidadeHospedes": 2
+  }
+  ```
+- **Validações**: `hospedagemId`, `checkIn` e `checkOut` obrigatórios; `quantidadeHospedes` mínimo 1 (`400 DADOS_INVALIDOS`). Regras de negócio (`400 REGRA_DE_NEGOCIO`): `checkOut` posterior a `checkIn`; `checkIn` não pode ser anterior à data atual (UTC); `quantidadeHospedes` até a `capacidadeHospedes` da hospedagem; o proprietário não pode reservar a própria hospedagem.
+- **Cálculo do valor**: `valorTotal = noites × precoPorNoite`, com `noites = checkOut − checkIn` em dias. O valor é calculado pela API a partir da diária gravada no momento da reserva; o cliente não envia preço.
+- **Resposta de Sucesso (`201 Created`)**, com cabeçalho `Location` apontando para `GET /api/v1/reservas/{id}` — 3 noites de uma hospedagem de 250,00:
+  ```json
+  {
+    "id": 301,
+    "hospedagemId": 12,
+    "hospedeId": 42,
+    "checkIn": "2026-10-10",
+    "checkOut": "2026-10-13",
+    "quantidadeHospedes": 2,
+    "valorTotal": 750.00,
+    "status": "CONFIRMADA",
+    "criadoEm": "2026-09-26T21:00:00Z"
+  }
+  ```
+- **Erros**:
+  - `400 Bad Request` (`DADOS_INVALIDOS`): campo obrigatório ausente ou fora do formato.
+  - `400 Bad Request` (`REGRA_DE_NEGOCIO`): datas inválidas, capacidade excedida ou reserva da própria hospedagem.
+  - `401 Unauthorized` (`NAO_AUTENTICADO`): token ausente ou inválido.
+  - `404 Not Found` (`HOSPEDAGEM_NAO_ENCONTRADA`): hospedagem inexistente ou com status diferente de `PUBLICADO` (`PAUSADO`/`EXCLUIDO`). A equipe tratou a hospedagem não publicada como inexistente para quem reserva, como já faz a consulta pública de disponibilidade; alternativa descartada: `400` específico, que revelaria anúncios fora do catálogo.
+- **Limitação atual — conflito de período**: a criação ainda **não** verifica sobreposição com outras reservas confirmadas nem com bloqueios do proprietário. Duas reservas com períodos sobrepostos na mesma hospedagem são aceitas, e o `409 Conflict` (`RESERVA_CONFLITO`) previsto na Etapa 1 ainda não é emitido.
+
+#### Endpoint: `GET /api/v1/reservas` (Listagem de Reservas do Usuário)
+- **Autenticação**: requer token JWT de qualquer perfil.
+- **Parâmetro de consulta (opcional)**: `status` — `CONFIRMADA`, `CANCELADA` ou `CONCLUIDA`. Exemplo: `/api/v1/reservas?status=CANCELADA`.
+- **Regra**: retorna as reservas em que o usuário do token é o hóspede **ou** o proprietário da hospedagem reservada, ordenadas por `checkIn` decrescente. Na prática, o hóspede vê as próprias reservas e o proprietário vê as recebidas nas suas hospedagens (e também as que ele mesmo fez em hospedagens de terceiros). A equipe usou a mesma regra de posse do detalhe em vez de decidir pelo perfil do token; alternativa descartada: filtrar por `role`, que esconderia do proprietário as reservas que ele fez como hóspede.
+- **Resposta de Sucesso (`200 OK`)**: lista de objetos no mesmo formato da resposta de criação (lista vazia quando não há reservas).
+- **Erros**:
+  - `400 Bad Request` (`DADOS_INVALIDOS`): valor de `status` desconhecido.
+  - `401 Unauthorized` (`NAO_AUTENTICADO`): token ausente ou inválido.
+
+#### Endpoint: `GET /api/v1/reservas/{id}` (Detalhe de Reserva)
+- **Autenticação**: requer token JWT; apenas o hóspede da reserva ou o proprietário da hospedagem.
+- **Resposta de Sucesso (`200 OK`)**: objeto da reserva (mesmo formato da criação).
+- **Erros**:
+  - `401 Unauthorized` (`NAO_AUTENTICADO`): token ausente ou inválido.
+  - `403 Forbidden` (`ACESSO_NEGADO`): usuário não é o hóspede nem o dono da hospedagem.
+  - `404 Not Found` (`RESERVA_NAO_ENCONTRADA`): id inexistente.
+
+#### Endpoint: `DELETE /api/v1/reservas/{id}` (Cancelamento de Reserva)
+- **Autenticação**: requer token JWT; apenas o hóspede da reserva ou o proprietário da hospedagem.
+- **Regra de Negócio**: cancelamento lógico. O registro permanece na tabela `reservas` e o `status` passa de `CONFIRMADA` para `CANCELADA`. Decisão da equipe: preservar o histórico (a avaliação de uma estadia referencia a reserva por FK) e deixar o período livre, pois apenas reservas `CONFIRMADA` ocupam a agenda. Alternativa descartada: exclusão física, que perderia o histórico e esbarraria na FK de `avaliacoes`. Cancelar uma reserva já `CANCELADA` é idempotente: retorna `200` com o mesmo objeto, sem nova escrita.
+- **Resposta de Sucesso (`200 OK`)**: objeto da reserva com `"status": "CANCELADA"`.
+- **Erros**:
+  - `401 Unauthorized` (`NAO_AUTENTICADO`): token ausente ou inválido.
+  - `403 Forbidden` (`ACESSO_NEGADO`): usuário não é o hóspede nem o dono da hospedagem.
+  - `404 Not Found` (`RESERVA_NAO_ENCONTRADA`): id inexistente.
+  - `409 Conflict` (`RESERVA_CONCLUIDA`): a reserva já está `CONCLUIDA` e não pode ser cancelada. A Etapa 1 previa apenas o status `409`; o código `RESERVA_CONCLUIDA` foi definido pela equipe.
+- **Limitação atual**: nenhum processo da API move reservas para `CONCLUIDA` (não há rotina agendada após o check-out); o `409` só ocorre para reservas cujo status tenha sido alterado diretamente no banco.
 
 ---
 
@@ -625,7 +685,11 @@ O controle de acesso usa o mecanismo declarativo de *roles* do ASP.NET Core, ali
 | :--- | :--- | :--- |
 | Público | Sem atributo / `[AllowAnonymous]` | `POST /usuarios`, `POST /auth/login`, `GET /hospedagens`, `GET /hospedagens/{id}`, `GET /hospedagens/{id}/disponibilidade`, `GET /gestao-hospedagens/{id}` |
 | Perfil específico | `[Authorize(Roles = "PROPRIETARIO")]` na classe `GestaoHospedagensController` | `POST /gestao-hospedagens`, `GET /gestao-hospedagens/minhas-propriedades`, `PUT/DELETE /gestao-hospedagens/{id}`, `POST /gestao-hospedagens/{id}/bloqueios` |
+| Autenticado (qualquer perfil) | `[Authorize]` sem perfil na classe `ReservasController` | `POST /reservas`, `GET /reservas` (a listagem é filtrada pelo `sub` do token) |
 | Dono do recurso | Verificação na camada de serviço comparando o `sub` do token com o `proprietarioId` do registro | `PUT/DELETE /gestao-hospedagens/{id}`, `POST /gestao-hospedagens/{id}/bloqueios` |
+| Envolvido na reserva | Verificação na camada de serviço: o `sub` do token precisa ser o `hospedeId` da reserva **ou** o `proprietarioId` da hospedagem reservada; caso contrário `403 ACESSO_NEGADO` | `GET/DELETE /reservas/{id}` |
+
+Reservas não exigem perfil específico porque a Etapa 1 define a criação como "Autenticado" e o cancelamento como permitido ao hóspede e ao proprietário envolvidos. Um proprietário pode reservar hospedagens de terceiros, mas não a própria (`400 REGRA_DE_NEGOCIO`), o que evita reservas fictícias para bloquear a agenda — para isso existe o bloqueio de datas. Alternativa descartada: `[Authorize(Roles = "HOSPEDE")]` na criação, que impediria um proprietário de também viajar pela plataforma com a mesma conta.
 
 A distinção entre os dois últimos níveis é importante: o atributo de *role* barra um hóspede de criar ou gerenciar hospedagens (`403 ACESSO_NEGADO`), mas não impede um proprietário de editar o anúncio *de outro* proprietário — essa checagem de posse é feita explicitamente no código do serviço, também retornando `403 Forbidden`. Antes, o controller de gestão exigia apenas autenticação (`[Authorize]` sem perfil), o que permitia a um hóspede cadastrar hospedagens; a restrição por perfil foi aplicada na classe, mantendo apenas o detalhe por id como público.
 

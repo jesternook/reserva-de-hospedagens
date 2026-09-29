@@ -12,6 +12,8 @@ using ReservaHospedagens.Api.Common.Disponibilidade;
 using ReservaHospedagens.Api.Data;
 using ReservaHospedagens.Api.Modules.Hospedagens.Repositories;
 using ReservaHospedagens.Api.Modules.Hospedagens.Services;
+using ReservaHospedagens.Api.Modules.Reservas.Repositories;
+using ReservaHospedagens.Api.Modules.Reservas.Services;
 using ReservaHospedagens.Api.Modules.Usuarios.Repositories;
 using ReservaHospedagens.Api.Modules.Usuarios.Services;
 
@@ -51,6 +53,8 @@ builder.Services.AddScoped<ReservaHospedagens.Api.Modules.GestaoHospedagens.Repo
 builder.Services.AddScoped<ReservaHospedagens.Api.Modules.GestaoHospedagens.Services.IGestaoHospedagensService, ReservaHospedagens.Api.Modules.GestaoHospedagens.Services.GestaoHospedagensService>();
 builder.Services.AddScoped<IHospedagemDisponibilidadeRepository, HospedagemDisponibilidadeRepository>();
 builder.Services.AddScoped<IHospedagemDisponibilidadeService, HospedagemDisponibilidadeService>();
+builder.Services.AddScoped<IReservaRepository, ReservaRepository>();
+builder.Services.AddScoped<IReservaService, ReservaService>();
 
 //temp
 builder.Services.AddScoped<IReservaDisponibilidadeProvider, ReservaDisponibilidadeProviderTemp>();

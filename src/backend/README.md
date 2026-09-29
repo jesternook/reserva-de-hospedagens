@@ -57,6 +57,12 @@ O ambiente `Development` é necessário porque a ferramenta executa a inicializa
 - **Health check**: `GET http://localhost:8080/health` → `Healthy` (inclui checagem de conexão com o banco).
 - **Swagger UI**: `http://localhost:8080/swagger` — documentação interativa dos endpoints, com suporte a autorização Bearer.
 - **Fluxo de autenticação**: `POST /api/v1/usuarios` (cadastro) e `POST /api/v1/auth/login` (emissão de JWT) — contratos detalhados em [docs/backend-apis.md](../../docs/backend-apis.md).
+- **Fluxo de reserva pelo Swagger** (use o botão *Authorize* com o token de cada usuário):
+  1. Cadastre e faça login com um `PROPRIETARIO` e com um `HOSPEDE`.
+  2. Com o token do proprietário, `POST /api/v1/gestao-hospedagens` (ex.: `capacidadeHospedes: 4`, `precoPorNoite: 250.00`) e anote o `id`.
+  3. Com o token do hóspede, `POST /api/v1/reservas` com `hospedagemId`, `checkIn`/`checkOut` futuros no formato `AAAA-MM-DD` (3 noites) e `quantidadeHospedes: 2` → `201`, `valorTotal: 750.00`, `status: "CONFIRMADA"`.
+  4. `GET /api/v1/reservas` com o token do hóspede (reservas feitas) e com o do proprietário (reservas recebidas); `?status=CANCELADA` filtra por status.
+  5. `DELETE /api/v1/reservas/{id}` com o token do hóspede → `200`, `status: "CANCELADA"`; o registro continua disponível em `GET /api/v1/reservas/{id}`. Um terceiro usuário recebe `403 ACESSO_NEGADO` nas rotas por id.
 
 ### Testes
 
