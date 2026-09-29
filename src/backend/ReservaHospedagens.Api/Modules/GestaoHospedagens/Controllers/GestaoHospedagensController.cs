@@ -8,7 +8,7 @@ namespace ReservaHospedagens.Api.Modules.GestaoHospedagens.Controllers;
 
 [ApiController]
 [Route("api/v1/gestao-hospedagens")]
-[Authorize]
+[Authorize(Roles = "PROPRIETARIO")]
 public class GestaoHospedagensController : ControllerBase
 {
     private readonly IGestaoHospedagensService _service;

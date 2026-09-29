@@ -70,6 +70,28 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
                 .WithMany()
                 .HasForeignKey(a => a.ReservaId)
                 .OnDelete(DeleteBehavior.Restrict);
+            avaliacao.HasOne(a => a.Hospedagem)
+                .WithMany(h => h.Avaliacoes)
+                .HasForeignKey(a => a.HospedagemId)
+                .OnDelete(DeleteBehavior.Restrict);
 		});
+
+        modelBuilder.Entity<ReservaModel>(reserva =>
+        {
+            reserva.ToTable("reservas");
+            reserva.Property(r => r.CheckIn).HasColumnType("date");
+            reserva.Property(r => r.CheckOut).HasColumnType("date");
+            reserva.Property(r => r.ValorTotal).HasPrecision(10, 2);
+            reserva.Property(r => r.Status).HasConversion<string>().HasMaxLength(20);
+            reserva.HasOne(r => r.Hospedagem)
+                .WithMany()
+                .HasForeignKey(r => r.HospedagemId)
+                .OnDelete(DeleteBehavior.Restrict);
+            reserva.HasOne(r => r.Hospede)
+                .WithMany()
+                .HasForeignKey(r => r.HospedeId)
+                .OnDelete(DeleteBehavior.Restrict);
+            reserva.HasIndex(r => new { r.HospedagemId, r.CheckIn, r.CheckOut, r.Status });
+        });
 	}
 }

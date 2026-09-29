@@ -1,5 +1,7 @@
+using System.Security.Claims;
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -10,12 +12,16 @@ using ReservaHospedagens.Api.Common.Disponibilidade;
 using ReservaHospedagens.Api.Data;
 using ReservaHospedagens.Api.Modules.Hospedagens.Repositories;
 using ReservaHospedagens.Api.Modules.Hospedagens.Services;
+using ReservaHospedagens.Api.Modules.Reservas.Repositories;
+using ReservaHospedagens.Api.Modules.Reservas.Services;
 using ReservaHospedagens.Api.Modules.Usuarios.Repositories;
 using ReservaHospedagens.Api.Modules.Usuarios.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddControllers().ConfigureApiBehaviorOptions(options =>
+builder.Services.AddControllers()
+    .AddJsonOptions(options => options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()))
+    .ConfigureApiBehaviorOptions(options =>
 {
     options.InvalidModelStateResponseFactory = context =>
     {
@@ -47,6 +53,8 @@ builder.Services.AddScoped<ReservaHospedagens.Api.Modules.GestaoHospedagens.Repo
 builder.Services.AddScoped<ReservaHospedagens.Api.Modules.GestaoHospedagens.Services.IGestaoHospedagensService, ReservaHospedagens.Api.Modules.GestaoHospedagens.Services.GestaoHospedagensService>();
 builder.Services.AddScoped<IHospedagemDisponibilidadeRepository, HospedagemDisponibilidadeRepository>();
 builder.Services.AddScoped<IHospedagemDisponibilidadeService, HospedagemDisponibilidadeService>();
+builder.Services.AddScoped<IReservaRepository, ReservaRepository>();
+builder.Services.AddScoped<IReservaService, ReservaService>();
 
 //temp
 builder.Services.AddScoped<IReservaDisponibilidadeProvider, ReservaDisponibilidadeProviderTemp>();
@@ -63,7 +71,9 @@ builder.Services
             ValidAudience = jwtSettings.Audience,
             ValidateLifetime = true,
             IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSettings.Secret)),
-            RoleClaimType = "role",
+            // O JwtBearer remapeia as claims recebidas (MapInboundClaims): "role" chega como
+            // ClaimTypes.Role e "sub" como ClaimTypes.NameIdentifier. [Authorize(Roles)] lê daqui.
+            RoleClaimType = ClaimTypes.Role,
             NameClaimType = "name",
         };
         options.Events = new JwtBearerEvents
@@ -125,13 +135,13 @@ app.UseAuthorization();
 app.MapControllers();
 app.MapHealthChecks("/health");
 
-// Criação provisória do schema até a tarefa T2.2 introduzir migrations do EF Core.
+// Aplica as migrations pendentes do EF Core (pasta Migrations/) ao subir a API.
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
     try
     {
-        db.Database.EnsureCreated();
+        db.Database.Migrate();
     }
     catch (Exception ex)
     {
