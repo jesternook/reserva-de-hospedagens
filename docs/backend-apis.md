@@ -58,7 +58,8 @@ O backend é a camada de serviços da plataforma de reservas: concentra as regra
 | `Usuarios` | Cadastro de usuários, login e emissão do JWT | `/api/v1/usuarios`, `/api/v1/auth/login` |
 | `Hospedagens` | Busca pública, detalhe público e consulta de disponibilidade | `/api/v1/hospedagens`, `/api/v1/hospedagens/{id}`, `/api/v1/hospedagens/{id}/disponibilidade` |
 | `GestaoHospedagens` | Cadastro, edição, exclusão lógica e bloqueio de datas pelo proprietário | `/api/v1/gestao-hospedagens` |
-| `Reservas`, `Avaliacoes` | Apenas o modelo de dados; ainda sem endpoints | — |
+| `Reservas` | Criação, listagem, detalhe e cancelamento de reservas; implementa o contrato de disponibilidade consumido pelos demais módulos | `/api/v1/reservas` |
+| `Avaliacoes` | Apenas o modelo de dados; ainda sem endpoints | — |
 
 **Stack**: ASP.NET Core 8 (C#), Entity Framework Core 8 com SQL Server, autenticação JWT assinada com HS256, hash de senha com BCrypt, documentação interativa com Swagger/OpenAPI e execução em contêiner (Docker Compose).
 
@@ -117,11 +118,11 @@ Galeria de imagens de cada hospedagem.
 Interdição manual do calendário pelo proprietário.
 
 * **Estrutura:** `Id` (PK autoincremental) e `HospedagemId` (FK para `hospedagens.Id`, não nula, exclusão em cascata).
-* **Período:** `DataInicio` e `DataFim` (`datetime2`, não nulos) e `Motivo` (`nvarchar(200)`, opcional).
+* **Período:** `DataInicio` e `DataFim` (`datetime2`, não nulos) e `Motivo` (`nvarchar(200)`, opcional). O bloqueio é gravado em dias inteiros (hora zerada) e segue a mesma regra semiaberta da reserva, `[DataInicio, DataFim)`: `DataFim` é o dia em que a hospedagem volta a ficar livre, e precisa ser posterior a `DataInicio`. Antes, o bloqueio aceitava `DataFim` igual a `DataInicio` e as consultas o tratavam como intervalo fechado, incluindo o último dia; a equipe alinhou as duas regras para que reserva e bloqueio sejam comparados da mesma forma (ver [Seção 2.2](#22-integracao-e-infraestrutura-distribuida)). Alternativa descartada: manter `DataFim` inclusivo no bloqueio, o que exigiria converter um dos dois lados em toda comparação.
 
 #### Tabela `reservas`
 
-Locação de uma hospedagem por um hóspede. Nesta versão a tabela existe com o modelo completo; os endpoints de reserva ainda não fazem parte da API.
+Locação de uma hospedagem por um hóspede, mantida pelos endpoints de `/api/v1/reservas` (ver [Seção 3.2](#32-detalhamento-dos-payloads-de-requisição-e-resposta)). Apenas reservas `CONFIRMADA` ocupam a agenda da hospedagem.
 
 * **Relações:** `Id` (PK autoincremental), `HospedagemId` (FK para `hospedagens.Id`, não nula, `Restrict`) e `HospedeId` (FK para `usuarios.Id`, não nula, `Restrict`).
 * **Estadia:** `CheckIn` e `CheckOut` (`date`, não nulos) e `QuantidadeHospedes` (`int`, não nulo). O período é semiaberto `[CheckIn, CheckOut)`: o dia do check-out fica livre para uma nova entrada.
@@ -317,15 +318,23 @@ erDiagram
 
 ## 2.2. Integração e Infraestrutura Distribuída
 
-[Descreva como a sua arquitetura backend gerencia concorrência e escalabilidade física. Por exemplo: pool de conexões com banco de dados, divisão em microsserviços, tratamento de chamadas síncronas/assíncronas ou persistências distribuídas (como cache Redis, clusterização, mensageria via RabbitMQ).]
+**Arquitetura em execução.** O backend é uma única Web API ASP.NET Core 8 organizada em módulos (`Usuarios`, `Hospedagens` — busca e disponibilidade —, `GestaoHospedagens` e `Reservas`), cada um com controllers, services e repositories próprios. Os clientes Web e Mobile falam com a API por REST sobre HTTP, com JSON e autenticação JWT *stateless*: nenhuma sessão fica guardada no servidor, então qualquer instância da API atende qualquer requisição. Todos os módulos usam o mesmo banco SQL Server por meio do EF Core. A Etapa 1 descrevia serviços independentes (incluindo Avaliações e Notificações); a equipe manteve os domínios como módulos de uma API única (ver [Seção 1](#1-escopo-e-objetivos-do-backend)), e Avaliações e Notificações não fazem parte desta versão.
 
-O projeto seguirá uma arquitetura baseada em serviços, organizada nas camadas de interface, aplicação, serviços e dados, conforme o diagrama.As interfaces Web e Mobile acessarão uma API central em ASP.NET Core com C# por HTTPS. A API encaminhará as solicitações aos serviços de Autenticação e Usuários, Hospedagens, Busca e Disponibilidade, Reservas, Avaliações e Notificações. Todos utilizarão o mesmo banco SQL Server.
+**Pool de conexões.** A API não abre uma conexão por consulta: o provedor ADO.NET do SQL Server (`Microsoft.Data.SqlClient`, usado pelo EF Core) mantém um pool por *connection string* e reaproveita conexões já abertas. Cada requisição usa um `AppDbContext` de escopo próprio, que devolve a conexão ao pool ao terminar. O tamanho padrão do pool (100 conexões por instância) é suficiente para o cenário do projeto; com várias instâncias, o total deve respeitar o limite de conexões do banco.
 
-Os serviços trabalharão em conjunto para realizar as operações. Por exemplo, Reservas consultará os dados da hospedagem e sua disponibilidade; Avaliações verificará se a reserva foi concluída; e Notificações informará os usuários sobre mudanças no status das reservas. O acesso às operações protegidas será feito com JWT.
+**Fronteira entre Reservas e Disponibilidade.** Busca, consulta de disponibilidade e gestão de hospedagens precisam saber quais períodos estão reservados, mas não dependem do módulo de Reservas: consomem apenas o contrato `IReservaDisponibilidadeProvider` (pasta `Common/Disponibilidade`), implementado por `ReservaDisponibilidadeProvider` no módulo de Reservas e registrado na injeção de dependência. O contrato expõe três operações: listar as reservas de uma hospedagem numa janela, verificar se existe reserva conflitante num período e fornecer a consulta dos ids de hospedagem com reserva num período — esta última é composta pela busca na mesma instrução SQL, junto com os filtros e a paginação, sem uma consulta por hospedagem. No sentido inverso, a criação de reserva consulta a disponibilidade pelo serviço do módulo `Hospedagens` (`ExisteConflitosAsync`), que verifica bloqueios do proprietário e reservas. **Rastro:** até a versão anterior, esse contrato era atendido por um provider temporário que sempre respondia "sem reservas"; por isso a disponibilidade e a busca ignoravam as reservas. O provider temporário foi removido.
 
-Para atender vários acessos ao banco, será utilizado o pool de conexões, que reaproveita conexões disponíveis e reduz o custo de abrir novas conexões a cada consulta. Seu limite deverá considerar a capacidade do banco e o total de instâncias do backend em execução.
+**Regra de sobreposição.** Reservas e bloqueios são contados em diárias e comparados como intervalos semiabertos `[início, fim)`: dois períodos conflitam quando `novo.inicio < existente.fim` e `novo.fim > existente.inicio`. O dia de check-out fica livre, então uma reserva pode começar no dia em que outra termina. Só reservas `CONFIRMADA` ocupam a agenda; `CANCELADA` e `CONCLUIDA` não contam. **Rastro:** antes, os repositórios de busca e disponibilidade comparavam os bloqueios com `<=`/`>=` (intervalo fechado), o que tornava indisponível também o dia final; a regra passou a semiaberta em todos os pontos.
 
-O principal cuidado com a concorrência será evitar reservas duplicadas. O Serviço de Reservas verificará a disponibilidade e salvará a reserva na mesma transação, mantendo um bloqueio no registro da hospedagem até a operação terminar. Cancelamentos e bloqueios de datas também deverão seguir essa regra. Assim, se duas pessoas tentarem reservar períodos que se sobrepõem, apenas uma solicitação poderá ser confirmada, e a outra receberá 409 Conflict. A disponibilidade será conferida novamente ao reservar, pois ela pode mudar depois da busca.
+**Concorrência na criação de reserva.** O risco principal é duas pessoas reservarem o mesmo período ao mesmo tempo: as duas verificam a agenda livre e as duas gravam. A equipe resolveu no banco, com transação e bloqueio de linha na hospedagem:
+
+1. a API abre uma transação e lê a hospedagem com `SELECT * FROM hospedagens WITH (UPDLOCK, ROWLOCK) WHERE Id = @id`;
+2. com a linha bloqueada, verifica conflito com reservas `CONFIRMADA` e bloqueios do proprietário;
+3. se houver conflito, responde `409 RESERVA_CONFLITO` e desfaz a transação; se não, grava a reserva e confirma a transação.
+
+O `UPDLOCK` é mantido até o fim da transação e é incompatível com outro `UPDLOCK` na mesma linha: uma segunda criação para a mesma hospedagem espera no passo 1 e só consulta as reservas depois que a primeira confirmou, recebendo `409`. Reservas de hospedagens diferentes não disputam o mesmo bloqueio. A criação de bloqueio de datas e a exclusão lógica da hospedagem usam o mesmo bloqueio de linha antes de verificar as reservas, para que não se intercalem com uma reserva concorrente. Motivo: é o isolamento transacional previsto na Etapa 1 ("bloqueio no registro da hospedagem"), sem nenhuma infraestrutura além do banco que o projeto já usa. Alternativas descartadas: lock distribuído, Redis ou fila de reservas, que acrescentariam componentes sem ganho para uma API que grava num único banco; e nível de isolamento `SERIALIZABLE` em toda a transação, que bloqueia faixas de índice mais amplas e aumenta a chance de *deadlock*. O cancelamento apenas muda o status de uma reserva e libera o período, então não precisa do bloqueio de linha.
+
+**Verificação e limitações.** Com duas e com cinco requisições simultâneas para o mesmo período, exatamente uma recebeu `201` e as demais `409`. O comportamento foi validado em cenário acadêmico, não sob carga. O `UPDLOCK` é um recurso do SQL Server; outro banco exigiria mecanismo equivalente. Notificação de mudança de status de reserva, prevista na Etapa 1, não está implementada e fica como evolução futura.
 
 ---
 
@@ -343,13 +352,17 @@ Abaixo devem estar listados os contratos reais que foram ou serão implementados
 | `POST` | `/api/v1/auth/login` | Autenticação e emissão de token JWT | Não | Gabriel Eger |
 | `GET` | `/api/v1/hospedagens` | Busca e listagem geral de acomodações com filtros | Não | Luanna Gyovana |
 | `GET` | `/api/v1/hospedagens/{id}` | Detalhes públicos de uma acomodação específica | Não | Luanna Gyovana |
-| `GET` | `/api/v1/hospedagens/{id}/disponibilidade` | Períodos indisponíveis (bloqueios do proprietário) em uma janela de datas | Não | Luanna Gyovana |
+| `GET` | `/api/v1/hospedagens/{id}/disponibilidade` | Períodos indisponíveis (bloqueios do proprietário e reservas confirmadas) em uma janela de datas | Não | Luanna Gyovana |
 | `POST` | `/api/v1/gestao-hospedagens` | Cadastro de nova acomodação com fotos e endereço completo | Sim (`PROPRIETARIO`) | Luanna Gyovana |
 | `GET` | `/api/v1/gestao-hospedagens/{id}` | Detalhes completos da acomodação para o proprietário | Não (`AllowAnonymous`) | Luanna Gyovana |
 | `GET` | `/api/v1/gestao-hospedagens/minhas-propriedades` | Listagem das acomodações pertencentes ao proprietário autenticado | Sim (`PROPRIETARIO`) | Luanna Gyovana |
 | `PUT` | `/api/v1/gestao-hospedagens/{id}` | Atualização integral dos dados cadastrais do anúncio | Sim (`PROPRIETARIO` - Dono) | Luanna Gyovana |
 | `DELETE` | `/api/v1/gestao-hospedagens/{id}` | Desativação lógica (*soft delete*) alterando status para `EXCLUIDO` | Sim (`PROPRIETARIO` - Dono) | Luanna Gyovana |
 | `POST` | `/api/v1/gestao-hospedagens/{id}/bloqueios` | Bloqueio manual de datas na agenda da acomodação | Sim (`PROPRIETARIO` - Dono) | Luanna Gyovana |
+| `POST` | `/api/v1/reservas` | Criação de reserva pelo usuário autenticado (valor calculado pela API) | Sim (qualquer perfil) |
+| `GET` | `/api/v1/reservas` | Reservas do usuário: as que fez como hóspede e as recebidas nas suas hospedagens (filtro `status`) | Sim (qualquer perfil) | 
+| `GET` | `/api/v1/reservas/{id}` | Detalhe de uma reserva | Sim (hóspede da reserva ou dono da hospedagem) |
+| `DELETE` | `/api/v1/reservas/{id}` | Cancelamento lógico: status passa a `CANCELADA` | Sim (hóspede da reserva ou dono da hospedagem) |
 
 As rotas marcadas `PROPRIETARIO` são protegidas por `[Authorize(Roles = "PROPRIETARIO")]` na classe `GestaoHospedagensController`; apenas `GET /api/v1/gestao-hospedagens/{id}` é liberada com `[AllowAnonymous]`. Um token de `HOSPEDE` recebe `403 ACESSO_NEGADO` e uma requisição sem token recebe `401 NAO_AUTENTICADO`.
 
@@ -368,6 +381,8 @@ As respostas de erro de toda a API seguem o envelope único definido na Etapa 1:
   "detalhes": { }
 }
 ```
+
+Todos os controllers da API devolvem erros nesse envelope, lançando a exceção de negócio da aplicação (`ApiException`) que o middleware de erros converte. Antes, os endpoints de gestão e de leitura pública de hospedagens respondiam `400` e `404` apenas com `{ "mensagem": "..." }`; passaram ao envelope, com os códigos `HOSPEDAGEM_NAO_ENCONTRADA` (`404`), `REGRA_DE_NEGOCIO` (`400`) e `ACESSO_NEGADO` (`403`). Rotas e respostas de sucesso não mudaram.
 
 **Enumerações como texto.** Valores de enumeração (por exemplo, `origem` na disponibilidade) são serializados pelo nome (`"BLOQUEIO"`), e não pelo número, por meio do `JsonStringEnumConverter` registrado globalmente na API. Antes o campo saía como `0`, o que obrigava os clientes a conhecer a ordem interna do enum. Alternativa descartada: converter enum para string em cada DTO, que espalharia a mesma regra por vários schemas.
 
@@ -434,7 +449,10 @@ As respostas de erro de toda a API seguem o envelope único definido na Etapa 1:
     "tamanhoPagina": 10
   }
   ```
-- **Erros**: `400 Bad Request` (`DADOS_INVALIDOS`): parâmetro fora do intervalo aceito (preço negativo, capacidade menor que 1, página ou tamanho de página inválidos).
+- **Filtro de período**: com `checkIn` e `checkOut`, a busca exclui as hospedagens que tenham bloqueio do proprietário ou reserva `CONFIRMADA` sobrepondo o período `[checkIn, checkOut)`. O dia de `checkOut` não conta como ocupado. Informado só `checkIn`, `checkOut` passa a ser o dia seguinte; informado só `checkOut`, `checkIn` passa a ser hoje.
+- **Erros**:
+  - `400 Bad Request` (`DADOS_INVALIDOS`): parâmetro fora do intervalo aceito (preço negativo, capacidade menor que 1, página ou tamanho de página inválidos).
+  - `400 Bad Request` (`REGRA_DE_NEGOCIO`): `checkIn` no passado, `checkOut` não posterior a `checkIn` ou `precoMinimo` maior que `precoMaximo`.
 
 #### Endpoint: `GET /api/v1/hospedagens/{id}/disponibilidade` (Consulta de Disponibilidade)
 - **Autenticação**: não exige (endpoint público).
@@ -446,14 +464,15 @@ As respostas de erro de toda a API seguem o envelope único definido na Etapa 1:
     "inicio": "2026-12-01T00:00:00",
     "fim": "2026-12-31T00:00:00",
     "periodosIndisponiveis": [
+      { "dataInicio": "2026-12-05T00:00:00", "dataFim": "2026-12-08T00:00:00", "origem": "RESERVA" },
       { "dataInicio": "2026-12-20T00:00:00", "dataFim": "2026-12-27T00:00:00", "origem": "BLOQUEIO" }
     ]
   }
   ```
-- **Estado atual**: os períodos indisponíveis vêm dos bloqueios cadastrados pelo proprietário. O módulo de reservas ainda não expõe endpoints, portanto nenhum período com origem de reserva é retornado.
+- **Regra**: a resposta reúne, em ordem de `dataInicio`, os bloqueios do proprietário (`origem: "BLOQUEIO"`) e as reservas `CONFIRMADA` (`origem: "RESERVA"`) que se sobrepõem à janela. `dataFim` é exclusivo: é o dia em que a hospedagem volta a ficar livre (no exemplo, uma reserva de 5 a 8 de dezembro libera a entrada no dia 8). Reservas canceladas não aparecem. Antes, esta consulta devolvia apenas bloqueios, pois as reservas ainda não eram lidas (ver [Seção 2.2](#22-integracao-e-infraestrutura-distribuida)).
 - **Erros**:
   - `400 Bad Request` (`REGRA_DE_NEGOCIO`): janela de datas inválida.
-  - `404 Not Found`: hospedagem inexistente ou não publicada.
+  - `404 Not Found` (`HOSPEDAGEM_NAO_ENCONTRADA`): hospedagem inexistente ou não publicada.
 
 #### Endpoint: `POST /api/v1/gestao-hospedagens` (Cadastro de Hospedagem)
 - **Autenticação**: Requer token JWT com claim role = "PROPRIETARIO". O proprietarioId é extraído do claim sub do token.
@@ -563,7 +582,7 @@ As respostas de erro de toda a API seguem o envelope único definido na Etapa 1:
    - `401 Unauthorized` (`NAO_AUTENTICADO`): sem token válido.
    - `403 Forbidden` (`ACESSO_NEGADO`): utilizador não é o proprietário do anúncio.
    - `404 Not Found` (`HOSPEDAGEM_NAO_ENCONTRADA`): ID inexistente.
-   - `409 Conflict` (`HOSPEDAGEM_POSSUI_RESERVAS_ATIVAS`): caso existam reservas confirmadas em datas futuras.
+   - `409 Conflict` (`HOSPEDAGEM_POSSUI_RESERVAS_ATIVAS`): a hospedagem tem reserva `CONFIRMADA` com check-out depois de hoje (futura ou em andamento). A equipe incluiu a estadia em andamento porque excluir o anúncio no meio dela deixaria o hóspede sem a hospedagem publicada; reservas canceladas ou concluídas não impedem a exclusão. A verificação e a mudança de status ocorrem na mesma transação, com o bloqueio de linha descrito na [Seção 2.2](#22-integracao-e-infraestrutura-distribuida).
 
  #### Endpoint:`POST /api/v1/gestao-hospedagens/{id}/bloqueios `(Bloqueio de Agenda)
  - **Autenticação**: Requer token JWT de perfil PROPRIETARIO e verificação de posse.
@@ -575,7 +594,8 @@ As respostas de erro de toda a API seguem o envelope único definido na Etapa 1:
    "checkOut": "2026-10-15T00:00:00Z",
    "motivo": "Reforma do telhado e pintura interna"
    }
-**Validações**: checkIn e checkOut obrigatórios; checkOut não pode ser anterior ao checkIn.
+**Validações**: checkIn e checkOut obrigatórios; checkOut precisa ser posterior ao checkIn. As datas são gravadas como dias inteiros (hora descartada) e o período é semiaberto `[checkIn, checkOut)`: o dia de `checkOut` fica livre. Antes, um bloqueio com `checkOut` igual a `checkIn` era aceito; com a regra semiaberta ele não bloquearia nenhum dia, por isso passou a ser recusado.
+ - **Conflito com reservas**: o bloqueio é recusado quando existe reserva `CONFIRMADA` sobreposta ao período, pois bloquear datas já vendidas deixaria a reserva sem garantia. Bloqueios sobrepostos a outros bloqueios do mesmo proprietário continuam aceitos.
  - **Persistência**: `checkIn`/`checkOut` do contrato são gravados nos campos `DataInicio`/`DataFim` do modelo de bloqueio (tabela `disponibilidades_bloqueios`); os nomes do contrato publicado foram mantidos para não quebrar os clientes.
  - **Resposta de Sucesso** (`201 Created `):
 ```json
@@ -587,12 +607,18 @@ As respostas de erro de toda a API seguem o envelope único definido na Etapa 1:
 }
 ```
 - **Erros**:
-  - `400 Bad Request`: data final anterior à inicial.
+  - `400 Bad Request` (`REGRA_DE_NEGOCIO`): data final igual ou anterior à inicial.
   - `401 Unauthorized` (`NAO_AUTENTICADO`): sem token válido.
   - `403 Forbidden` (`ACESSO_NEGADO`): usuário sem perfil `PROPRIETARIO` ou que não é o titular do imóvel.
-  - `404 Not Found`: acomodação não localizada.
-
-> **Limitação atual**: nos endpoints de gestão e de leitura pública de hospedagens, as respostas `400` de regra de negócio e `404` ainda retornam apenas `{ "mensagem": "..." }`, sem o envelope `{ erro, mensagem, detalhes }`. Erros de validação de campos (`DADOS_INVALIDOS`), de autenticação (`NAO_AUTENTICADO`) e de perfil (`ACESSO_NEGADO`) já seguem o envelope.
+  - `404 Not Found` (`HOSPEDAGEM_NAO_ENCONTRADA`): acomodação não localizada.
+  - `409 Conflict` (`BLOQUEIO_CONFLITO`): existe reserva confirmada no período. Exemplo:
+    ```json
+    {
+      "erro": "BLOQUEIO_CONFLITO",
+      "mensagem": "Existe reserva confirmada no período informado.",
+      "detalhes": { "hospedagemId": 12, "checkIn": "2026-10-11", "checkOut": "2026-10-12" }
+    }
+    ```
 
 #### Endpoint: `POST /api/v1/reservas` (Criação de Reserva)
 - **Autenticação**: requer token JWT de qualquer perfil. O hóspede da reserva é o usuário do token (claim `sub`); o corpo não aceita `hospedeId`.
@@ -626,7 +652,15 @@ As respostas de erro de toda a API seguem o envelope único definido na Etapa 1:
   - `400 Bad Request` (`REGRA_DE_NEGOCIO`): datas inválidas, capacidade excedida ou reserva da própria hospedagem.
   - `401 Unauthorized` (`NAO_AUTENTICADO`): token ausente ou inválido.
   - `404 Not Found` (`HOSPEDAGEM_NAO_ENCONTRADA`): hospedagem inexistente ou com status diferente de `PUBLICADO` (`PAUSADO`/`EXCLUIDO`). A equipe tratou a hospedagem não publicada como inexistente para quem reserva, como já faz a consulta pública de disponibilidade; alternativa descartada: `400` específico, que revelaria anúncios fora do catálogo.
-- **Limitação atual — conflito de período**: a criação ainda **não** verifica sobreposição com outras reservas confirmadas nem com bloqueios do proprietário. Duas reservas com períodos sobrepostos na mesma hospedagem são aceitas, e o `409 Conflict` (`RESERVA_CONFLITO`) previsto na Etapa 1 ainda não é emitido.
+  - `409 Conflict` (`RESERVA_CONFLITO`): o período `[checkIn, checkOut)` se sobrepõe a uma reserva `CONFIRMADA` ou a um bloqueio do proprietário na mesma hospedagem. O dia de check-out de uma reserva existente fica livre: com uma reserva de 10 a 13, um pedido de 12 a 14 recebe `409` e um de 13 a 15 é aceito. Exemplo:
+    ```json
+    {
+      "erro": "RESERVA_CONFLITO",
+      "mensagem": "A hospedagem não está disponível no período solicitado.",
+      "detalhes": { "hospedagemId": 12, "checkIn": "2026-10-12", "checkOut": "2026-10-14" }
+    }
+    ```
+- **Conflito de período**: a verificação e a gravação ocorrem na mesma transação, com bloqueio de linha na hospedagem, de modo que duas requisições simultâneas para o mesmo período resultam em uma `201` e uma `409` (ver [Seção 2.2](#22-integracao-e-infraestrutura-distribuida)). **Rastro:** na versão anterior, a criação não verificava sobreposição e aceitava reservas sobrepostas; o `409 RESERVA_CONFLITO` previsto na Etapa 1 passou a ser emitido.
 
 #### Endpoint: `GET /api/v1/reservas` (Listagem de Reservas do Usuário)
 - **Autenticação**: requer token JWT de qualquer perfil.

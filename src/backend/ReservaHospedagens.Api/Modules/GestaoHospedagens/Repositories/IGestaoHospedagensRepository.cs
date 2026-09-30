@@ -1,4 +1,5 @@
-﻿using ReservaHospedagens.Api.Modules.Hospedagens.Models;
+﻿using Microsoft.EntityFrameworkCore.Storage;
+using ReservaHospedagens.Api.Modules.Hospedagens.Models;
 
 namespace ReservaHospedagens.Api.Modules.GestaoHospedagens.Repositories;
 
@@ -9,4 +10,6 @@ public interface IGestaoHospedagensRepository
     Task AdicionarAsync(HospedagemModel hospedagem);
     Task AtualizarAsync(HospedagemModel hospedagem);
     Task AdicionarBloqueioAsync(BloqueioDisponibilidadeModel bloqueio);
+    Task<IDbContextTransaction> IniciarTransacaoAsync();
+    Task BloquearLinhaAsync(int id);
 }

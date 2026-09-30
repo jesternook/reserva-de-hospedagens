@@ -1,5 +1,6 @@
 using ReservaHospedagens.Api.Common;
 using ReservaHospedagens.Api.Modules.Hospedagens.Models;
+using ReservaHospedagens.Api.Modules.Hospedagens.Services;
 using ReservaHospedagens.Api.Modules.Reservas.Models;
 using ReservaHospedagens.Api.Modules.Reservas.Repositories;
 using ReservaHospedagens.Api.Modules.Reservas.Schemas;
@@ -9,10 +10,12 @@ namespace ReservaHospedagens.Api.Modules.Reservas.Services;
 public class ReservaService : IReservaService
 {
     private readonly IReservaRepository _repository;
+    private readonly IHospedagemDisponibilidadeService _disponibilidade;
 
-    public ReservaService(IReservaRepository repository)
+    public ReservaService(IReservaRepository repository, IHospedagemDisponibilidadeService disponibilidade)
     {
         _repository = repository;
+        _disponibilidade = disponibilidade;
     }
 
     public async Task<ReservaResponse> CriarAsync(CriarReservaRequest request, int hospedeId)
@@ -27,7 +30,11 @@ public class ReservaService : IReservaService
         if (checkIn < hoje)
             throw RegraDeNegocio("A data de check-in não pode estar no passado.");
 
-        var hospedagem = await _repository.ObterHospedagemAsync(request.HospedagemId);
+        // Checagem de conflito e gravação na mesma transação. O bloqueio de linha na hospedagem serializa
+        // criações concorrentes para ela: a segunda só consulta as reservas depois que a primeira confirmou.
+        await using var transacao = await _repository.IniciarTransacaoAsync();
+
+        var hospedagem = await _repository.ObterHospedagemComBloqueioDeLinhaAsync(request.HospedagemId);
 
         // Hospedagem pausada ou excluída não aparece para o público; para quem reserva, equivale a inexistente.
         if (hospedagem == null || hospedagem.Status != HospedagemModel.StatusHospedagem.PUBLICADO)
@@ -39,14 +46,25 @@ public class ReservaService : IReservaService
         if (request.QuantidadeHospedes > hospedagem.CapacidadeHospedes)
             throw RegraDeNegocio($"A hospedagem comporta no máximo {hospedagem.CapacidadeHospedes} hóspede(s).");
 
+        var inicio = checkIn.ToDateTime(TimeOnly.MinValue);
+        var fim = checkOut.ToDateTime(TimeOnly.MinValue);
+
+        // Conflita com reserva CONFIRMADA ou bloqueio do proprietário que cruze [checkIn, checkOut).
+        if (await _disponibilidade.ExisteConflitosAsync(hospedagem.Id, inicio, fim))
+            throw new ApiException(
+                StatusCodes.Status409Conflict,
+                "RESERVA_CONFLITO",
+                "A hospedagem não está disponível no período solicitado.",
+                new { hospedagemId = hospedagem.Id, checkIn, checkOut });
+
         var noites = checkOut.DayNumber - checkIn.DayNumber;
 
         var reserva = new ReservaModel
         {
             HospedagemId = hospedagem.Id,
             HospedeId = hospedeId,
-            CheckIn = checkIn.ToDateTime(TimeOnly.MinValue),
-            CheckOut = checkOut.ToDateTime(TimeOnly.MinValue),
+            CheckIn = inicio,
+            CheckOut = fim,
             QuantidadeHospedes = request.QuantidadeHospedes,
             ValorTotal = noites * hospedagem.PrecoPorNoite,
             Status = StatusReserva.CONFIRMADA,
@@ -54,6 +72,7 @@ public class ReservaService : IReservaService
         };
 
         await _repository.AdicionarAsync(reserva);
+        await transacao.CommitAsync();
         return MapearParaResponse(reserva);
     }
 

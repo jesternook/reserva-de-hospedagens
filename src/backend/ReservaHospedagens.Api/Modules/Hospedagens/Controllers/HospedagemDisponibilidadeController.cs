@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using ReservaHospedagens.Api.Common;
 using ReservaHospedagens.Api.Modules.Hospedagens.Schemas;
 using ReservaHospedagens.Api.Modules.Hospedagens.Services;
 
@@ -22,16 +23,9 @@ namespace ReservaHospedagens.Api.Modules.Hospedagens.Controllers
 		[ProducesResponseType(typeof(DisponibilidadeHospedagemResponse), StatusCodes.Status200OK)]
 		public async Task<IActionResult> GetDisponibilidade(int id, [FromQuery] DisponibilidadeCalendarioRequest request)
 		{
-			var disponibilidade = await _service.GetPeriodosIndisponiveisAsync(id, request);
+			var disponibilidade = await _service.GetPeriodosIndisponiveisAsync(id, request)
+				?? throw new ApiException(StatusCodes.Status404NotFound, "HOSPEDAGEM_NAO_ENCONTRADA", "Hospedagem não encontrada ou indisponível.");
 
-			if (disponibilidade == null)
-			{
-				return NotFound(new
-				{
-					mensagem = "Hospedagem não encontrada ou indisponível."
-				});
-			}
-			
 			return Ok(disponibilidade);
 		}
 	}

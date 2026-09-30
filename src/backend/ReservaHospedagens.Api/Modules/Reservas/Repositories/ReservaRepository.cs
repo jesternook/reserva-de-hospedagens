@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Storage;
 using ReservaHospedagens.Api.Data;
 using ReservaHospedagens.Api.Modules.Hospedagens.Models;
 using ReservaHospedagens.Api.Modules.Reservas.Models;
@@ -14,11 +15,17 @@ public class ReservaRepository : IReservaRepository
         _context = context;
     }
 
-    public async Task<HospedagemModel?> ObterHospedagemAsync(int hospedagemId)
+    public Task<IDbContextTransaction> IniciarTransacaoAsync() =>
+        _context.Database.BeginTransactionAsync();
+
+    // Lê a hospedagem com bloqueio de atualização na linha (SQL Server). Dentro de uma transação, outra
+    // criação de reserva para a mesma hospedagem espera aqui até esta confirmar ou desfazer.
+    public async Task<HospedagemModel?> ObterHospedagemComBloqueioDeLinhaAsync(int hospedagemId)
     {
         return await _context.Hospedagens
+            .FromSqlInterpolated($"SELECT * FROM hospedagens WITH (UPDLOCK, ROWLOCK) WHERE Id = {hospedagemId}")
             .AsNoTracking()
-            .FirstOrDefaultAsync(h => h.Id == hospedagemId);
+            .FirstOrDefaultAsync();
     }
 
     public async Task<ReservaModel?> ObterPorIdAsync(int id)
@@ -43,6 +50,29 @@ public class ReservaRepository : IReservaRepository
             .ThenByDescending(r => r.Id)
             .ToListAsync();
     }
+
+    // Sobreposição semiaberta: [CheckIn, CheckOut) cruza [inicio, fim) quando CheckIn < fim e CheckOut > inicio.
+    private IQueryable<ReservaModel> ConfirmadasNoPeriodo(DateTime inicio, DateTime fim) =>
+        _context.Reservas
+            .AsNoTracking()
+            .Where(r => r.Status == StatusReserva.CONFIRMADA && r.CheckIn < fim && r.CheckOut > inicio);
+
+    public async Task<List<ReservaModel>> ListarConfirmadasNoPeriodoAsync(int hospedagemId, DateTime inicio, DateTime fim)
+    {
+        return await ConfirmadasNoPeriodo(inicio, fim)
+            .Where(r => r.HospedagemId == hospedagemId)
+            .OrderBy(r => r.CheckIn)
+            .ToListAsync();
+    }
+
+    public async Task<bool> ExisteConfirmadaNoPeriodoAsync(int hospedagemId, DateTime inicio, DateTime fim)
+    {
+        return await ConfirmadasNoPeriodo(inicio, fim)
+            .AnyAsync(r => r.HospedagemId == hospedagemId);
+    }
+
+    public IQueryable<int> HospedagensComConfirmadaNoPeriodo(DateTime inicio, DateTime fim) =>
+        ConfirmadasNoPeriodo(inicio, fim).Select(r => r.HospedagemId);
 
     public async Task AdicionarAsync(ReservaModel reserva)
     {

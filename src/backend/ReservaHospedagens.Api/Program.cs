@@ -55,9 +55,8 @@ builder.Services.AddScoped<IHospedagemDisponibilidadeRepository, HospedagemDispo
 builder.Services.AddScoped<IHospedagemDisponibilidadeService, HospedagemDisponibilidadeService>();
 builder.Services.AddScoped<IReservaRepository, ReservaRepository>();
 builder.Services.AddScoped<IReservaService, ReservaService>();
-
-//temp
-builder.Services.AddScoped<IReservaDisponibilidadeProvider, ReservaDisponibilidadeProviderTemp>();
+// Reservas implementa o contrato de disponibilidade consumido por Busca, Disponibilidade e Gestão.
+builder.Services.AddScoped<IReservaDisponibilidadeProvider, ReservaDisponibilidadeProvider>();
 
 builder.Services
     .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)

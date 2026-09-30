@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using ReservaHospedagens.Api.Common.Disponibilidade;
 using ReservaHospedagens.Api.Data;
 using ReservaHospedagens.Api.Modules.Avaliacoes.Models;
 using ReservaHospedagens.Api.Modules.Hospedagens.Models;
@@ -9,11 +10,13 @@ namespace ReservaHospedagens.Api.Modules.Hospedagens.Repositories
 	public class HospedagemBuscaRepository : IHospedagemBuscaRepository
 	{
 		private readonly AppDbContext _context;
+		private readonly IReservaDisponibilidadeProvider _reservaProvider;
 
 		//constructor de conexao com dbcontext
-		public HospedagemBuscaRepository(AppDbContext context)
+		public HospedagemBuscaRepository(AppDbContext context, IReservaDisponibilidadeProvider reservaProvider)
 		{
 			_context = context;
+			_reservaProvider = reservaProvider;
 		}
 
 		//metodo de busca publica 
@@ -45,16 +48,19 @@ namespace ReservaHospedagens.Api.Modules.Hospedagens.Repositories
 			if(filtro.CapacidadeHospedes.HasValue) 
 				busca = busca.Where(h => h.CapacidadeHospedes >= filtro.CapacidadeHospedes.Value);
 
-			//filtro interseção de datas reservadas/bloqueadas (no momento considerando apenas bloqueios -> ALTERAR DEPOIS PARA CONSIDERAR RESERVAS)
+			//filtro de período: exclui hospedagens com bloqueio ou reserva CONFIRMADA que cruze [checkIn, checkOut)
 			if(filtro.CheckIn.HasValue && filtro.CheckOut.HasValue)
 			{
-				var dataInicio = filtro.CheckIn.Value;
-				var dataFim = filtro.CheckOut.Value;
+				var dataInicio = filtro.CheckIn.Value.Date;
+				var dataFim = filtro.CheckOut.Value.Date;
 
-				//busca hospedagens que não tenham datas de reserva/bloqueio que sobreponham a data do filtro 
+				//sobreposição semiaberta: o dia de check-out fica livre para nova entrada
 				busca = busca.Where(h => !h.Bloqueios.Any(
-					b => b.DataInicio <= dataFim && b.DataFim >= dataInicio //definir regra de interseção correta e ajustar futuramente
+					b => b.DataInicio < dataFim && b.DataFim > dataInicio
 					));
+
+				var comReserva = _reservaProvider.HospedagensComReservaNoPeriodo(dataInicio, dataFim);
+				busca = busca.Where(h => !comReserva.Contains(h.Id));
 			}
 
 			//paginacao

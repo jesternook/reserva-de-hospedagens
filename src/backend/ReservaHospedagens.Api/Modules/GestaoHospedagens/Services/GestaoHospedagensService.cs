@@ -1,4 +1,6 @@
-﻿using ReservaHospedagens.Api.Modules.GestaoHospedagens.Repositories;
+﻿using ReservaHospedagens.Api.Common;
+using ReservaHospedagens.Api.Common.Disponibilidade;
+using ReservaHospedagens.Api.Modules.GestaoHospedagens.Repositories;
 using ReservaHospedagens.Api.Modules.GestaoHospedagens.Schemas;
 using ReservaHospedagens.Api.Modules.Hospedagens.Models;
 
@@ -7,10 +9,12 @@ namespace ReservaHospedagens.Api.Modules.GestaoHospedagens.Services;
 public class GestaoHospedagensService : IGestaoHospedagensService
 {
     private readonly IGestaoHospedagensRepository _repository;
+    private readonly IReservaDisponibilidadeProvider _reservaProvider;
 
-    public GestaoHospedagensService(IGestaoHospedagensRepository repository)
+    public GestaoHospedagensService(IGestaoHospedagensRepository repository, IReservaDisponibilidadeProvider reservaProvider)
     {
         _repository = repository;
+        _reservaProvider = reservaProvider;
     }
 
     public async Task<AcomodacaoResponse> CriarAsync(CriarAcomodacaoRequest request, int proprietarioId)
@@ -56,13 +60,10 @@ public class GestaoHospedagensService : IGestaoHospedagensService
 
     public async Task<AcomodacaoResponse> AtualizarAsync(int id, AtualizarAcomodacaoRequest request, int proprietarioId)
     {
-        var hospedagem = await _repository.ObterPorIdAsync(id);
-
-        if (hospedagem == null)
-            throw new KeyNotFoundException("Acomodação não encontrada.");
+        var hospedagem = await _repository.ObterPorIdAsync(id) ?? throw NaoEncontrada();
 
         if (hospedagem.ProprietarioId != proprietarioId)
-            throw new UnauthorizedAccessException("Você não tem permissão para editar esta acomodação.");
+            throw AcessoNegado("Você não tem permissão para editar esta acomodação.");
 
         hospedagem.Titulo = request.Titulo;
         hospedagem.Descricao = request.Descricao ?? string.Empty;
@@ -77,10 +78,7 @@ public class GestaoHospedagensService : IGestaoHospedagensService
 
     public async Task<AcomodacaoResponse> ObterPorIdAsync(int id)
     {
-        var hospedagem = await _repository.ObterPorIdAsync(id);
-
-        if (hospedagem == null)
-            throw new KeyNotFoundException("Acomodação não encontrada.");
+        var hospedagem = await _repository.ObterPorIdAsync(id) ?? throw NaoEncontrada();
 
         return MapearParaResponse(hospedagem);
     }
@@ -93,44 +91,71 @@ public class GestaoHospedagensService : IGestaoHospedagensService
 
     public async Task ExcluirAsync(int id, int proprietarioId)
     {
-        var hospedagem = await _repository.ObterPorIdAsync(id);
+        await using var transacao = await _repository.IniciarTransacaoAsync();
+        await _repository.BloquearLinhaAsync(id);
 
-        if (hospedagem == null)
-            throw new KeyNotFoundException("Acomodação não encontrada.");
+        var hospedagem = await _repository.ObterPorIdAsync(id) ?? throw NaoEncontrada();
 
         if (hospedagem.ProprietarioId != proprietarioId)
-            throw new UnauthorizedAccessException("Você não tem permissão para excluir esta acomodação.");
+            throw AcessoNegado("Você não tem permissão para excluir esta acomodação.");
+
+        // Reserva CONFIRMADA ativa = check-out depois de hoje (futura ou em andamento).
+        var hoje = DateTime.UtcNow.Date;
+        if (await _reservaProvider.ExisteReservaConflitanteAsync(id, hoje, DateTime.MaxValue.Date))
+            throw new ApiException(
+                StatusCodes.Status409Conflict,
+                "HOSPEDAGEM_POSSUI_RESERVAS_ATIVAS",
+                "A acomodação possui reservas confirmadas ativas e não pode ser excluída.");
 
         hospedagem.Status = HospedagemModel.StatusHospedagem.EXCLUIDO;
         hospedagem.AtualizadoEm = DateTime.UtcNow;
         await _repository.AtualizarAsync(hospedagem);
+        await transacao.CommitAsync();
     }
 
     public async Task<BloqueioResponse> CriarBloqueioAsync(int acomodacaoId, CriarBloqueioRequest request, int proprietarioId)
     {
-        var hospedagem = await _repository.ObterPorIdAsync(acomodacaoId);
+        // Bloqueio em dias inteiros e semiaberto, como a reserva: [checkIn, checkOut), com o dia de checkOut livre.
+        var inicio = request.CheckIn.Date;
+        var fim = request.CheckOut.Date;
 
-        if (hospedagem == null)
-            throw new KeyNotFoundException("Acomodação não encontrada.");
+        if (fim <= inicio)
+            throw new ApiException(StatusCodes.Status400BadRequest, "REGRA_DE_NEGOCIO", "A data de término deve ser posterior à data de início.");
+
+        await using var transacao = await _repository.IniciarTransacaoAsync();
+        await _repository.BloquearLinhaAsync(acomodacaoId);
+
+        var hospedagem = await _repository.ObterPorIdAsync(acomodacaoId) ?? throw NaoEncontrada();
 
         if (hospedagem.ProprietarioId != proprietarioId)
-            throw new UnauthorizedAccessException("Você não tem permissão para gerenciar bloqueios desta acomodação.");
+            throw AcessoNegado("Você não tem permissão para gerenciar bloqueios desta acomodação.");
 
-        if (request.CheckOut < request.CheckIn)
-            throw new InvalidOperationException("A data de término não pode ser anterior à data de início.");
+        if (await _reservaProvider.ExisteReservaConflitanteAsync(acomodacaoId, inicio, fim))
+            throw new ApiException(
+                StatusCodes.Status409Conflict,
+                "BLOQUEIO_CONFLITO",
+                "Existe reserva confirmada no período informado.",
+                new { hospedagemId = acomodacaoId, checkIn = DateOnly.FromDateTime(inicio), checkOut = DateOnly.FromDateTime(fim) });
 
         var bloqueio = new BloqueioDisponibilidadeModel
         {
             HospedagemId = acomodacaoId,
-            DataInicio = request.CheckIn,
-            DataFim = request.CheckOut,
+            DataInicio = inicio,
+            DataFim = fim,
             Motivo = request.Motivo
         };
 
         await _repository.AdicionarBloqueioAsync(bloqueio);
+        await transacao.CommitAsync();
 
         return new BloqueioResponse(bloqueio.Id, bloqueio.DataInicio, bloqueio.DataFim, bloqueio.Motivo);
     }
+
+    private static ApiException NaoEncontrada() =>
+        new(StatusCodes.Status404NotFound, "HOSPEDAGEM_NAO_ENCONTRADA", "Acomodação não encontrada.");
+
+    private static ApiException AcessoNegado(string mensagem) =>
+        new(StatusCodes.Status403Forbidden, "ACESSO_NEGADO", mensagem);
 
     private static AcomodacaoResponse MapearParaResponse(HospedagemModel h)
     {

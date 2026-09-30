@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using ReservaHospedagens.Api.Common;
 using ReservaHospedagens.Api.Modules.Hospedagens.Schemas;
 using ReservaHospedagens.Api.Modules.Hospedagens.Services;
 
@@ -38,10 +39,8 @@ namespace ReservaHospedagens.Api.Modules.Hospedagens.Controllers
 		[AllowAnonymous]
 		public async Task<IActionResult> GetHospedagemById(int id)
 		{
-			var hospedagem = await _buscaService.GetHospedagemByIdAsync(id);
-
-			if(hospedagem == null)
-				return NotFound(new { mensagem = "Hospedagem não encontrada ou indisponível." });
+			var hospedagem = await _buscaService.GetHospedagemByIdAsync(id)
+				?? throw new ApiException(StatusCodes.Status404NotFound, "HOSPEDAGEM_NAO_ENCONTRADA", "Hospedagem não encontrada ou indisponível.");
 
 			return Ok(hospedagem);
 		}
