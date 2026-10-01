@@ -1,6 +1,7 @@
 ﻿using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using ReservaHospedagens.Api.Common;
 using ReservaHospedagens.Api.Modules.GestaoHospedagens.Schemas;
 using ReservaHospedagens.Api.Modules.GestaoHospedagens.Services;
 
@@ -30,15 +31,8 @@ public class GestaoHospedagensController : ControllerBase
     [AllowAnonymous]
     public async Task<IActionResult> ObterPorId(int id)
     {
-        try
-        {
-            var resposta = await _service.ObterPorIdAsync(id);
-            return Ok(resposta);
-        }
-        catch (KeyNotFoundException ex)
-        {
-            return NotFound(new { mensagem = ex.Message });
-        }
+        var resposta = await _service.ObterPorIdAsync(id);
+        return Ok(resposta);
     }
 
     [HttpGet("minhas-propriedades")]
@@ -52,62 +46,25 @@ public class GestaoHospedagensController : ControllerBase
     [HttpPut("{id:int}")]
     public async Task<IActionResult> Atualizar(int id, [FromBody] AtualizarAcomodacaoRequest request)
     {
-        try
-        {
-            var usuarioId = ObterUsuarioIdLogado();
-            var resposta = await _service.AtualizarAsync(id, request, usuarioId);
-            return Ok(resposta);
-        }
-        catch (KeyNotFoundException ex)
-        {
-            return NotFound(new { mensagem = ex.Message });
-        }
-        catch (UnauthorizedAccessException )
-        {
-            return Forbid();
-        }
+        var usuarioId = ObterUsuarioIdLogado();
+        var resposta = await _service.AtualizarAsync(id, request, usuarioId);
+        return Ok(resposta);
     }
 
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> Excluir(int id)
     {
-        try
-        {
-            var usuarioId = ObterUsuarioIdLogado();
-            await _service.ExcluirAsync(id, usuarioId);
-            return NoContent();
-        }
-        catch (KeyNotFoundException ex)
-        {
-            return NotFound(new { mensagem = ex.Message });
-        }
-        catch (UnauthorizedAccessException )
-        {
-            return Forbid();
-        }
+        var usuarioId = ObterUsuarioIdLogado();
+        await _service.ExcluirAsync(id, usuarioId);
+        return NoContent();
     }
 
     [HttpPost("{id:int}/bloqueios")]
     public async Task<IActionResult> CriarBloqueio(int id, [FromBody] CriarBloqueioRequest request)
     {
-        try
-        {
-            var usuarioId = ObterUsuarioIdLogado();
-            var resposta = await _service.CriarBloqueioAsync(id, request, usuarioId);
-            return Created(string.Empty, resposta);
-        }
-        catch (KeyNotFoundException ex)
-        {
-            return NotFound(new { mensagem = ex.Message });
-        }
-        catch (UnauthorizedAccessException )
-        {
-            return Forbid();
-        }
-        catch (InvalidOperationException ex)
-        {
-            return BadRequest(new { mensagem = ex.Message });
-        }
+        var usuarioId = ObterUsuarioIdLogado();
+        var resposta = await _service.CriarBloqueioAsync(id, request, usuarioId);
+        return Created(string.Empty, resposta);
     }
 
     private int ObterUsuarioIdLogado()
@@ -116,9 +73,7 @@ public class GestaoHospedagensController : ControllerBase
                       ?? User.FindFirst("id")?.Value;
 
         if (string.IsNullOrEmpty(claimId) || !int.TryParse(claimId, out var id))
-        {
-            throw new UnauthorizedAccessException("Usuário não autenticado ou identificador inválido no token.");
-        }
+            throw new ApiException(StatusCodes.Status401Unauthorized, "NAO_AUTENTICADO", "Token de acesso sem identificador de usuário válido.");
 
         return id;
     }

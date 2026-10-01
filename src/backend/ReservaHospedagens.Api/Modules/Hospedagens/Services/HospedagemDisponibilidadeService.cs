@@ -37,7 +37,7 @@ namespace ReservaHospedagens.Api.Modules.Hospedagens.Services
 			return reserva;
 		}
 
-		//metodo para listar periodos indisponiveis (no momento trazendo apenas bloqueios de proprietario)
+		//metodo para listar periodos indisponiveis: bloqueios do proprietario e reservas CONFIRMADA
 		public async Task<DisponibilidadeHospedagemResponse?> GetPeriodosIndisponiveisAsync(int hospedagemId, DisponibilidadeCalendarioRequest request)
 		{
 			var hospedagemExiste = await _repository.HospedagemPublicadaExisteAsync(hospedagemId);

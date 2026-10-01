@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Storage;
 using ReservaHospedagens.Api.Data;
 using ReservaHospedagens.Api.Modules.Hospedagens.Models;
 
@@ -51,5 +52,16 @@ public class GestaoHospedagensRepository : IGestaoHospedagensRepository
     {
         await _context.BloqueiosDisponibilidade.AddAsync(bloqueio);
         await _context.SaveChangesAsync();
+    }
+
+    public Task<IDbContextTransaction> IniciarTransacaoAsync() =>
+        _context.Database.BeginTransactionAsync();
+
+    // Bloqueio de atualização na linha da hospedagem (SQL Server), o mesmo usado na criação de reserva:
+    // bloqueio de datas e exclusão não se intercalam com uma reserva concorrente na mesma hospedagem.
+    public virtual async Task BloquearLinhaAsync(int id)
+    {
+        await _context.Database.ExecuteSqlInterpolatedAsync(
+            $"SELECT Id FROM hospedagens WITH (UPDLOCK, ROWLOCK) WHERE Id = {id}");
     }
 }

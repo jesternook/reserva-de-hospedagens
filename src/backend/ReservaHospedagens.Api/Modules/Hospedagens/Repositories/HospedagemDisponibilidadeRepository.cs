@@ -16,13 +16,14 @@ namespace ReservaHospedagens.Api.Modules.Hospedagens.Repositories
 		}
 
 		//metodo de busca de bloqueios de hospedagem (criados por proprietario)
+		//sobreposição semiaberta: [DataInicio, DataFim) cruza [inicio, fim) quando DataInicio < fim e DataFim > inicio
 		public async Task<List<BloqueioDisponibilidadeModel>> BuscarBloqueiosAsync(int hospedagemId, DateTime inicio, DateTime fim)
 		{
 			return await _context.BloqueiosDisponibilidade
 				.AsNoTracking()
 				.Where(b =>
 					b.HospedagemId == hospedagemId &&
-					b.DataInicio <= fim && b.DataFim >= inicio) //definir regra de interseção correta e ajustar futuramente
+					b.DataInicio < fim && b.DataFim > inicio)
 				.ToListAsync();
 		}
 
@@ -33,7 +34,7 @@ namespace ReservaHospedagens.Api.Modules.Hospedagens.Repositories
 				.AsNoTracking()
 				.AnyAsync(b =>
 					b.HospedagemId == hospedagemId &&
-					b.DataInicio <= fim && b.DataFim >= inicio);
+					b.DataInicio < fim && b.DataFim > inicio);
 		}
 
 		//metodo para verificação boolena se hospedagem existe (publicada)

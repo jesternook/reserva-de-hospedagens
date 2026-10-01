@@ -66,4 +66,18 @@ O ambiente `Development` é necessário porque a ferramenta executa a inicializa
 
 ### Testes
 
-*Suíte de testes automatizados a ser adicionada na tarefa T2.6 (`dotnet test` a partir de `src/backend`).*
+Os testes automatizados ficam em [ReservaHospedagens.Tests/](ReservaHospedagens.Tests/) (xUnit) e cobrem as regras de negócio de Reservas e GestaoHospedagens: conflito de período, posse de hospedagem e de reserva, valor total, capacidade, datas e cancelamento. Cada teste usa um banco SQLite em memória próprio, então não é preciso subir SQL Server nem Docker. Estratégia, limitações e quadro de cobertura em [docs/backend-apis.md, Seção 4](../../docs/backend-apis.md#4-estratégia-e-relatório-de-testes-automatizados).
+
+Requisito: .NET SDK 8. A partir de `src/backend`:
+
+```bash
+dotnet test
+```
+
+Resultado esperado: todos os testes aprovados, 0 com falha.
+
+**Sem .NET 8 na máquina**, rode no contêiner do SDK 8 (requer Docker), também a partir de `src/backend`:
+
+```bash
+docker run --rm -v "$(pwd):/src" -w /src mcr.microsoft.com/dotnet/sdk:8.0 dotnet test
+```
