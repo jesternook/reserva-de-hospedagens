@@ -746,19 +746,29 @@ A distinção entre os dois últimos níveis é importante: o atributo de *role*
 
 *(Esta seção atende diretamente à rubrica **H36c**)*
 
-[Explique a estratégia adotada pela equipe para testar as rotas de backend. Detalhe como rodar os testes localmente no repositório. O processo de avaliação pedagógica identificará a implementação física destes testes no diretório de código para validar as metas da rubrica.]
+**Estratégia.** A equipe testa as regras de negócio críticas no nível de *service*, que é onde elas vivem: conflito de período, posse de hospedagem e de reserva, cálculo do valor total e validações de capacidade, datas e status. Cada teste monta o service com os repositórios reais sobre um `AppDbContext` real, ligado a um banco **SQLite em memória** criado do zero para aquele teste (o schema vem do mesmo mapeamento da API, via `EnsureCreated`). Assim, as consultas LINQ de conflito e o mapeamento das entidades são executados de verdade num banco relacional, com chaves estrangeiras, e a suíte roda em poucos segundos sem depender de Docker ou de um SQL Server. Os dados de cada cenário (usuários, hospedagens e reservas com qualquer status, inclusive `CONCLUIDA`) são semeados direto no banco do teste.
 
-1. **Ferramenta de Asserção Utilizada**: (Ex: `Jest` em Node, `pytest` em Python, `xUnit/NUnit` em .NET).
-2. **Método de Execução do Comando de Teste**:
-   *(Exemplo)*: `npm run test:cov` ou `dotnet test`.
-3. **Cobertura Esperada/Alcançada**: (Porcentagem geral de caminhos de controle avaliados).
+Alternativas descartadas: o provedor `InMemory` do EF Core, que não é relacional e ignora *constraints* e chaves estrangeiras; e SQL Server em contêiner (Testcontainers), mais fiel, porém dependente de Docker na máquina de quem testa e mais lento. Testes HTTP de ponta a ponta (`WebApplicationFactory`) também ficaram de fora nesta versão: as regras avaliadas estão nos services, e o contrato HTTP segue verificado pelo Swagger.
 
-### Exemplo de Quadro de Cobertura de Testes:
+**Limitação: bloqueio de linha.** O `UPDLOCK` que serializa reservas concorrentes (ver [Seção 2.2](#22-integracao-e-infraestrutura-distribuida)) é SQL específico do SQL Server e não existe no SQLite. Para os testes, a leitura da hospedagem com bloqueio ficou isolada num único método do repositório de Reservas (`ObterHospedagemComBloqueioDeLinhaAsync`), e o bloqueio da gestão de hospedagens em `BloquearLinhaAsync`; ambos passaram a ser `virtual`, e o projeto de testes os substitui por uma leitura simples e por nenhuma operação, respectivamente. Transação, consultas de conflito e gravação continuam sendo as do repositório real, então a regra de conflito testada é a mesma que roda em produção. A garantia sob concorrência real não é coberta pela suíte: ela foi demonstrada manualmente contra o SQL Server (Seção 2.2, "Verificação e limitações").
 
-| Módulo do Sistema | Tipo de Teste (Unitário/Integração) | Cenários Avaliados | Status da Suíte |
+1. **Ferramenta de asserção**: `xUnit` (.NET 8), com `Microsoft.EntityFrameworkCore.Sqlite` para o banco em memória. Projeto `ReservaHospedagens.Tests` em [src/backend/ReservaHospedagens.Tests/](../src/backend/ReservaHospedagens.Tests/), incluído na solução.
+2. **Comando de teste**, a partir de `src/backend` (requer o .NET 8; alternativa por contêiner em [src/backend/README.md](../src/backend/README.md#testes)):
+
+   ```bash
+   dotnet test
+   ```
+
+3. **Cobertura**: a equipe não adotou meta percentual nem ferramenta de cobertura nesta versão; a cobertura é medida pelos cenários de regra de negócio listados abaixo. Para conferir que o teste de conflito realmente avalia a regra semiaberta, a comparação do repositório foi trocada temporariamente de `<`/`>` para `<=`/`>=`: os dois testes de período adjacente falharam, e voltaram a passar com a regra correta.
+
+### Quadro de Cobertura de Testes
+
+| Módulo do Sistema | Tipo de Teste | Cenários Avaliados | Status da Suíte |
 | :--- | :--- | :--- | :---: |
-| **Módulo de Autenticação** | Unitário | Geração do JWT, senhas incorretas, usuários inexistentes | ✔️ Passou |
-| **Serviço de Pedidos** | Integração (com DB mockado) | Criação de orders, validação de itens esgotados, cálculo de frete | ✔️ Passou |
+| **Reservas** (`ReservaServiceTests`) | Integração de service com banco SQLite em memória | Período sobreposto a reserva `CONFIRMADA` e período que a contém → `409 RESERVA_CONFLITO`; check-in no dia do check-out existente e check-out no dia do check-in existente → aceitos; período de reserva `CANCELADA` → aceito; terceiro lê ou cancela reserva alheia → `403 ACESSO_NEGADO` (status preservado); valor total = noites × diária (3 × 250,00 = 750,00, também no banco); hóspedes acima da capacidade, check-out não posterior ao check-in e check-in no passado → `400 REGRA_DE_NEGOCIO`; cancelar reserva `CONCLUIDA` → `409 RESERVA_CONCLUIDA` | ✔️ Passou (13 de 13) |
+| **GestaoHospedagens** (`GestaoHospedagensServiceTests`) | Integração de service com banco SQLite em memória | Proprietário B edita hospedagem de A → `403 ACESSO_NEGADO`, sem alteração; proprietário B exclui hospedagem de A → `403 ACESSO_NEGADO`, hospedagem continua `PUBLICADO` | ✔️ Passou (2 de 2) |
+
+Última execução: 15 testes, 15 aprovados, 0 falhas.
 
 ---
 

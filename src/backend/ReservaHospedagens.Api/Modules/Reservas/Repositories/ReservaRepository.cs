@@ -20,7 +20,7 @@ public class ReservaRepository : IReservaRepository
 
     // Lê a hospedagem com bloqueio de atualização na linha (SQL Server). Dentro de uma transação, outra
     // criação de reserva para a mesma hospedagem espera aqui até esta confirmar ou desfazer.
-    public async Task<HospedagemModel?> ObterHospedagemComBloqueioDeLinhaAsync(int hospedagemId)
+    public virtual async Task<HospedagemModel?> ObterHospedagemComBloqueioDeLinhaAsync(int hospedagemId)
     {
         return await _context.Hospedagens
             .FromSqlInterpolated($"SELECT * FROM hospedagens WITH (UPDLOCK, ROWLOCK) WHERE Id = {hospedagemId}")
