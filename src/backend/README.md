@@ -81,3 +81,15 @@ Resultado esperado: todos os testes aprovados, 0 com falha.
 ```bash
 docker run --rm -v "$(pwd):/src" -w /src mcr.microsoft.com/dotnet/sdk:8.0 dotnet test
 ```
+
+### Integração contínua (CI)
+
+O workflow [.github/workflows/backend-ci.yml](../../.github/workflows/backend-ci.yml) roda no GitHub Actions a cada `push` e `pull_request` que alterem `src/backend/**`: instala o .NET 8 e executa, a partir de `src/backend`, os mesmos comandos que podem ser usados localmente para conferir antes de enviar:
+
+```bash
+dotnet restore
+dotnet build --no-restore -c Release
+dotnet test --no-build -c Release
+```
+
+O resultado de cada execução aparece na aba **Actions** do repositório e no próprio commit ou pull request. O CI não publica a API: a proposta de implantação na nuvem (Azure App Service + Azure SQL Database) está em [docs/backend-apis.md, Seção 5.2](../../docs/backend-apis.md#52-proposta-de-infraestrutura-de-deploy-e-ambiente-em-produção).
