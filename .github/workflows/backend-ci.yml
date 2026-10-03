@@ -1,0 +1,45 @@
+name: Backend CI
+
+# Valida o backend a cada push e pull request que altere a API, os testes
+# ou este workflow: restaura, compila em Release e executa a suíte xUnit.
+# Não há job de deploy: a implantação em nuvem é uma proposta documentada
+# em docs/backend-apis.md, Seção 5.2.
+
+on:
+  push:
+    paths:
+      - "src/backend/**"
+      - ".github/workflows/backend-ci.yml"
+  pull_request:
+    paths:
+      - "src/backend/**"
+      - ".github/workflows/backend-ci.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build-test:
+    name: Build e testes
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: src/backend
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Instalar .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Restaurar dependências
+        run: dotnet restore
+
+      - name: Compilar (Release)
+        run: dotnet build --no-restore -c Release
+
+      - name: Executar testes (Release)
+        run: dotnet test --no-build -c Release --verbosity normal

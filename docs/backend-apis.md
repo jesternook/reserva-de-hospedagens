@@ -59,7 +59,7 @@ O backend é a camada de serviços da plataforma de reservas: concentra as regra
 | `Hospedagens` | Busca pública, detalhe público e consulta de disponibilidade | `/api/v1/hospedagens`, `/api/v1/hospedagens/{id}`, `/api/v1/hospedagens/{id}/disponibilidade` |
 | `GestaoHospedagens` | Cadastro, edição, exclusão lógica e bloqueio de datas pelo proprietário | `/api/v1/gestao-hospedagens` |
 | `Reservas` | Criação, listagem, detalhe e cancelamento de reservas; implementa o contrato de disponibilidade consumido pelos demais módulos | `/api/v1/reservas` |
-| `Avaliacoes` | Apenas o modelo de dados; ainda sem endpoints | — |
+| `Avaliacoes` | Apenas o modelo de dados; sem endpoints próprios (a busca e o detalhe públicos apenas leem o total e as últimas avaliações) |
 
 **Stack**: ASP.NET Core 8 (C#), Entity Framework Core 8 com SQL Server, autenticação JWT assinada com HS256, hash de senha com BCrypt, documentação interativa com Swagger/OpenAPI e execução em contêiner (Docker Compose).
 
@@ -776,7 +776,8 @@ Alternativas descartadas: o provedor `InMemory` do EF Core, que não é relacion
 
 *(Esta seção atende diretamente à rubrica **H35c**)*
 
-Abaixo detalhe como a aplicação backend é empacotada de forma portável e como seria o processo ideal de implantação/hospedagem em nuvem (proposta teórica). **Nota:** Não há cobrança de deploy prático em nuvem nesta disciplina; a avaliação consiste na demonstração teórica da arquitetura física proposta e nas automações de build/testes locais.
+Esta seção descreve como o backend é empacotado de forma portável (implementado, [Seção 5.1](#51-conteinerizacao-de-servicos)), como build e testes são validados automaticamente a cada alteração (implementado, [Seção 5.2]
+(#52-proposta-de-infraestrutura-de-deploy-e-ambiente-em-producao)) e como seria a implantação em nuvem (proposta, sem recursos provisionados). A disciplina não cobra deploy prático em nuvem; o modo oficial de executar o sistema continua sendo o Docker Compose.
 
 ## 5.1. Conteinerização de Serviços
 
@@ -796,10 +797,39 @@ docker compose up -d --build
 
 ## 5.2. Proposta de Infraestrutura de Deploy e Ambiente em Produção
 
-[Descreva de forma conceitual como seria estruturado o deploy contínuo (CI/CD) para o ambiente de produção. Por exemplo, indique como seria configurado o GitHub Actions para rodar testes locais e como seria a topologia de implantação na nuvem (ex: Render, AWS, Fly.io, Azure).]
+### Modelo de CI (implementado)
 
-- **Modelo de CI/CD Planejado**: [Indique que ações seriam realizadas a cada push/pull request para validar o código, como testes rodando automaticamente.]
-- **Arquitetura Física Proposta**: [Apresente as premissas de arquitetura de hospedagem planejadas: onde a API responderia, como seriam geridos os bancos de dados em nuvem e variáveis de ambiente secretas.]
+O repositório tem um workflow do GitHub Actions em [.github/workflows/backend-ci.yml](../.github/workflows/backend-ci.yml) que valida o backend a cada `push` e a cada `pull_request` que alterem `src/backend/**` ou o próprio workflow. O job roda em `ubuntu-latest`, a partir de `src/backend`:
+
+1. `actions/checkout` baixa o código;
+2. `actions/setup-dotnet` instala o SDK `8.0.x`, a mesma versão alvo da API e dos testes;
+3. `dotnet restore` restaura as dependências da solução;
+4. `dotnet build --no-restore -c Release` compila API e testes em Release;
+5. `dotnet test --no-build -c Release` executa a suíte xUnit ([Seção 4](#4-estrategia-e-relatorio-de-testes-automatizados)) sobre os binários do passo anterior.
+
+Qualquer erro de compilação ou teste com falha encerra o passo com código diferente de zero e o run fica vermelho, o que aparece no commit e no pull request. Como os testes usam SQLite em memória, o CI não precisa de SQL Server, Docker nem segredo algum: o workflow só tem permissão de leitura do repositório e não recebe variáveis secretas. O resultado de cada execução fica na aba **Actions** do repositório.
+
+**Decisão: CI apenas com build e testes, sem job de deploy.** Motivo: a disciplina avalia a proposta de implantação, não um deploy prático, e um job de publicação exigiria recursos na nuvem e credenciais no repositório sem ganho para a avaliação. O build e o teste usam a mesma configuração (`-c Release`) para que o `--no-build` encontre os binários compilados. Alternativas descartadas: pipeline completo de CD (publicação automática no App Service), que fica como evolução futura; e rodar os testes contra SQL Server em contêiner de serviço no Actions, mais lento e desnecessário para as regras testadas no nível de service.
+
+### Arquitetura física proposta (não provisionada)
+
+A equipe propõe implantar a API na **Microsoft Azure**, usando a assinatura acadêmica Azure for Students (plano Student). Nenhum recurso foi provisionado; a proposta descreve como o sistema desta versão seria publicado sem mudanças de código:
+
+| Componente | Recurso proposto | Função |
+| :--- | :--- | :--- |
+| API | **Azure App Service** (Linux, pilha .NET 8), uma instância | Executa a Web API publicada (`dotnet publish -c Release`) e responde em `https://<app>.azurewebsites.net/api/v1` |
+| Banco | **Azure SQL Database** | Mesmo SQL Server usado localmente; nenhuma consulta muda, inclusive o `UPDLOCK` da [Seção 2.2](#22-integracao-e-infraestrutura-distribuida) |
+| Configuração secreta | **App Settings** do App Service | `ConnectionStrings__Default` e `Jwt__Secret`, com valores cadastrados só no portal |
+
+- **Segredos**: a API já lê a connection string e o segredo JWT por variáveis de ambiente (o mesmo mecanismo do Docker Compose); no App Service, as App Settings viram essas variáveis. Nenhum valor fica no repositório, na imagem ou neste documento, e o `appsettings.Development.json` não é usado em produção.
+- **Schema**: as migrations pendentes são aplicadas na inicialização da API (`Database.Migrate()`, [Seção 2.1](#21-schema-e-diagrama-entidade-relacionamento)); não há script a executar à mão no Azure SQL. O firewall do Azure SQL seria configurado para aceitar apenas conexões de serviços do Azure.
+- **HTTPS**: terminado pelo App Service, com o certificado do domínio `azurewebsites.net` e a opção *HTTPS Only* ligada; a API continua escutando HTTP dentro da plataforma, como no contêiner local. Isso atende ao requisito de JWT sobre HTTPS da [Seção 3.3](#33-segurança-e-autorização).
+- **Saúde**: o *Health check* do App Service aponta para `/health`, que já verifica a conexão com o banco.
+- **Escala**: vertical, trocando o plano do App Service; horizontal, aumentando o número de instâncias do mesmo plano. A escala horizontal é possível porque a autenticação é *stateless* (qualquer instância valida o JWT) e a concorrência de reservas é resolvida no banco, não na memória da API; o limite passa a ser o pool de conexões somado das instâncias frente ao limite do Azure SQL.
+
+**Decisão: uma instância de App Service para a API única, apontando para um Azure SQL Database.** Motivo: a solução é uma API modular com um único banco ([Seção 1](#1-escopo-e-objetivos-do-backend)); uma instância cabe na assinatura acadêmica e mantém a consistência transacional da criação de reservas sem coordenação entre serviços. Alternativa descartada: um App Service por módulo — os módulos compartilham banco e transação, e separá-los hoje multiplicaria o custo e exigiria consistência entre serviços. Os módulos poderiam virar App Services próprios no futuro, com banco próprio e comunicação REST, se a carga ou a equipe justificarem; hoje não compensa. Também foram descartadas as alternativas de contêiner (Azure Container Apps com a imagem do Dockerfile), que acrescentariam um registro de imagens sem ganho para uma única API.
+
+**Limitações da assinatura acadêmica.** O crédito do Azure for Students é limitado e expira; os planos gratuitos ou básicos do App Service têm pouca CPU e memória, sem escala automática nem *slots* de implantação; o Azure SQL em camada básica ou *serverless* pode pausar por inatividade, o que torna lenta a primeira requisição após a pausa. Por isso a proposta assume demonstração acadêmica, sem SLA, e o ambiente de avaliação continua sendo o Docker Compose da [Seção 5.1](#51-conteinerizacao-de-servicos).
 
 ---
 
