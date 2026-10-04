@@ -43,7 +43,7 @@ public sealed class BancoDeTeste : IDisposable
         return usuario.Id;
     }
 
-    public int CriarHospedagem(int proprietarioId, int capacidade = 4, decimal precoPorNoite = 250m)
+    public int CriarHospedagem(int proprietarioId, int capacidade = 4, decimal precoPorNoite = 250m, string cidade = "Belo Horizonte", string estado = "MG", HospedagemModel.StatusHospedagem status = HospedagemModel.StatusHospedagem.PUBLICADO)
     {
         using var contexto = NovoContexto();
         var hospedagem = new HospedagemModel
@@ -54,11 +54,11 @@ public sealed class BancoDeTeste : IDisposable
             Logradouro = "Rua de Teste",
             Numero = "100",
             Bairro = "Centro",
-            Cidade = "Belo Horizonte",
-            Estado = "MG",
+            Cidade = cidade,
+            Estado = estado,
             CapacidadeHospedes = capacidade,
             PrecoPorNoite = precoPorNoite,
-            Status = HospedagemModel.StatusHospedagem.PUBLICADO,
+            Status = status,
             CriadoEm = DateTime.UtcNow,
             AtualizadoEm = DateTime.UtcNow,
         };
@@ -86,8 +86,27 @@ public sealed class BancoDeTeste : IDisposable
         return reserva.Id;
     }
 
-    public void Dispose() => _conexao.Dispose();
+	public int CriarBloqueio(int hospedagemId, DateTime inicio, DateTime fim, string? motivo = null)
+	{
+		using var contexto = NovoContexto();
+
+		var bloqueio = new BloqueioDisponibilidadeModel
+		{
+			HospedagemId = hospedagemId,
+			DataInicio = inicio,
+			DataFim = fim,
+			Motivo = motivo
+		};
+
+		contexto.BloqueiosDisponibilidade.Add(bloqueio);
+		contexto.SaveChanges();
+
+		return bloqueio.Id;
+	}
+
+	public void Dispose() => _conexao.Dispose();
 }
+
 
 // O SQLite não tem UPDLOCK. Só a leitura com bloqueio de linha é trocada por uma leitura simples;
 // transação, consultas de conflito e gravação continuam as do repositório real.

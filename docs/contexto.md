@@ -97,7 +97,7 @@ O setor de turismo e hospedagem tem apresentado crescimento contínuo nos últim
 | **RNF-102** | A comunicação entre clientes (Web/Mobile) e serviços deve ser protegida com HTTPS e autenticação stateless (JWT). | API / Backend | Alta | **H36a** (Segurança em Ambientes Distribuídos) |
 | **RNF-103** | A interface de usuário Web deve ser responsiva e adaptável aos principais navegadores modernos. | Web | Média | **H37a** (Design Responsivo e Usabilidade Web) |
 | **RNF-104** | A interface móvel deve ser intuitiva, leve e compatível com as diretrizes de design mobile (Android/iOS). | Móvel | Alta | **H38a** (Usabilidade e Diretrizes Mobile) |
----
+
 
 # 3. Catálogo de Serviços Web
 
@@ -107,11 +107,11 @@ Abaixo se encontra os serviços web que serão fornecidos pela aplicação de re
 | Serviço de TI | Descrição de Serviço | Canal de Comunicação | Nível de Serviço (SLA) Esperado | Mecanismo de Monitoração | Responsável |
 | :--- | :---: | :---: | :--- | :---: | :---: |
 | **Serviço de Autenticação e Usuários** | Fornece registro e autenticação de usuários de diferentes perfis (Hóspede, Proprietário) | HTTPS / REST (JSON) | 99.9% de uptime / Latência máxima de sincronismo < 300ms | Logs de autenticação JWT | Gabriel Eger |
-| **Serviço de Reservas** | Serviço central que permite usuário realizar reservas de hospedagens | HTTPS / REST (JSON) | 99.9% de uptime / Latência máxima de sincronismo < 1s | Transações de banco e controle de concorrência | [Nome do Aluno] |
-| **Serviço de Gestão de Hospedagens** | Permite usuário proprietário gerenciar suas hospedagens | HTTPS / REST (JSON) | 99.0% de uptime / Latência máxima de sincronismo < 500ms | Logs e status de erro HTTP | [Luanna Gyovana Rodrigues da Silva] |
-| **Serviço de Busca e Disponibilidade de Hospedagens** | Permite usuário realizar busca por hospedagens e verificar sua disponibilidade, a partir de filtros de localização, data, preço e outros | HTTPS / REST (JSON) | 99.0% de uptime / Latência máxima de sincronismo < 500ms | Tempo de resposta da busca | [Nome do Aluno] |
-| **Serviço de Avaliações** | Permite usuários hóspedes avaliar suas experiências de hospedagem | HTTPS / REST (JSON) | 95.0% de uptime / Latência máxima de sincronismo < 500ms | Logs e exceptions | [Nome do Aluno] | 
-|**Serviço de Notificações** | Fornece envio de notificações sobre status de reservas, alterações realizadas, entre outros eventos | HTTPS / REST (JSON) | 95.0% de uptime / Latência máxima de sincronismo < 2s | Logs de envio e leitura | [Nome do Aluno] |  
+| **Serviço de Reservas** | Serviço central que permite usuário realizar reservas de hospedagens | HTTPS / REST (JSON) | 99.9% de uptime / Latência máxima de sincronismo < 1s | Transações de banco e controle de concorrência | Matheus Fernandes da Silva Otoni |
+| **Serviço de Gestão de Hospedagens** | Permite usuário proprietário gerenciar suas hospedagens | HTTPS / REST (JSON) | 99.0% de uptime / Latência máxima de sincronismo < 500ms | Logs e status de erro HTTP | Luanna Gyovana Rodrigues da Silva |
+| **Serviço de Busca e Disponibilidade de Hospedagens** | Permite usuário realizar busca por hospedagens e verificar sua disponibilidade, a partir de filtros de localização, data, preço e outros | HTTPS / REST (JSON) | 99.0% de uptime / Latência máxima de sincronismo < 500ms | Tempo de resposta da busca | Nico Rocha da Costa |
+| **Serviço de Avaliações** | Permite usuários hóspedes avaliar suas experiências de hospedagem | HTTPS / REST (JSON) | 95.0% de uptime / Latência máxima de sincronismo < 500ms | Logs e exceptions | Indefinido | 
+|**Serviço de Notificações** | Fornece envio de notificações sobre status de reservas, alterações realizadas, entre outros eventos | HTTPS / REST (JSON) | 95.0% de uptime / Latência máxima de sincronismo < 2s | Logs de envio e leitura | Indefinido |  
 
 ---
 
