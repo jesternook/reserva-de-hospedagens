@@ -67,7 +67,7 @@ namespace ReservaHospedagens.Api.Modules.Hospedagens.Repositories
 			int totalRegistros = await busca.CountAsync();
 
 			var hospedagens = await busca
-				.OrderBy(h => h.PrecoPorNoite)
+				.OrderBy(h => (double)h.PrecoPorNoite)
 				.Skip((filtro.Pagina - 1) * filtro.TamanhoPagina)
 				.Take(filtro.TamanhoPagina)
 				.ToListAsync();

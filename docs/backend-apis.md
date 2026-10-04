@@ -33,9 +33,11 @@ Ao final desta Etapa, cada aluno será avaliado individualmente nestas 6 compet�
 | **H36b** | `T2.1` | `ATV2.1` | Configuração do Boilerplate da API, Roteamento e Inicialização | Gabriel Eger | `GabrielEger2` | `✔️ Entregue` | [Instalação/README](../src/backend/README.md) | [x] |
 | **H36b** | `T2.2` | `ATV2.1` | Modelagem e Persistência de Dados (Conexão DB, ORM, Schemas) | Luanna Gyovana Rodrigues da Silva | `luannagyo` | `✔️ Entregue` | [Seção 2.1](#21-schema-e-diagrama-entidade-relacionamento) | [ ] |
 | **H36b** | `T2.3` | `ATV2.1` | Implementação de Endpoints CRUD e Lógica de Negócios Principal | Luanna Gyovana Rodrigues da Silva | `luannagyo` | `✔️ Entregue` | [Seção 3.0](#3-especificacao-avancada-de-endpoints) | [ ] |
+| **H36b** | `T2.3` | `ATV2.1` | Implementação de Endpoints CRUD e Lógica de Negócios Principal: Serviço de Busca e Disponibilidade de Hospedagens | Nico Rocha da Costa | `jesternook` | `✔️ Entregue` | [Seção 3.0](#3-especificacao-avancada-de-endpoints) | [x] |
 | **H36b** | `T2.4` | `ATV2.1` | Mecanismo de Segurança da API (Autenticação/Autorização JWT) | Gabriel Eger | `GabrielEger2` | `✔️ Entregue` | [Seção 3.3](#33-seguranca-e-autorizacao) | [x] |
 | **H35b** | `T2.5` | `ATV2.1` | Gateway, Integração de Serviços Web e Clientes HTTP Externos | [Nome do Aluno 5] | `username5` | `⌛ Não Iniciado` | [Seção 2.2](#22-integracao-e-infraestrutura-distribuida) | [ ] |
 | **H36c** | `T2.6` | `ATV2.2` | Desenvolvimento de Testes Automatizados (Unitários/Integração) | [Nome do Aluno 6] | `username6` | `⌛ Não Iniciado` | [Seção 4.0](#4-estrategia-e-relatorio-de-testes-automatizados) | [ ] |
+| **H36c** | `T2.6` | `ATV2.2` | Desenvolvimento de Testes Automatizados (Unitários/Integração): Testes do módulo de Hospedagens (Busca e Disponibilidade) | Nico Rocha da Costa | `jesternook` | `✔️ Entregue` | [Seção 4.0](#4-estrategia-e-relatorio-de-testes-automatizados) | [x] |
 | **H35c** | `T2.7` | `ATV2.1` | Construção de Dockerfile e Configuração de docker-compose | Gabriel Eger | `GabrielEger2` | `✔️ Entregue` | [Seção 5.1](#51-conteinerizacao-de-servicos) | [x] |
 | **H36c** | `T2.8` | `ATV2.2` | Proposta de Implantação e Pipeline de CI/CD Backend | Maria Eduarda Borges | `mariaesborges` | `📝 Em Progresso` | [Seção 5.2](#52-proposta-de-infraestrutura-de-deploy-e-ambiente-em-producao) | [ ] |
 
@@ -68,8 +70,6 @@ O backend é a camada de serviços da plataforma de reservas: concentra as regra
 ---
 
 # 2. Modelagem da Aplicação e Arquitetura de Dados
-
-*(Esta seção atende diretamente à rubrica **H35b**)*
 
 ## 2.1. Schema e Diagrama Entidade-Relacionamento
 
@@ -340,9 +340,7 @@ O `UPDLOCK` é mantido até o fim da transação e é incompatível com outro `U
 
 # 3. Especificação Avançada de Endpoints
 
-*(Esta seção atende diretamente à rubrica **H36b**)*
-
-Abaixo devem estar listados os contratos reais que foram ou serão implementados no diretório [src/backend/](src/backend/). Cada endpoint deve ser detalhado descrevendo métodos HTTP, URLs, payloads aceitos e possíveis status codes.
+Abaixo se encontra os contratos que foram implementados, detalhando os métodos HTTP, URLs, payloads aceitos e possíveis status codes retornados.
 
 ### 3.1. Relação Geral de Endpoints
 
@@ -350,9 +348,9 @@ Abaixo devem estar listados os contratos reais que foram ou serão implementados
 | :---: | :--- | :--- | :---: | :---: |
 | `POST` | `/api/v1/usuarios` | Cadastro de usuário (hóspede ou proprietário) | Não | Gabriel Eger |
 | `POST` | `/api/v1/auth/login` | Autenticação e emissão de token JWT | Não | Gabriel Eger |
-| `GET` | `/api/v1/hospedagens` | Busca e listagem geral de acomodações com filtros | Não | Luanna Gyovana |
-| `GET` | `/api/v1/hospedagens/{id}` | Detalhes públicos de uma acomodação específica | Não | Luanna Gyovana |
-| `GET` | `/api/v1/hospedagens/{id}/disponibilidade` | Períodos indisponíveis (bloqueios do proprietário e reservas confirmadas) em uma janela de datas | Não | Luanna Gyovana |
+| `GET` | `/api/v1/hospedagens` | Busca e listagem geral de acomodações com filtros | Não | Nico Costa |
+| `GET` | `/api/v1/hospedagens/{id}` | Detalhes públicos de uma acomodação específica | Não | Nico Costa |
+| `GET` | `/api/v1/hospedagens/{id}/disponibilidade` | Períodos indisponíveis (bloqueios do proprietário e reservas confirmadas) em uma janela de datas | Não | Nico Costa |
 | `POST` | `/api/v1/gestao-hospedagens` | Cadastro de nova acomodação com fotos e endereço completo | Sim (`PROPRIETARIO`) | Luanna Gyovana |
 | `GET` | `/api/v1/gestao-hospedagens/{id}` | Detalhes completos da acomodação para o proprietário | Não (`AllowAnonymous`) | Luanna Gyovana |
 | `GET` | `/api/v1/gestao-hospedagens/minhas-propriedades` | Listagem das acomodações pertencentes ao proprietário autenticado | Sim (`PROPRIETARIO`) | Luanna Gyovana |
@@ -744,8 +742,6 @@ A distinção entre os dois últimos níveis é importante: o atributo de *role*
 
 # 4. Estratégia e Relatório de Testes Automatizados
 
-*(Esta seção atende diretamente à rubrica **H36c**)*
-
 **Estratégia.** A equipe testa as regras de negócio críticas no nível de *service*, que é onde elas vivem: conflito de período, posse de hospedagem e de reserva, cálculo do valor total e validações de capacidade, datas e status. Cada teste monta o service com os repositórios reais sobre um `AppDbContext` real, ligado a um banco **SQLite em memória** criado do zero para aquele teste (o schema vem do mesmo mapeamento da API, via `EnsureCreated`). Assim, as consultas LINQ de conflito e o mapeamento das entidades são executados de verdade num banco relacional, com chaves estrangeiras, e a suíte roda em poucos segundos sem depender de Docker ou de um SQL Server. Os dados de cada cenário (usuários, hospedagens e reservas com qualquer status, inclusive `CONCLUIDA`) são semeados direto no banco do teste.
 
 Alternativas descartadas: o provedor `InMemory` do EF Core, que não é relacional e ignora *constraints* e chaves estrangeiras; e SQL Server em contêiner (Testcontainers), mais fiel, porém dependente de Docker na máquina de quem testa e mais lento. Testes HTTP de ponta a ponta (`WebApplicationFactory`) também ficaram de fora nesta versão: as regras avaliadas estão nos services, e o contrato HTTP segue verificado pelo Swagger.
@@ -767,14 +763,15 @@ Alternativas descartadas: o provedor `InMemory` do EF Core, que não é relacion
 | :--- | :--- | :--- | :---: |
 | **Reservas** (`ReservaServiceTests`) | Integração de service com banco SQLite em memória | Período sobreposto a reserva `CONFIRMADA` e período que a contém → `409 RESERVA_CONFLITO`; check-in no dia do check-out existente e check-out no dia do check-in existente → aceitos; período de reserva `CANCELADA` → aceito; terceiro lê ou cancela reserva alheia → `403 ACESSO_NEGADO` (status preservado); valor total = noites × diária (3 × 250,00 = 750,00, também no banco); hóspedes acima da capacidade, check-out não posterior ao check-in e check-in no passado → `400 REGRA_DE_NEGOCIO`; cancelar reserva `CONCLUIDA` → `409 RESERVA_CONCLUIDA` | ✔️ Passou (13 de 13) |
 | **GestaoHospedagens** (`GestaoHospedagensServiceTests`) | Integração de service com banco SQLite em memória | Proprietário B edita hospedagem de A → `403 ACESSO_NEGADO`, sem alteração; proprietário B exclui hospedagem de A → `403 ACESSO_NEGADO`, hospedagem continua `PUBLICADO` | ✔️ Passou (2 de 2) |
+| **Hospedagens - Busca** (`HospedagemBuscaServiceTests`) | Integração de service com banco SQLite em memória | Retorno apenas de hospedagens publicadas; validação dos filtros (cidade, faixa de preço, capacidade mínima); exclusão de hospedagem com bloqueio no período pesquisado; exclusão de hospedagem com reserva `CONFIRMADA`; aceitação de períodos adjacentes ao check-out; validação de datas inválidas (rejeição de check-out anterior ao check-in com `400 REGRA_DE_NEGOCIO`| ✔️ Passou (8 de 8) |
+| **Hospedagens - Disponibilidade** (`HospedagemDisponibilidadeServiceTests`) | Integração de service com banco SQLite em memória | Retorno de bloqueio como período indisponível como `BLOQUEIO`; retorno de reserva `CONFIRMADA` como período indisponível; ignorar reserva `CANCELADA`; retorno `null` para hospedagem inexistente ou não publicada | ✔️ Passou (4 de 4) |
 
-Última execução: 15 testes, 15 aprovados, 0 falhas.
+Última execução: 27 testes, 27 aprovados, 0 falhas.
 
 ---
 
 # 5. Instruções de Implantação e DevOps
 
-*(Esta seção atende diretamente à rubrica **H35c**)*
 
 Esta seção descreve como o backend é empacotado de forma portável (implementado, [Seção 5.1](#51-conteinerizacao-de-servicos)), como build e testes são validados automaticamente a cada alteração (implementado, [Seção 5.2]
 (#52-proposta-de-infraestrutura-de-deploy-e-ambiente-em-producao)) e como seria a implantação em nuvem (proposta, sem recursos provisionados). A disciplina não cobra deploy prático em nuvem; o modo oficial de executar o sistema continua sendo o Docker Compose.

@@ -15,7 +15,7 @@ Esses dados servem como chave primária para realizar o acompanhamento do reposi
 | **Aluno 3** | Matheus Fernandes da Silva Otoni | `mfotoni` | [Ex: Frontend Web / Testes] |
 | **Aluno 4** |  Maria Eduarda Borges  |   `mariaesborges`   | APIs Backend / Banco de Dados] |
 | **Aluno 5** | [Insira Nome Completo] | `username_github_5` | [Ex: Frontend Mobile] |
-| **Aluno 6** | [Insira Nome Completo] | `username_github_6` | [Ex: Designer / Frontend Mobile] |
+| **Aluno 6** | Nico Rocha da Costa | `jesternook` | Designer / APIs Backend / Frontend Web e Mobile |
 
 ---
 
