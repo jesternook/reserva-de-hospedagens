@@ -1,21 +1,16 @@
-# 💻 Módulo Frontend (Aplicação Web)
+# React + Vite
 
-Este diretório deve conter todo o código-fonte da aplicação Web do projeto (interface responsiva).
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
----
+Currently, two official plugins are available:
 
-## 🚀 Orientações de Desenvolvimento
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-Para manter a organização e a qualidade do projeto, garanta que:
-1. O frontend consuma de forma dinâmica as APIs construídas no módulo [backend](../../src/backend).
-2. O layout seja responsivo e reflita as escolhas de design e wireframes descritas em [docs/frontend-web.md](../../docs/frontend-web.md).
-3. A pasta possua os roteiros de testes de interface adequados.
+## React Compiler
 
-## 🛠️ Como Executar a Aplicação (Preencher)
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-*[Estudantes: substituam esta seção pelas instruções reais de infraestrutura de desenvolvimento do Frontend Web]*
+## Expanding the ESLint configuration
 
-1. **Requisitos Prévios**: [Instalar Node.js, etc]
-2. **Setup do Projeto**: `[npm install]`
-3. **Execução**: `[npm run dev]`
-4. **Testes**: `[npm run test]`
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
