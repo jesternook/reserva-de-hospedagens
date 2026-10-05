@@ -1,11 +1,9 @@
-using System.Security.Claims;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using ReservaHospedagens.Api.Common;
 using ReservaHospedagens.Api.Common.Disponibilidade;
@@ -62,19 +60,7 @@ builder.Services
     .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
     {
-        options.TokenValidationParameters = new TokenValidationParameters
-        {
-            ValidateIssuer = true,
-            ValidIssuer = jwtSettings.Issuer,
-            ValidateAudience = true,
-            ValidAudience = jwtSettings.Audience,
-            ValidateLifetime = true,
-            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSettings.Secret)),
-            // O JwtBearer remapeia as claims recebidas (MapInboundClaims): "role" chega como
-            // ClaimTypes.Role e "sub" como ClaimTypes.NameIdentifier. [Authorize(Roles)] lê daqui.
-            RoleClaimType = ClaimTypes.Role,
-            NameClaimType = "name",
-        };
+        options.TokenValidationParameters = jwtSettings.CriarParametrosDeValidacao();
         options.Events = new JwtBearerEvents
         {
             OnChallenge = async context =>

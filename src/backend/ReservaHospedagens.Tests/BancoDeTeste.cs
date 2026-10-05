@@ -28,14 +28,14 @@ public sealed class BancoDeTeste : IDisposable
     public AppDbContext NovoContexto() =>
         new(new DbContextOptionsBuilder<AppDbContext>().UseSqlite(_conexao).Options);
 
-    public int CriarUsuario(PerfilUsuario perfil)
+    public int CriarUsuario(PerfilUsuario perfil, string? email = null, string? senha = null)
     {
         using var contexto = NovoContexto();
         var usuario = new UsuarioModel
         {
             Nome = $"Usuário {perfil}",
-            Email = $"{Guid.NewGuid():N}@teste.local",
-            SenhaHash = "hash",
+            Email = email ?? $"{Guid.NewGuid():N}@teste.local",
+            SenhaHash = senha is null ? "hash" : BCrypt.Net.BCrypt.HashPassword(senha, 4),
             Perfil = perfil,
         };
         contexto.Usuarios.Add(usuario);
