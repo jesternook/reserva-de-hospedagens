@@ -766,7 +766,7 @@ Alternativas descartadas: o provedor `InMemory` do EF Core, que não é relacion
 | **Hospedagens - Busca** (`HospedagemBuscaServiceTests`) | Integração de service com banco SQLite em memória | Retorno apenas de hospedagens publicadas; validação dos filtros (cidade, faixa de preço, capacidade mínima); exclusão de hospedagem com bloqueio no período pesquisado; exclusão de hospedagem com reserva `CONFIRMADA`; aceitação de períodos adjacentes ao check-out; validação de datas inválidas (rejeição de check-out anterior ao check-in com `400 REGRA_DE_NEGOCIO`| ✔️ Passou (8 de 8) |
 | **Hospedagens - Disponibilidade** (`HospedagemDisponibilidadeServiceTests`) | Integração de service com banco SQLite em memória | Retorno de bloqueio como período indisponível como `BLOQUEIO`; retorno de reserva `CONFIRMADA` como período indisponível; ignorar reserva `CANCELADA`; retorno `null` para hospedagem inexistente ou não publicada | ✔️ Passou (4 de 4) |
 
-Última execução: 27 testes, 27 aprovados, 0 falhas.
+Última execução: 38 testes, 38 aprovados, 0 falhas.
 
 ---
 
