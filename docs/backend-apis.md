@@ -57,7 +57,7 @@ O backend é a camada de serviços da plataforma de reservas: concentra as regra
 
 | Módulo | Responsabilidade | Endpoints |
 | :--- | :--- | :--- |
-| `Usuarios` | Cadastro de usuários, login e emissão do JWT | `/api/v1/usuarios`, `/api/v1/auth/login` |
+| `Usuarios` | Cadastro, consulta, atualização, troca de senha e exclusão lógica da própria conta; login e emissão do JWT | `/api/v1/usuarios`, `/api/v1/usuarios/{id}`, `/api/v1/usuarios/{id}/senha`, `/api/v1/auth/login` |
 | `Hospedagens` | Busca pública, detalhe público e consulta de disponibilidade | `/api/v1/hospedagens`, `/api/v1/hospedagens/{id}`, `/api/v1/hospedagens/{id}/disponibilidade` |
 | `GestaoHospedagens` | Cadastro, edição, exclusão lógica e bloqueio de datas pelo proprietário | `/api/v1/gestao-hospedagens` |
 | `Reservas` | Criação, listagem, detalhe e cancelamento de reservas; implementa o contrato de disponibilidade consumido pelos demais módulos | `/api/v1/reservas` |
@@ -154,6 +154,7 @@ CREATE TABLE [usuarios] (
     [SenhaHash] nvarchar(max) NOT NULL,
     [Perfil] nvarchar(20) NOT NULL,
     [CriadoEm] datetime2 NOT NULL,
+    [ExcluidoEm] datetime2 NULL,
     CONSTRAINT [PK_usuarios] PRIMARY KEY ([Id])
 );
 
@@ -257,6 +258,7 @@ erDiagram
         string SenhaHash
         string Perfil
         datetime CriadoEm
+        datetime ExcluidoEm
     }
 
     HOSPEDAGENS {
@@ -348,6 +350,10 @@ Abaixo se encontra os contratos que foram implementados, detalhando os métodos 
 | :---: | :--- | :--- | :---: | :---: |
 | `POST` | `/api/v1/usuarios` | Cadastro de usuário (hóspede ou proprietário) | Não | Gabriel Eger |
 | `POST` | `/api/v1/auth/login` | Autenticação e emissão de token JWT | Não | Gabriel Eger |
+| `GET` | `/api/v1/usuarios/{id}` | Dados cadastrais da própria conta | Sim (o próprio usuário) | Gabriel Eger |
+| `PUT` | `/api/v1/usuarios/{id}` | Atualização de nome e e-mail da própria conta | Sim (o próprio usuário) | Gabriel Eger |
+| `PUT` | `/api/v1/usuarios/{id}/senha` | Troca de senha mediante a senha atual | Sim (o próprio usuário) | Gabriel Eger |
+| `DELETE` | `/api/v1/usuarios/{id}` | Exclusão lógica da própria conta (anonimiza nome e e-mail) | Sim (o próprio usuário) | Gabriel Eger |
 | `GET` | `/api/v1/hospedagens` | Busca e listagem geral de acomodações com filtros | Não | Nico Costa |
 | `GET` | `/api/v1/hospedagens/{id}` | Detalhes públicos de uma acomodação específica | Não | Nico Costa |
 | `GET` | `/api/v1/hospedagens/{id}/disponibilidade` | Períodos indisponíveis (bloqueios do proprietário e reservas confirmadas) em uma janela de datas | Não | Nico Costa |
@@ -766,7 +772,7 @@ Alternativas descartadas: o provedor `InMemory` do EF Core, que não é relacion
 | **Hospedagens - Busca** (`HospedagemBuscaServiceTests`) | Integração de service com banco SQLite em memória | Retorno apenas de hospedagens publicadas; validação dos filtros (cidade, faixa de preço, capacidade mínima); exclusão de hospedagem com bloqueio no período pesquisado; exclusão de hospedagem com reserva `CONFIRMADA`; aceitação de períodos adjacentes ao check-out; validação de datas inválidas (rejeição de check-out anterior ao check-in com `400 REGRA_DE_NEGOCIO`| ✔️ Passou (8 de 8) |
 | **Hospedagens - Disponibilidade** (`HospedagemDisponibilidadeServiceTests`) | Integração de service com banco SQLite em memória | Retorno de bloqueio como período indisponível como `BLOQUEIO`; retorno de reserva `CONFIRMADA` como período indisponível; ignorar reserva `CANCELADA`; retorno `null` para hospedagem inexistente ou não publicada | ✔️ Passou (4 de 4) |
 
-Última execução: 38 testes, 38 aprovados, 0 falhas.
+Última execução: 54 testes, 54 aprovados, 0 falhas.
 
 ---
 

@@ -13,7 +13,7 @@ Para manter a organização e a qualidade do projeto, garanta que:
 
 ## 🛠️ Como Executar a Aplicação
 
-A API é uma Web API REST em **ASP.NET Core 8 (C#)** com **SQL Server**, em [ReservaHospedagens.Api/](ReservaHospedagens.Api/), organizada em módulos de domínio (`Modules/<nome>/`) com camadas limpas (`Controllers → Services → Repositories → Models/Schemas`). O módulo `Usuarios` (cadastro + autenticação JWT) é a referência de estrutura para os próximos módulos (hospedagens, reservas).
+A API é uma Web API REST em **ASP.NET Core 8 (C#)** com **SQL Server**, em [ReservaHospedagens.Api/](ReservaHospedagens.Api/), organizada em módulos de domínio (`Modules/<nome>/`) com camadas limpas (`Controllers → Services → Repositories → Models/Schemas`). O módulo `Usuarios` (cadastro, gestão da própria conta e autenticação JWT) é a referência de estrutura para os próximos módulos (hospedagens, reservas).
 
 ### Opção 1 — Docker (recomendado)
 
@@ -57,6 +57,7 @@ O ambiente `Development` é necessário porque a ferramenta executa a inicializa
 - **Health check**: `GET http://localhost:8080/health` → `Healthy` (inclui checagem de conexão com o banco).
 - **Swagger UI**: `http://localhost:8080/swagger` — documentação interativa dos endpoints, com suporte a autorização Bearer.
 - **Fluxo de autenticação**: `POST /api/v1/usuarios` (cadastro) e `POST /api/v1/auth/login` (emissão de JWT) — contratos detalhados em [docs/backend-apis.md](../../docs/backend-apis.md).
+- **Gestão da própria conta** (com o token do usuário no botão *Authorize*): `GET /api/v1/usuarios/{id}` lê a conta, `PUT /api/v1/usuarios/{id}` atualiza nome e e-mail, `PUT /api/v1/usuarios/{id}/senha` troca a senha informando a atual e `DELETE /api/v1/usuarios/{id}` faz a exclusão lógica (`204`; depois o login responde `401 CREDENCIAIS_INVALIDAS`). O `{id}` precisa ser o do próprio token: outro id recebe `403 ACESSO_NEGADO`. A exclusão é recusada com `409` enquanto houver reserva confirmada ativa ou hospedagem não excluída do usuário.
 - **Fluxo de reserva pelo Swagger** (use o botão *Authorize* com o token de cada usuário):
   1. Cadastre e faça login com um `PROPRIETARIO` e com um `HOSPEDE`.
   2. Com o token do proprietário, `POST /api/v1/gestao-hospedagens` (ex.: `capacidadeHospedes: 4`, `precoPorNoite: 250.00`) e anote o `id`.
@@ -66,7 +67,7 @@ O ambiente `Development` é necessário porque a ferramenta executa a inicializa
 
 ### Testes
 
-Os testes automatizados ficam em [ReservaHospedagens.Tests/](ReservaHospedagens.Tests/) (xUnit) e cobrem as regras de negócio de Reservas e GestaoHospedagens: conflito de período, posse de hospedagem e de reserva, valor total, capacidade, datas e cancelamento. Cada teste usa um banco SQLite em memória próprio, então não é preciso subir SQL Server nem Docker. Estratégia, limitações e quadro de cobertura em [docs/backend-apis.md, Seção 4](../../docs/backend-apis.md#4-estratégia-e-relatório-de-testes-automatizados).
+Os testes automatizados ficam em [ReservaHospedagens.Tests/](ReservaHospedagens.Tests/) (xUnit) e cobrem as regras de negócio de Usuarios, Auth, Reservas e GestaoHospedagens: cadastro e hash de senha, login e validação do JWT, posse da conta, troca de senha e exclusão lógica, conflito de período, posse de hospedagem e de reserva, valor total, capacidade, datas e cancelamento. Cada teste usa um banco SQLite em memória próprio, então não é preciso subir SQL Server nem Docker. Estratégia, limitações e quadro de cobertura em [docs/backend-apis.md, Seção 4](../../docs/backend-apis.md#4-estratégia-e-relatório-de-testes-automatizados).
 
 Requisito: .NET SDK 8. A partir de `src/backend`:
 
