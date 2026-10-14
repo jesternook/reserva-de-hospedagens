@@ -34,7 +34,7 @@ Ao final desta Etapa, cada aluno será avaliado individualmente nestas 6 compet�
 | **H37b** | `T3.2` | `ATV3.1` | Estilização Global, Layout Base Responsivo e Temas (CSS) | Luanna Gyovana Rodrigues da Silva  | `luannagyo` | `⌛ Não Iniciado` | [Seção 1.2](#12-estilizacao-e-design-sistema) | [ ] |
 | **H37b** | `T3.3` | `ATV3.1` | Desenvolvimento das Telas Chaves (Home, Cadastro, Dashboards) | [Nome do Aluno 3] | `username3` | `⌛ Não Iniciado` | [Seção 2.1](#21-telas-implementadas) | [ ] |
 | **H37b** | `T3.3` | `ATV3.1` | Desenvolvimento das Telas Chaves: telas de busca e detalhes do imóvel (e calendário de disponibilidade) | Nico Rocha da Costa | `jesternook` | `📝 Em Progresso` | [Seção 2.1](#21-telas-implementadas) | [ ] |
-| **H35b** | `T3.4` | `ATV3.1` | Consumo Assíncrono da API backend (Services HTTP / Axios) | Maria Eduarda Borges | `mariaesborges` | `Em andamento` | [Seção 3.2](#32-servicos-de-chamada-a-api) | [ ] |
+| **H35b** | `T3.4` | `ATV3.1` | Consumo Assíncrono da API backend (Services HTTP / Axios) | Maria Eduarda Borges | `mariaesborges` | `Finalizado` | [Seção 3.2](#32-servicos-de-chamada-a-api) | [ ] |
 | **H35b** | `T3.4` | `ATV3.1` | Consumo Assíncrono da API backend (Services HTTP / Axios): implementação do serviço de busca e disponibilidade no front-end web | Nico Rocha da Costa | `jesternook` | `📝 Em Progresso` | [Seção 3.2](#32-servicos-de-chamada-a-api) | [ ] |
 | **H37b** | `T3.5` | `ATV3.1` | Gerenciamento de Estado Global do Cliente (Auth, Rotas Privadas) | [Nome do Aluno 5] | `username5` | `⌛ Não Iniciado` | [Seção 2.2](#22-rotas-e-estado-de-autenticacao) | [ ] |
 | **H37c** | `T3.6` | `ATV3.2` | Desenvolvimento de Testes Modernos (Jest / Testing Library / Cypress) | [Nome do Aluno 6] | `username6` | `⌛ Não Iniciado` | [Seção 4.1](#41-arquivos-de-testes) | [ ] |
@@ -102,7 +102,9 @@ sequenceDiagram
 
 ## 3.2. Serviços de Chamada à API
 
-[Cole ou indique o trecho de código ou arquivo de configuração onde as requisições assíncronas são configuradas de forma centralizada (ex: `api.ts` usando Axios com suas URLs base de endpoints e injetando cabeçalhos de autenticação).]
+O front-end utiliza o Axios para realizar requisições HTTP assíncronas ao back-end, a configuração centralizada está definida no arquivo src/frontend/src/services/api.js responsável por estabelecer a URL base da API (http://localhost:8080/api/v1) e o cabeçalho Content-Type: application/json. A configuração também possui um interceptor de requisições que verifica a existência de um token de autenticação armazenado no localStorage, quando disponível o token é enviado automaticamente no cabeçalho Authorization utilizando o formato Bearer.
+
+Os serviços estão organizados no diretório src/frontend/src/services/ separados por responsabilidade: autenticação, usuários, hospedagens, reservas e gerenciamento de hospedagens. As funções utilizam async/await para executar as requisições, retornar os dados recebidos da API e tratar possíveis erros, a integração foi verificada em ambiente local por meio da compilação do front-end e de uma requisição ao endpoint de listagem de hospedagens (GET /hospedagens), que retornou HTTP 200 OK.
 
 ---
 
