@@ -6,7 +6,8 @@ export const cadastrarUsuario = async (dados) => {
     return response.data;
   } catch (error) {
     throw new Error(
-      error.response?.data?.message || "Erro ao cadastrar usuário"
+      error.response?.data?.message || "Erro ao cadastrar usuário",
+      { cause: error }
     );
   }
 };

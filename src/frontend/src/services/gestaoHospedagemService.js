@@ -6,7 +6,8 @@ export const criarHospedagem = async (dados) => {
     return response.data;
   } catch (error) {
     throw new Error(
-      error.response?.data?.message || "Erro ao criar hospedagem"
+      error.response?.data?.message || "Erro ao criar hospedagem",
+      { cause: error }
     );
   }
 };
@@ -17,7 +18,8 @@ export const buscarHospedagem = async (id) => {
     return response.data;
   } catch (error) {
     throw new Error(
-      error.response?.data?.message || "Erro ao buscar hospedagem"
+      error.response?.data?.message || "Erro ao buscar hospedagem",
+      { cause: error }
     );
   }
 };
@@ -30,7 +32,8 @@ export const listarMinhasPropriedades = async () => {
     return response.data;
   } catch (error) {
     throw new Error(
-      error.response?.data?.message || "Erro ao listar propriedades"
+      error.response?.data?.message || "Erro ao listar propriedades",
+      { cause: error }
     );
   }
 };
@@ -45,7 +48,8 @@ export const atualizarHospedagem = async (id, dados) => {
     return response.data;
   } catch (error) {
     throw new Error(
-      error.response?.data?.message || "Erro ao atualizar hospedagem"
+      error.response?.data?.message || "Erro ao atualizar hospedagem",
+      { cause: error }
     );
   }
 };
@@ -59,7 +63,8 @@ export const excluirHospedagem = async (id) => {
     return response.data;
   } catch (error) {
     throw new Error(
-      error.response?.data?.message || "Erro ao excluir hospedagem"
+      error.response?.data?.message || "Erro ao excluir hospedagem",
+      { cause: error }
     );
   }
 };
@@ -74,7 +79,8 @@ export const criarBloqueio = async (id, dados) => {
     return response.data;
   } catch (error) {
     throw new Error(
-      error.response?.data?.message || "Erro ao criar bloqueio"
+      error.response?.data?.message || "Erro ao criar bloqueio",
+      { cause: error }
     );
   }
 };

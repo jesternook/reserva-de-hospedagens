@@ -6,7 +6,8 @@ export const listarReservas = async () => {
     return response.data;
   } catch (error) {
     throw new Error(
-      error.response?.data?.message || "Erro ao listar reservas"
+      error.response?.data?.message || "Erro ao listar reservas",
+      { cause: error }
     );
   }
 };
@@ -17,7 +18,8 @@ export const buscarReserva = async (id) => {
     return response.data;
   } catch (error) {
     throw new Error(
-      error.response?.data?.message || "Erro ao buscar reserva"
+      error.response?.data?.message || "Erro ao buscar reserva",
+      { cause: error }
     );
   }
 };
@@ -28,7 +30,8 @@ export const criarReserva = async (dados) => {
     return response.data;
   } catch (error) {
     throw new Error(
-      error.response?.data?.message || "Erro ao criar reserva"
+      error.response?.data?.message || "Erro ao criar reserva",
+      { cause: error }
     );
   }
 };
@@ -39,7 +42,8 @@ export const cancelarReserva = async (id) => {
     return response.data;
   } catch (error) {
     throw new Error(
-      error.response?.data?.message || "Erro ao cancelar reserva"
+      error.response?.data?.message || "Erro ao cancelar reserva",
+      { cause: error }
     );
   }
 };
