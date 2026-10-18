@@ -30,7 +30,7 @@ Ao final desta Etapa, cada aluno será avaliado individualmente nestas 6 compet�
 
 | Rubrica Curricular | ID Tarefa | Atividade Semanal | Descrição Detalhada da Tarefa | Estudante Responsável | GitHub Username | Status de Entrega | Evidência/Seção Temática | Autoria Git |
 | :---: | :---: | :---: | :--- | :--- | :---: | :---: | :--- | :---: |
-| **H37b** | `T3.1` | `ATV3.1` | Configuração do Projeto Web (Create React App, Vite, etc.) | Gabriel Eger | `GabrielEger2` | `⌛ Não Iniciado` | [Instalação/README](src/frontend/README.md) | [ ] |
+| **H37b** | `T3.1` | `ATV3.1` | Configuração do Projeto Web (Create React App, Vite, etc.) | Gabriel Eger | `GabrielEger2` | `✔️ Entregue` | [Instalação/README](../src/frontend/README.md) | [X] |
 | **H37b** | `T3.2` | `ATV3.1` | Estilização Global, Layout Base Responsivo e Temas (CSS) | Luanna Gyovana Rodrigues da Silva  | `luannagyo` | `⌛ Não Iniciado` | [Seção 1.2](#12-estilizacao-e-design-sistema) | [ ] |
 | **H37b** | `T3.3` | `ATV3.1` | Desenvolvimento das Telas Chaves (Home, Cadastro, Dashboards) | [Nome do Aluno 3] | `username3` | `⌛ Não Iniciado` | [Seção 2.1](#21-telas-implementadas) | [ ] |
 | **H37b** | `T3.3` | `ATV3.1` | Desenvolvimento das Telas Chaves: telas de busca e detalhes do imóvel (e calendário de disponibilidade) | Nico Rocha da Costa | `jesternook` | `📝 Em Progresso` | [Seção 2.1](#21-telas-implementadas) | [ ] |
