@@ -39,7 +39,7 @@ Ao final desta Etapa, cada aluno será avaliado individualmente nestas 6 compet�
 | **H37b** | `T3.5` | `ATV3.1` | Gerenciamento de Estado Global do Cliente (Auth, Rotas Privadas) | [Nome do Aluno 5] | `username5` | `⌛ Não Iniciado` | [Seção 2.2](#22-rotas-e-estado-de-autenticacao) | [ ] |
 | **H37c** | `T3.6` | `ATV3.2` | Desenvolvimento de Testes Modernos (Jest / Testing Library / Cypress) | [Nome do Aluno 6] | `username6` | `⌛ Não Iniciado` | [Seção 4.1](#41-arquivos-de-testes) | [ ] |
 | **H37c** | `T3.6` | `ATV3.2` | Desenvolvimento de Testes Modernos (Jest / Testing Library / Cypress): testes de filtros e paginação da busca de hospedagens | Nico Rocha da Costa | `jesternook` | `⌛ Não Iniciado` | [Seção 4.1](#41-arquivos-de-testes) | [ ] |
-| **H35c** | `T3.7` | `ATV3.1` | Configuração de Build, Otimização (Assets, Caching) e Docker | Gabriel Eger | `GabrielEger2` | `⌛ Não Iniciado` | [Seção 5.1](#51-conteinerisacao-da-aplicacao-web) | [ ] |
+| **H35c** | `T3.7` | `ATV3.1` | Configuração de Build, Otimização (Assets, Caching) e Docker | Gabriel Eger | `GabrielEger2` | `✔️ Entregue` | [Seção 5.1](#51-conteinerizacao-da-aplicacao-web) | [X] |
 | **H37c** | `T3.8` | `ATV3.2` | Proposta de Implantação e Pipeline de CI/CD Web | [Nome do Aluno 5] | `username5` | `⌛ Não Iniciado` | [Seção 5.2](#52-proposta-de-infraestrutura-de-deploy-e-automacao-de-builds) | [ ] |
 
 ---
@@ -134,9 +134,27 @@ Os serviços estão organizados no diretório src/frontend/src/services/ separad
 
 ## 5.1. Conteinerização da Aplicação Web
 
-[Descreva se o projeto conta com dockerização para servir a interface Web. Por exemplo, uso de imagens multi-stage contendo a etapa de geração de build node e a etapa final rodando um proxy reverso estático como o Nginx para melhor performance.]
+A interface Web é dockerizada com uma imagem **multi-stage** ([src/frontend/Dockerfile](../src/frontend/Dockerfile)):
 
-- **Caminho do Dockerfile do Frontend Web**: `[src/frontend/Dockerfile](src/frontend/Dockerfile)`
+1. **Estágio de build** (`node:22-alpine`): instala as dependências com `npm ci` (determinístico, baseado no `package-lock.json`) e gera o build estático de produção com `vite build`. A URL da API é injetada em tempo de build pelo argumento `VITE_API_URL`.
+2. **Estágio de runtime** (`nginx:1.27-alpine`): copia apenas o diretório `dist/` gerado — a imagem final não contém Node, `node_modules` nem código-fonte, apenas o Nginx servindo os arquivos estáticos.
+
+Otimizações aplicadas:
+
+- **Cache de assets**: os arquivos em `dist/assets/` recebem hash de conteúdo no nome (padrão do Vite), então o Nginx os serve com `Cache-Control: public, max-age=31536000, immutable`; já o `index.html` é servido com `no-cache`, garantindo que novos deploys sejam refletidos imediatamente ([src/frontend/nginx.conf](../src/frontend/nginx.conf)).
+- **Compressão gzip** habilitada para HTML, CSS, JS, JSON e SVG.
+- **Code splitting de vendors**: o `vite.config.js` separa `react`/`react-dom`/`react-router-dom` e `axios` em chunks próprios, que mudam com menos frequência que o código da aplicação e permanecem no cache do navegador entre deploys.
+- **Fallback de SPA**: qualquer rota do React Router é reescrita para `index.html` pelo Nginx.
+- **Contexto de build enxuto**: o `.dockerignore` exclui `node_modules`, `dist` e arquivos `.env` locais.
+
+Para subir a stack completa (banco + API + web):
+
+```bash
+docker compose up --build
+# Web: http://localhost:3000 — API: http://localhost:8080
+```
+
+- **Caminho do Dockerfile do Frontend Web**: [src/frontend/Dockerfile](../src/frontend/Dockerfile)
 
 ---
 

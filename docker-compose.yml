@@ -27,5 +27,16 @@ services:
       db:
         condition: service_healthy
 
+  web:
+    build:
+      context: src/frontend
+      args:
+        # URL usada pelo navegador, por isso aponta para a porta publicada da API
+        VITE_API_URL: "http://localhost:8080/api/v1"
+    ports:
+      - "3000:80"
+    depends_on:
+      - api
+
 volumes:
   mssql-data:

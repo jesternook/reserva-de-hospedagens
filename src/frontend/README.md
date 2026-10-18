@@ -50,6 +50,21 @@ cp .env.example .env
 | `npm run preview` | Serve o build de produção localmente |
 | `npm run lint` | Roda o ESLint |
 
+## Docker
+
+A imagem de produção é multi-stage: um estágio Node gera o build estático (`vite build`) e o estágio final serve o `dist/` com Nginx (gzip, cache imutável para assets com hash e fallback de SPA). Detalhes em [docs/frontend-web.md, seção 5.1](../../docs/frontend-web.md#51-conteinerizacao-da-aplicacao-web).
+
+```bash
+# Somente o frontend
+docker build -t reserva-hospedagens-web --build-arg VITE_API_URL=http://localhost:8080/api/v1 .
+docker run --rm -p 3000:80 reserva-hospedagens-web
+
+# Stack completa (banco + API + web), a partir da raiz do repositório
+docker compose up --build
+```
+
+A aplicação fica disponível em `http://localhost:3000`. Como `VITE_API_URL` é resolvida em tempo de build, ela deve apontar para a URL da API **vista pelo navegador** (no compose, a porta `8080` publicada no host).
+
 ## Estrutura do projeto
 
 ```
@@ -64,8 +79,10 @@ src/frontend/
 │   ├── index.css        # Estilos base
 │   └── main.jsx         # Bootstrap do React + Router
 ├── .env.example         # Variáveis de ambiente de referência
+├── Dockerfile           # Imagem multi-stage (build Node → Nginx)
+├── nginx.conf           # Nginx: gzip, cache de assets e fallback de SPA
 ├── index.html           # Entry point do Vite
-└── vite.config.js       # Configuração do Vite
+└── vite.config.js       # Configuração do Vite (inclui code splitting)
 ```
 
 ### Convenções
