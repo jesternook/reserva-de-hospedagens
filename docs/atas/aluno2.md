@@ -10,11 +10,27 @@
 
 | Etapa | % Participação | Commits |
 | :---: | :---: | :---: |
+| Etapa 2 | `82%` | `15` |
 | Etapa 1 | `87%` | `5` |
 
 ---
 
 ## 🔍 Avaliação por Etapa
+
+### 🏗️ ETAPA 2 - Etapa 2: APIs, Web Services e Persistência de Dados Distribuída
+*   **Participação**: `82%` — Commits: `15`
+*   **Funcionalidades em que atuou** (do total de 10 do sistema):
+    - F5 — Gestão de hospedagens (cadastro, edição, exclusão lógica, listagem do proprietário e bloqueio de datas): implementou módulo completo — `7e66ad6`; documentou rotas — `3ef1e1c`, `6b88fda`
+    - F7 — Modelo de dados: documentou o schema e o DER (seção 2.1) — `f9e8c1c`, `16d49e5`, `7c22648` (código dos modelos e migrations é de outros autores)
+*   **Atividades Entregues**:
+    - Documentação do schema/DER (H36b, T2.2) — `f9e8c1c`, `7c22648`: tabelas, diagrama ER e detalhamento lógico.
+    - Módulo de Gestão de Hospedagens (H36b, T2.3) — `7e66ad6`: controller, service, repository e schemas com contratos documentados na Seção 3.
+*   **Atividades Pendentes/Incompletas**:
+    - T2.2: modelos, `AppDbContext` e migrations foram escritos por outros membros (`051993d`, `f089b0d`); a coluna "Autoria Git" do quadro segue desmarcada.
+    - Autorização falha na primeira versão (perfil e claim de role) foi corrigida por Matheus (`b8e8d10`); `GET /gestao-hospedagens/{id}` segue `AllowAnonymous` apesar de descrito como detalhe do proprietário.
+    - A pasta `src/backend/.vs/` (commit `7e66ad6`) continua versionada, embora `.vs/` esteja no `.gitignore`; remover do índice.
+    - Módulo sem testes próprios além dos 2 cenários de posse escritos por Matheus.
+*   **Parecer do Professor**: Contribuição real em código e documentação, com bom detalhamento de contratos. O trabalho se concentrou em 14-15/09, 22/09 e 25/09 e precisou de correções de segurança de colega. Revise a autorização do seu módulo, escreva testes para ele e limpe o repositório.
 
 ### 🏗️ ETAPA 1 - Contexto e Planejamento da Solução Distribuída
 *   **Participação**: `87%` — Commits: `5`

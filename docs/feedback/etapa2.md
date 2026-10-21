@@ -1,102 +1,83 @@
-# 📊 Painel de Avaliação e Feedback Contínuo: Etapa 2 (APIs Backend)
+# 📊 Feedback da Etapa 2: Etapa 2: APIs, Web Services e Persistência de Dados Distribuída
 
-Este documento serve como painel de monitoramento do progresso individual e coletivo da equipe referente às competências e rubricas da **Etapa 2: APIs, Web Services e Persistência**.
-
----
-
-## 📅 Histórico de Avaliações
-- **Última Execução**: *Aguardando primeira verificação e consolidação do painel de notas*
-- **Avaliador**: Coordenação Acadêmica / Mecanismos de Feedback
-- **Submissão Atual**: `Versão de Inicialização de Planejamento (Template)`
+- **Última Avaliação**: `2026-10-21`
 
 ---
 
-## 📊 PAINEL GERAL DE PARTICIPAÇÃO E RUBRICAS (ETAPA 2)
+## 🌟 Pontos Fortes da Equipe
+- Backend funcional e bem estruturado: API ASP.NET Core 8 modular (Usuários, Hospedagens, Gestão, Reservas), JWT/BCrypt, migrations EF Core e Docker Compose com SQL Server.
+- Documentação técnica madura: decisões de arquitetura com alternativas descartadas, contratos com payloads e códigos de erro, regra de intervalo semiaberto e controle de concorrência de reservas (`UPDLOCK`) explicados e verificados.
+- Testes automatizados reais (xUnit + SQLite em memória) e CI no GitHub Actions executando build e testes; proposta de implantação em Azure coerente com a arquitetura (DevOps documental, como esperado).
+- Quatro integrantes com código efetivo no backend, em datas espaçadas entre 13/09 e 11/10, com apoio mútuo (correções de autorização e integração entre módulos).
 
-Análise estruturada de entregas do backend (código em [src/](src/) ou equivalente APIs), do progresso do Portal de Acompanhamento e autoria de trechos de código/documentação:
-
-| Estudante Avaliado | Nota Contribuição Real | H35b (Arq Distr Cod) | H35c (Arq Distr Ops) | H36b (APIs Dev) | H36c (APIs Ops Teste) | Status Global da Etapa |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Aluno 1** | `0%` | `0%` | `0%` | `0%` | `0%` | ❌ Pendente |
-| **Aluno 2** | `0%` | `0%` | `0%` | `0%` | `0%` | ❌ Pendente |
-| **Aluno 3** | `0%` | `0%` | `0%` | `0%` | `0%` | ❌ Pendente |
-| **Aluno 4** | `0%` | `0%` | `0%` | `0%` | `0%` | ❌ Pendente |
-| **Aluno 5** | `0%` | `0%` | `0%` | `0%` | `0%` | ❌ Pendente |
-| **Aluno 6** | `0%` | `0%` | `0%` | `0%` | `0%` | ❌ Pendente |
-
-*Legenda de Status*: `❌ Pendente (<50%)` | `⚠️ Atenção (51% a 89%)` | `✔️ Concluído (>=90%)`
+## ⚠️ Oportunidades de Melhoria
+- Aluno 5 segue sem cadastro em `STUDENTS.md` e sem contribuição; T2.5 (Gateway/integração) continua com placeholder e "Não Iniciado".
+- Maria Eduarda não teve tarefa de backend atribuída; seu trabalho de consumo da API (frontend) é válido, mas a divisão da Etapa 2 ficou desigual. Também removeu seu nome da linha T2.8 (`c51780a`) sem registrar o responsável correto, o que foi depois sanado só em parte.
+- Quadro de Contribuição defasado: Reservas, migrations e testes de Usuários/Auth não aparecem; "Autoria Git" de Luanna desmarcada; tabela 3.1 com rotas de reservas sem responsável.
+- Inconsistências de conteúdo: `senha_hash` (Seção 3.3) vs `SenhaHash` (schema); "54 testes" vs 27 no quadro da Seção 4; `GET /gestao-hospedagens/{id}` anônimo apesar de descrito como detalhe do proprietário; Seção 6 ainda com instruções do template.
+- Higiene do repositório: `src/backend/.vs/` continua versionado (commit `7e66ad6`).
 
 ---
 
-## 🔍 MAPEAMENTO DETALHADO POR ESTUDANTE (ENTREGUE vs. LACUNAS)
+## 👥 Quadro de Participação da Equipe
 
-O quadro abaixo mapeia o que foi constatado de entrega técnica relevante no repositório de backend e as respectivas tarefas/atividades em andamento:
+| Aluno | Nome | GitHub | Commits | Funcionalidades | % Participação |
+| :---: | :--- | :--- | :---: | :--- | :---: |
+| Aluno 1 | Gabriel Eger | `GabrielEger2` | 13 | F1 Autenticação JWT, F2 Conta de usuário, F8 Contêineres | 96% |
+| Aluno 2 | Luanna Gyovana Rodrigues da Silva | `luannagyo` | 15 | F5 Gestão de hospedagens, F7 Modelo de dados (documentação) | 82% |
+| Aluno 3 | Matheus Fernandes da Silva Otoni | `mfotoni` | 13 | F6 Reservas, F7 Migrations/modelo, F9 CI e proposta de deploy, F5 e F3/F4 (pontual) | 97% |
+| Aluno 4 | Maria Eduarda Borges | `mariaesborges` | 7 | F10 Integração/clientes HTTP (parcial) | 51% |
+| Aluno 5 | Não informado (placeholder) | `username_github_5` | 0 | Nenhuma | 0% |
+| Aluno 6 | Nico Rocha da Costa | `jesternook` | 10 | F3 Busca, F4 Disponibilidade, F7 Modelo de dados (parcial) | 95% |
 
-### 👤 Aluno 1: [Nome do Aluno 1]
-- **Tarefas de Código / Backend Associadas**: `T2.1` (Configuração do Boilerplate da API) e `T2.7` (Docker/docker-compose)
-- **✔️ O que foi entregue (Sinal de Contribuição Real)**:
-  - *Evidência*: Nenhuma alteração substantiva encontrada no código backend.
-- **❌ Lacunas Identificadas (O que falta fazer)**:
-  - Inicializar o projeto backend com a estrutura de rotas em [src/backend/](src/backend/).
-  - Desenvolver o Dockerfile e docker-compose.yml de orquestração.
-  - Atualizar o status físico das tarefas no Portal de Acompanhamento [docs/atas/aluno1.md](docs/atas/aluno1.md).
-
----
-
-### 👤 Aluno 2: [Nome do Aluno 2]
-- **Tarefas de Código / Backend Associadas**: `T2.2` (Modelagem e Persistência de Dados)
-- **✔️ O que foi entregue (Sinal de Contribuição Real)**:
-  - *Evidência*: Nenhuma alteração substantiva encontrada no código backend.
-- **❌ Lacunas Identificadas (O que falta fazer)**:
-  - Desenvolver os schemas, migrations ou scripts de persistência de dados no banco escolhido.
-  - Atualizar o status físico das tarefas no Portal de Acompanhamento [docs/atas/aluno2.md](docs/atas/aluno2.md).
+*Mapa do sistema (10 funcionalidades): F1 Cadastro/login/JWT; F2 Gestão da própria conta; F3 Busca de hospedagens; F4 Consulta de disponibilidade; F5 Gestão de hospedagens e bloqueios; F6 Reservas; F7 Modelo de dados e migrations; F8 Contêineres; F9 CI e proposta de implantação; F10 Gateway/integração e clientes HTTP. Commits contados desde 07/09, apenas como contexto; a participação é medida pelo conteúdo entregue.*
 
 ---
 
-### 👤 Aluno 3: [Nome do Aluno 3]
-- **Tarefas de Código / Backend Associadas**: `T2.3` (Endpoints CRUD e Lógica de Negócios)
-- **✔️ O que foi entregue (Sinal de Contribuição Real)**:
-  - *Evidência*: Nenhuma alteração substantiva encontrada no código backend.
-- **❌ Lacunas Identificadas (O que falta fazer)**:
-  - Construir os controllers e handlers das rotas lógicas fundamentais.
-  - Atualizar o status físico das tarefas no Portal de Acompanhamento [docs/atas/aluno3.md](docs/atas/aluno3.md).
+## 🔍 Avaliação Individual por Atividades Entregues
+
+### 👤 Aluno 1: Gabriel Eger
+- **🧩 Funcionalidades**: F1 Autenticação JWT, F2 Conta de usuário, F8 Contêineres (3 de 10 do sistema)
+- **✔️ Entregue**: Boilerplate, JWT, CRUD de usuários, Docker e testes de auth/usuários — `c7a7cb2`, `625ea86`, `eb4f95f`, `697843c`, `45f5a65`
+- **❌ Pendente/Incompleto**: Alinhar `senha_hash`/`SenhaHash` e incluir Usuários/Auth no quadro de testes.
+- **Parecer**: Participação consistente e de alto valor técnico, sustentando a base do backend.
 
 ---
 
-### 👤 Aluno 4: [Nome do Aluno 4]
-- **Tarefas de Código / Backend Associadas**: `T2.4` (Mecanismo de Segurança/JWT)
-- **✔️ O que foi entregue (Sinal de Contribuição Real)**:
-  - *Evidência*: Nenhuma alteração substantiva encontrada no código backend.
-- **❌ Lacunas Identificadas (O que falta fazer)**:
-  - Implementar o middleware de validação e parser de tokens de segurança.
-  - Atualizar o status físico das tarefas no Portal de Acompanhamento [docs/atas/aluno4.md](docs/atas/aluno4.md).
+### 👤 Aluno 2: Luanna Gyovana Rodrigues da Silva
+- **🧩 Funcionalidades**: F5 Gestão de hospedagens, F7 Modelo de dados (apenas documentação) (2 de 10 do sistema)
+- **✔️ Entregue**: Documentação do schema/DER (`f9e8c1c`) e módulo de Gestão de Hospedagens (`7e66ad6`)
+- **❌ Pendente/Incompleto**: Código de modelos/migrations de T2.2 é de outros autores; remover `.vs/` do índice; revisar autorização e testar o módulo.
+- **Parecer**: Entrega relevante em documentação e gestão de hospedagens, com pontos de segurança e higiene a corrigir.
 
 ---
 
-### 👤 Aluno 5: [Nome do Aluno 5]
-- **Tarefas de Código / Backend Associadas**: `T2.5` (Gateway/Integração) e `T2.8` (Pipeline CI-CD/Deploy)
-- **✔️ O que foi entregue (Sinal de Contribuição Real)**:
-  - *Evidência*: Nenhuma alteração substantiva encontrada no código backend.
-- **❌ Lacunas Identificadas (O que falta fazer)**:
-  - Desenvolver e documentar conectores lógicos ou proxies de chamadas a microsserviços.
-  - Estruturar os fluxos automáticos de implantação contínua (CI/CD) em `.github/workflows/`.
-  - Atualizar o status físico das tarefas no Portal de Acompanhamento [docs/atas/aluno5.md](docs/atas/aluno5.md).
+### 👤 Aluno 3: Matheus Fernandes da Silva Otoni
+- **🧩 Funcionalidades**: F6 Reservas, F7 Migrations, F9 CI/deploy, F5 e F3/F4 (pontual) (5 de 10 do sistema)
+- **✔️ Entregue**: CI (`152d999`), Reservas com controle de concorrência (`c2da91c`, `dd4625b`), migrations (`f089b0d`), testes (`724a1a8`), correção de autorização (`b8e8d10`)
+- **❌ Pendente/Incompleto**: Registrar no quadro as tarefas executadas; corrigir contagem de testes na Seção 4.
+- **Parecer**: Maior contribuição técnica da etapa, com código, testes, CI e documentação rigorosa.
 
 ---
 
-### 👤 Aluno 6: [Nome do Aluno 6]
-- **Tarefas de Código / Backend Associadas**: `T2.6` (Testes automatizados backend)
-- **✔️ O que foi entregue (Sinal de Contribuição Real)**:
-  - *Evidência*: Nenhuma alteração substantiva encontrada no código backend.
-- **❌ Lacunas Identificadas (O que falta fazer)**:
-  - Escrever o conjunto de suítes de testes lógicos no backend.
-  - Atualizar o status físico das tarefas no Portal de Acompanhamento [docs/atas/aluno6.md](docs/atas/aluno6.md).
+### 👤 Aluno 4: Maria Eduarda Borges
+- **🧩 Funcionalidades**: F10 Integração/clientes HTTP, parcial (1 de 10 do sistema)
+- **✔️ Entregue**: Camada de serviços Axios de consumo da API (`33c7826`, `1ac1187`), setup React/Vite (`29d7fa0`) e ajuste pontual de documentação (`c51780a`)
+- **❌ Pendente/Incompleto**: Nenhuma tarefa de backend atribuída ou entregue; T2.5 por assumir.
+- **Parecer**: Trabalho real e adiantado de frontend, porém sem codificação de API nesta etapa; assumir formalmente uma tarefa de backend.
 
 ---
 
-## 🛠️ DIRETRIZES DE AVALIAÇÃO DO BACKEND
+### 👤 Aluno 5: Não informado (placeholder)
+- **🧩 Funcionalidades**: Nenhuma (0 de 10 do sistema)
+- **✔️ Entregue**: Nada identificado
+- **❌ Pendente/Incompleto**: Cadastro em `STUDENTS.md` e T2.5 (Gateway/integração) sem responsável nem entrega.
+- **Parecer**: Sem evidência de participação; regularizar cadastro e assumir tarefas.
 
-1. **Validação Operacional**: O avaliador inspeciona o código em `/src/` para confirmar que as rotas da API respondem com dados reais do banco (Postgres, MySql, MongoDB, Redis) e não com arquivos estáticos em memória.
-2. **Autoria de Endpoints**: Realiza mapeamento de commits para certificar a autoria das rotas rest, validações de requisição e as chaves de middlewares.
-3. **Qualidade de Testes**: Verifica fisicamente se existem arquivos com suítes de testes instrumentados funcionais que cobrem os fluxos normais e de exceção das APIs.
+---
 
+### 👤 Aluno 6: Nico Rocha da Costa
+- **🧩 Funcionalidades**: F3 Busca, F4 Disponibilidade, F7 Modelo de dados (parcial) (3 de 10 do sistema)
+- **✔️ Entregue**: Busca e disponibilidade (`051993d`, `1da57b2`, `0036ca0`, `b2db629`) e testes do módulo (`75b5290`)
+- **❌ Pendente/Incompleto**: Commits duplicados/soltos; agrupar melhor.
+- **Parecer**: Entrega sólida e bem testada nas funcionalidades de busca e disponibilidade.

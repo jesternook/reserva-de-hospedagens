@@ -10,11 +10,28 @@
 
 | Etapa | % Participação | Commits |
 | :---: | :---: | :---: |
+| Etapa 2 | `96%` | `13` |
 | Etapa 1 | `87%` | `5` |
 
 ---
 
 ## 🔍 Avaliação por Etapa
+
+### 🏗️ ETAPA 2 - Etapa 2: APIs, Web Services e Persistência de Dados Distribuída
+*   **Participação**: `96%` — Commits: `13`
+*   **Funcionalidades em que atuou** (do total de 10 do sistema):
+    - F1 — Cadastro, login e autenticação JWT: implementou (BCrypt, `TokenService`, `AuthService`) — `c7a7cb2`, `625ea86`
+    - F2 — Gestão da própria conta (consulta, atualização, troca de senha, exclusão lógica): implementou e testou — `eb4f95f`, `697843c`
+    - F8 — Contêineres (Dockerfile e docker-compose API + SQL Server): implementou — `45f5a65`, `bec25b8`
+*   **Atividades Entregues**:
+    - Boilerplate da API, roteamento e inicialização (H36b, T2.1) — `c7a7cb2`: estrutura modular ASP.NET Core 8, Swagger e `/health`.
+    - Autenticação/Autorização JWT (H36b, T2.4) — `c7a7cb2`, `625ea86`: emissão e validação de token, BCrypt, `AuthServiceTests`.
+    - CRUD de usuários (H36b) — `eb4f95f`, `697843c`: ~190 linhas de código e 20 cenários de teste em `UsuarioServiceTests`.
+    - Dockerfile e docker-compose (H35c, T2.7) — `45f5a65`, `bec25b8`: API + SQL Server com healthcheck e volume; documentação nas seções 3.3 e 5.1.
+*   **Atividades Pendentes/Incompletas**:
+    - Seção 3.3 ainda cita a coluna `senha_hash`, enquanto o schema usa `SenhaHash`; alinhar.
+    - Os endpoints de usuários/autenticação e seus testes não aparecem no Quadro de Cobertura da Seção 4.
+*   **Parecer do Professor**: Participação muito consistente: base do backend, segurança, usuários e contêineres, com código real, testes e documentação, distribuídos entre 13/09 e 11/10. Os commits de 18/10 (cliente web e Dockerfile do frontend) já pertencem à Etapa 3. Corrija os dois pontos de coerência documental.
 
 ### 🏗️ ETAPA 1 - Contexto e Planejamento da Solução Distribuída
 *   **Participação**: `87%` — Commits: `5`

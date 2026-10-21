@@ -1,8 +1,8 @@
 # 📊 Portal de Acompanhamento e Avaliação: Aluno 5
 
-- **Nome Completo**: Matheus Fernandes da Silva Otoni
-- **Usuário do GitHub**: `mfotoni` (inferido pelo nome do repositório e pelos commits de configuração inicial do GitHub Classroom; não confirmado em STUDENTS.md)
-- **Função Pretendida**: Não informada (STUDENTS.md não preenchido pelo grupo)
+- **Nome Completo**: Não informado em `STUDENTS.md` (placeholder; na Etapa 1 constava Lucas Dias de Melo, citado no `README.md`)
+- **Usuário do GitHub**: Não identificado (`username_github_5` é placeholder)
+- **Função Pretendida**: Não informada
 
 ---
 
@@ -10,19 +10,29 @@
 
 | Etapa | % Participação | Commits |
 | :---: | :---: | :---: |
-| Etapa 1 | `78%` | `8` |
+| Etapa 2 | `0%` | `0` |
+| Etapa 1 | `0%` | `0` |
 
 ---
 
 ## 🔍 Avaliação por Etapa
 
-### 🏗️ ETAPA 1 - Contexto e Planejamento da Solução Distribuída
-*   **Participação**: `78%` — Commits: `8`
+### 🏗️ ETAPA 2 - Etapa 2: APIs, Web Services e Persistência de Dados Distribuída
+*   **Participação**: `0%` — Commits: `0`
+*   **Funcionalidades em que atuou** (do total de 10 do sistema):
+    - Nenhuma funcionalidade identificada.
 *   **Atividades Entregues**:
-    - Definição das Tecnologias Distribuídas e Hospedagem (H35a, T1.6): seção 4.2 de `docs/contexto.md`, com justificativa de stack (ASP.NET Core, React, React Native, SQL Server) e definição de hospedagem em nuvem (Azure, Vercel) — commits `514df5b` (revisão da stack) e `5bd4a9c` (hospedagem em nuvem). Conteúdo coerente com o catálogo de serviços e com os contratos de API.
-    - Diagrama de Componentes Físico e Lógico (H35a, T1.5): seção 4.1 de `docs/contexto.md` — commits `c1baaac` e `466d771` (atualização e limpeza do diagrama de arquitetura).
-    - Configuração inicial do repositório (commits `713e892`, `da9d130`, `3c63131` — inicialização e automação do GitHub Classroom).
-    - Correção do próprio cadastro no quadro de contribuição: commit `c721dfc` substitui os placeholders `username4`/`username5` pelo seu username real (`mfotoni`) nas linhas `T1.5` e `T1.6` — pendência apontada na avaliação anterior, resolvida por você mesmo nesta rodada.
+    - Nenhuma.
 *   **Atividades Pendentes/Incompletas**:
-    - Você continua sem linha própria em `STUDENTS.md` (a tabela ainda só tem as linhas de Gabriel e Maria preenchidas com dados reais).
-*   **Parecer do Professor**: As entregas técnicas de arquitetura e stack tecnológica são reais e de boa qualidade, com iteração ao longo de 4 dias distintos (18, 23, 25 e 28/08). Nesta rodada você corrigiu pessoalmente o username no quadro de contribuição, exatamente como recomendado na avaliação anterior — ótimo sinal de resposta ao feedback. Falta apenas preencher sua própria linha em `STUDENTS.md` antes da Etapa 2.
+    - A linha do Aluno 5 em `STUDENTS.md` segue com placeholders e não há commits atribuíveis.
+    - T2.5 (Gateway, integração de serviços e clientes HTTP externos, H35b) segue "Não Iniciado" com placeholder `[Nome do Aluno 5]`.
+*   **Parecer do Professor**: Sem evidência de participação na Etapa 2. É necessário preencher o cadastro em `STUDENTS.md` e assumir tarefas no quadro de contribuição, ou regularizar a composição da equipe.
+
+### 🏗️ ETAPA 1 - Contexto e Planejamento da Solução Distribuída
+*   **Participação**: `0%` — Commits: `0`
+*   **Atividades Entregues**:
+    - Nenhuma. O nome consta apenas na lista de integrantes do `README.md`; não há nenhum commit no histórico do repositório atribuível a este aluno, nem qualquer tarefa do quadro de contribuição de `docs/contexto.md` alocada a ele.
+*   **Atividades Pendentes/Incompletas**:
+    - Nenhuma evidência de participação na Etapa 1 (documentação, wireframes, arquitetura ou contratos de API).
+    - Cadastro no `STUDENTS.md` com nome e usuário do GitHub, para viabilizar o rastreio de contribuição nas próximas etapas. Mesmo após as últimas atualizações do arquivo (Aluno 1 e Aluno 4 já preencheram suas próprias linhas), a linha do Aluno 3 continua vazia.
+*   **Parecer do Professor**: Não foi identificada nenhuma contribuição deste aluno na Etapa 1 — nem em documentação, nem em commits de código — mesmo após 7 novos commits do grupo desde a última avaliação. É necessário que o aluno se cadastre em `STUDENTS.md` e assuma explicitamente tarefas no quadro de contribuição já na Etapa 2, sob risco de reprovação por ausência de evidência de trabalho individual.

@@ -10,11 +10,25 @@
 
 | Etapa | % Participação | Commits |
 | :---: | :---: | :---: |
+| Etapa 2 | `51%` | `7` |
 | Etapa 1 | `78%` | `7` |
 
 ---
 
 ## 🔍 Avaliação por Etapa
+
+### 🏗️ ETAPA 2 - Etapa 2: APIs, Web Services e Persistência de Dados Distribuída
+*   **Participação**: `51%` — Commits: `7`
+*   **Funcionalidades em que atuou** (do total de 10 do sistema):
+    - F10 — Integração/clientes HTTP: camada de serviços Axios no frontend consumindo a API — `33c7826`, `1ac1187` (contribuição parcial, pois T2.5 não foi formalmente assumida)
+    - Documentação do backend: ajuste pontual no quadro de `backend-apis.md` — `c51780a` (peso pontual; no mesmo commit removeu seu próprio nome da linha T2.8, sem substituir pelo responsável correto)
+*   **Atividades Entregues**:
+    - Camada de consumo da API com Axios (H35b, relacionada a T2.5) — `33c7826` (+228 linhas), `1ac1187`: serviços de acesso aos módulos da API e configuração documentada.
+    - Setup React/Vite (antecipa Etapa 3) — `29d7fa0`.
+*   **Atividades Pendentes/Incompletas**:
+    - Nenhuma tarefa de backend (T2.1 a T2.8) lhe foi atribuída; não há código de API, modelagem ou teste de sua autoria, apesar da função declarada (APIs Backend / Banco de Dados).
+    - T2.5 (Gateway/integração) segue "Não Iniciado" e sem responsável; formalizar no quadro.
+*   **Parecer do Professor**: O trabalho de consumo da API é real e coerente com os contratos, mas é frontend e não substitui a codificação de APIs exigida nesta etapa. Assuma formalmente T2.5 ou outra tarefa de backend e registre no quadro.
 
 ### 🏗️ ETAPA 1 - Contexto e Planejamento da Solução Distribuída
 *   **Participação**: `78%` — Commits: `7`
