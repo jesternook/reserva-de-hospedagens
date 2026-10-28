@@ -36,6 +36,8 @@ dotnet run --project ReservaHospedagens.Api
 
 A connection string e o segredo JWT de desenvolvimento estão em `appsettings.Development.json`; em produção ambos são injetados por variáveis de ambiente (`ConnectionStrings__Default`, `Jwt__Secret`).
 
+**CORS**: o front-end web roda em outra origem que a API, então as origens liberadas ficam em `Cors:AllowedOrigins` (`appsettings.Development.json` libera `http://localhost:5173` e `http://localhost:3000`; o compose faz o mesmo por `Cors__AllowedOrigins__0/1`). Sem configuração, nenhuma origem é liberada: em produção, informe a URL pública do front-end.
+
 ### Schema do banco (migrations)
 
 O schema é versionado por migrations do EF Core em [ReservaHospedagens.Api/Migrations/](ReservaHospedagens.Api/Migrations/) e aplicado automaticamente quando a API sobe (`Database.Migrate()`), nas duas opções acima. Detalhes e DDL em [docs/backend-apis.md, Seção 2.1](../../docs/backend-apis.md#21-schema-e-diagrama-entidade-relacionamento).
