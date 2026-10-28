@@ -41,6 +41,11 @@ if (Encoding.UTF8.GetByteCount(jwtSettings.Secret) < 32)
     throw new InvalidOperationException("'Jwt:Secret' precisa de no mínimo 32 bytes (256 bits para HS256). Defina via variável de ambiente Jwt__Secret ou user secrets.");
 builder.Services.AddSingleton(jwtSettings);
 
+var origensPermitidas = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? [];
+builder.Services.AddCors(options =>
+    options.AddDefaultPolicy(policy =>
+        policy.WithOrigins(origensPermitidas).AllowAnyHeader().AllowAnyMethod()));
+
 builder.Services.AddScoped<IUsuarioRepository, UsuarioRepository>();
 builder.Services.AddScoped<IUsuarioService, UsuarioService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
@@ -115,6 +120,7 @@ var app = builder.Build();
 app.UseMiddleware<ExceptionHandlingMiddleware>();
 app.UseSwagger();
 app.UseSwaggerUI();
+app.UseCors();
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
