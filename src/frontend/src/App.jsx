@@ -1,16 +1,30 @@
 import { Routes, Route } from 'react-router-dom'
+import AuthProvider from './auth/AuthProvider.jsx'
+import { RequireAuth, SomenteVisitante } from './auth/RouteGuards.jsx'
 import Layout from './components/Layout.jsx'
+import Cadastro from './pages/Cadastro.jsx'
+import Conta from './pages/Conta/Conta.jsx'
 import Home from './pages/Home.jsx'
+import Login from './pages/Login.jsx'
 import NotFound from './pages/NotFound.jsx'
 
 function App() {
   return (
-    <Routes>
-      <Route element={<Layout />}>
-        <Route index element={<Home />} />
-        <Route path="*" element={<NotFound />} />
-      </Route>
-    </Routes>
+    <AuthProvider>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={<Home />} />
+          <Route element={<SomenteVisitante />}>
+            <Route path="login" element={<Login />} />
+            <Route path="cadastro" element={<Cadastro />} />
+          </Route>
+          <Route element={<RequireAuth />}>
+            <Route path="conta" element={<Conta />} />
+          </Route>
+          <Route path="*" element={<NotFound />} />
+        </Route>
+      </Routes>
+    </AuthProvider>
   )
 }
 

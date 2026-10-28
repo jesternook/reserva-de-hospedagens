@@ -14,7 +14,7 @@ export const login = async (email, senha) => {
     return response.data;
   } catch (error) {
     throw new Error(
-      error.response?.data?.message || "Erro ao realizar login",
+      error.response?.data?.mensagem || "Erro ao realizar login",
       { cause: error }
     );
   }

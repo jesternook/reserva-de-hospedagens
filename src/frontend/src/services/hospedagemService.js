@@ -10,7 +10,7 @@ export const listarHospedagens = async (filtros = {}) => {
     return response.data;
   } catch (error) {
     throw new Error(
-      error.response?.data?.message ||
+      error.response?.data?.mensagem ||
         "Erro ao listar hospedagens",
       { cause: error }
     );
@@ -25,7 +25,7 @@ export const buscarHospedagemPublica = async (id) => {
     return response.data;
   } catch (error) {
     throw new Error(
-      error.response?.data?.message ||
+      error.response?.data?.mensagem ||
         "Erro ao buscar hospedagem",
       { cause: error }
     );
@@ -48,7 +48,7 @@ export const verificarDisponibilidade = async (
     return response.data;
   } catch (error) {
     throw new Error(
-      error.response?.data?.message ||
+      error.response?.data?.mensagem ||
         "Erro ao verificar disponibilidade",
       { cause: error }
     );

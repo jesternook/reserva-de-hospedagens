@@ -1,4 +1,5 @@
 import { Link, Outlet } from 'react-router-dom'
+import MenuConta from './MenuConta'
 
 export default function Layout() {
   return (
@@ -7,9 +8,10 @@ export default function Layout() {
         <Link to="/" className="app-brand">
           Reserva de Hospedagens
         </Link>
-        <nav className="app-nav">
+        <nav className="app-nav" aria-label="Principal">
           <Link to="/">Início</Link>
         </nav>
+        <MenuConta />
       </header>
       <main className="app-main">
         <Outlet />
