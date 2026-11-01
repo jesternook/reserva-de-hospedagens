@@ -44,6 +44,7 @@ Ao final desta Etapa, cada aluno será avaliado individualmente nestas 6 compet�
 | **H37c** | `T3.6` | `ATV3.2` | Desenvolvimento de Testes Modernos (Jest / Testing Library / Cypress) | [Nome do Aluno 6] | `username6` | `⌛ Não Iniciado` | [Seção 4.1](#41-arquivos-de-testes) | [ ] |
 | **H37c** | `T3.6` | `ATV3.2` | Desenvolvimento de Testes Modernos (Jest / Testing Library / Cypress): testes de filtros e paginação da busca de hospedagens | Nico Rocha da Costa | `jesternook` | `⌛ Não Iniciado` | [Seção 4.1](#41-arquivos-de-testes) | [ ] |
 | **H37c** | `T3.6` | `ATV3.2` | Desenvolvimento de Testes Modernos: configuração do Vitest + Testing Library e suíte das telas de Login, Cadastro, Minha conta, sessão, guardiões de rota e cliente HTTP (57 testes) | Gabriel Eger | `GabrielEger2` | `✔️ Entregue` | [Seção 4.1](#41-arquivos-de-testes) | [X] |
+| **H37c** | `T3.6` | `ATV3.2` | Desenvolvimento de Testes Modernos: testes unitários de serviços com mocks/fallbacks resilientes (`gestaoHospedagemService`) e testes de interface de componentes (`ConfirmarExclusaoModal`) (23 testes) | Luanna Gyovana Rodrigues da Silva | `luannagyo` | `✔️ Entregue` | [Seção 4.1](#41-arquivos-de-testes) | [X] |
 | **H35c** | `T3.7` | `ATV3.1` | Configuração de Build, Otimização (Assets, Caching) e Docker | Gabriel Eger | `GabrielEger2` | `✔️ Entregue` | [Seção 5.1](#51-conteinerizacao-da-aplicacao-web) | [X] |
 | **H37c** | `T3.8` | `ATV3.2` | Proposta de Implantação e Pipeline de CI/CD Web | [Nome do Aluno 5] | `username5` | `⌛ Não Iniciado` | [Seção 5.2](#52-proposta-de-infraestrutura-de-deploy-e-automacao-de-builds) | [ ] |
 | **H37c** | `T3.8` | `ATV3.2` | Pipeline de CI do front-end no GitHub Actions (lint, testes e build a cada push/PR) | Gabriel Eger | `GabrielEger2` | `✔️ Entregue` | [Seção 5.2](#52-proposta-de-infraestrutura-de-deploy-e-automacao-de-builds) | [X] |
@@ -242,12 +243,14 @@ Os testes ficam ao lado do código (`*.test.js` / `*.test.jsx`); a configuraçã
 
 - **Ferramenta de Asserção de Interface**: `Vitest` + `@testing-library/react` + `@testing-library/user-event` + `@testing-library/jest-dom` (ambiente `jsdom`).
 - **Comando de Execução**: `npm test` (uma execução), `npm run test:watch` (interativo) ou `npm run test:coverage` (com relatório em `coverage/`), a partir de `src/frontend`.
-- **Resultado atual**: 9 arquivos, **57 testes, 57 aprovados** (também executados no CI, ver Seção 5.2).
+- **Resultado atual**: 11 arquivos, **80 testes, 80 aprovados** (também executados no CI, ver Seção 5.2).
 
 ### Tabela de Cobertura de Testes Web:
 
 | Componente Web | Arquivo | Tipo de Teste | Cenários Validados | Status da Suíte |
 | :--- | :--- | :--- | :--- | :---: |
+| **Serviço de Gestão de Hospedagens** | `services/gestaoHospedagemService.test.js` | Unitário | Leitura com dados reais e fallback local em falha de rede; criação com status 401/403/400 e fallback; busca por id; atualização via PUT e local; exclusão lógica; criação de bloqueio e fallback (16) | ✔️ Passou |
+| **Modal de Confirmação de Exclusão** | `components/ConfirmarExclusaoModal.test.jsx` | Componente | Renderização condicional (`isOpen`/`null`); exibição de título e alertas; cancelamento e fechamento sem chamar API; exclusão bem-sucedida acionando callbacks de sucesso; exibição de mensagens de erro em caso de falha da API (7) | ✔️ Passou |
 | **Validações de formulário** | `utils/validacao.test.js` | Unitário | Nome obrigatório/limite de 150; e-mail obrigatório/formato; senha mínima de 8; confirmação de senha; filtro de erros; mapeamento de `detalhes` de `DADOS_INVALIDOS` (6) | ✔️ Passou |
 | **Cliente HTTP (`api.js`)** | `services/api.test.js` | Unitário | `extrairErro` com AxiosError, `Error` com `cause`, falha de rede, erro sem resposta e resposta fora do envelope; interceptor injeta `Bearer` só com token; `401 NAO_AUTENTICADO` encerra a sessão e `401 CREDENCIAIS_INVALIDAS` não (9) | ✔️ Passou |
 | **Sessão (`localStorage`)** | `auth/sessao.test.js` | Unitário | Salvar/restaurar; descarte de sessão expirada, corrompida, com perfil inválido ou sem token; limpeza (5) | ✔️ Passou |

@@ -34,6 +34,7 @@
       - Modal de confirmação de exclusão lógica (*soft delete*): `src/frontend/src/components/ConfirmarExclusaoModal.jsx`.
     - Consumo Assíncrono da API Backend (H35b, T3.4): serviço `src/frontend/src/services/gestaoHospedagemService.js` integrado com os 6 endpoints de `/api/v1/gestao-hospedagens` com tratamento de falhas e fallback mock.
     - Documentação de evidências e matriz de rastreabilidade (H37a): Seções 1, 2.1 e 3.2 de `docs/frontend-web.md`.
+    - Desenvolvimento de Testes Automatizados no Front-end (H37c, T3.6): 23 novos testes implementados no Vitest + Testing Library, cobrindo testes unitários de serviços remotos com mocks e fallbacks resilientes (src/frontend/src/services/gestaoHospedagemService.test.js — 16 testes) e testes de componentes com asserção de acessibilidade e eventos de usuário (src/frontend/src/components/ConfirmarExclusaoModal.test.jsx — 7 testes). A suíte global da aplicação avançou para 80 testes 100% aprovados.
 *   **Atividades Pendentes/Incompletas**:
     - Nenhuma pendência técnica nas tarefas de código sob sua responsabilidade (build Vite e ESLint 100% aprovados).
 *   **Parecer de Evolução**: Implementação completa e robusta do módulo de front-end web do proprietário, com fidelidade aos wireframes da Etapa 1, tratamento rigoroso de contratos da API e conformidade com as regras do ESLint/React 19.

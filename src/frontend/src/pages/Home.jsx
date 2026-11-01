@@ -36,10 +36,17 @@ export default function Home() {
               <h3>Minha conta</h3>
               <p>Atualize seu nome e e-mail, troque a senha ou exclua a conta.</p>
             </Link>
-            <div className="cartao cartao--inativo">
-              <h3>{usuario.perfil === 'PROPRIETARIO' ? 'Minhas hospedagens' : 'Minhas reservas'}</h3>
-              <p>Em breve: módulo em desenvolvimento nas próximas tarefas da Etapa 3.</p>
-            </div>
+            {usuario.perfil === 'PROPRIETARIO' ? (
+              <Link to="/gestao-hospedagens" className="cartao">
+                <h3>Minhas hospedagens</h3>
+                <p>Gerencie seus imóveis, cadastre novas propriedades e controle datas.</p>
+              </Link>
+            ) : (
+              <div className="cartao cartao--inativo">
+                <h3>Minhas reservas</h3>
+                <p>Em breve: módulo em desenvolvimento nas próximas tarefas da Etapa 3.</p>
+              </div>
+            )}
           </div>
         </section>
       )}
