@@ -76,9 +76,12 @@ public class GestaoHospedagensService : IGestaoHospedagensService
         return MapearParaResponse(hospedagem);
     }
 
-    public async Task<AcomodacaoResponse> ObterPorIdAsync(int id)
+    public async Task<AcomodacaoResponse> ObterPorIdAsync(int id, int proprietarioId)
     {
         var hospedagem = await _repository.ObterPorIdAsync(id) ?? throw NaoEncontrada();
+
+        if (hospedagem.ProprietarioId != proprietarioId)
+            throw AcessoNegado("Você não tem permissão para visualizar os detalhes desta acomodação.");
 
         return MapearParaResponse(hospedagem);
     }

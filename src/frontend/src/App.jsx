@@ -6,6 +6,7 @@ import Cadastro from './pages/Cadastro.jsx'
 import Conta from './pages/Conta/Conta.jsx'
 import Home from './pages/Home.jsx'
 import Login from './pages/Login.jsx'
+import GestaoHospedagens from './pages/GestaoHospedagens.jsx'
 import NotFound from './pages/NotFound.jsx'
 
 function App() {
@@ -14,6 +15,7 @@ function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Home />} />
+          <Route path="gestao-hospedagens" element={<GestaoHospedagens />} />
           <Route element={<SomenteVisitante />}>
             <Route path="login" element={<Login />} />
             <Route path="cadastro" element={<Cadastro />} />

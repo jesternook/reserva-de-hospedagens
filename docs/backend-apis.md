@@ -32,7 +32,7 @@ Ao final desta Etapa, cada aluno será avaliado individualmente nestas 6 compet�
 | :---: | :---: | :---: | :--- | :--- | :---: | :---: | :--- | :---: |
 | **H36b** | `T2.1` | `ATV2.1` | Configuração do Boilerplate da API, Roteamento e Inicialização | Gabriel Eger | `GabrielEger2` | `✔️ Entregue` | [Instalação/README](../src/backend/README.md) | [x] |
 | **H36b** | `T2.2` | `ATV2.1` | Modelagem e Persistência de Dados (Conexão DB, ORM, Schemas) | Luanna Gyovana Rodrigues da Silva | `luannagyo` | `✔️ Entregue` | [Seção 2.1](#21-schema-e-diagrama-entidade-relacionamento) | [ ] |
-| **H36b** | `T2.3` | `ATV2.1` | Implementação de Endpoints CRUD e Lógica de Negócios Principal | Luanna Gyovana Rodrigues da Silva | `luannagyo` | `✔️ Entregue` | [Seção 3.0](#3-especificacao-avancada-de-endpoints) | [ ] |
+| **H36b** | `T2.3` | `ATV2.1` | Implementação de Endpoints CRUD e Lógica de Negócios Principal | Luanna Gyovana Rodrigues da Silva | `luannagyo` | `✔️ Entregue` | [Seção 3.0](#3-especificacao-avancada-de-endpoints) | [x] |
 | **H36b** | `T2.3` | `ATV2.1` | Implementação de Endpoints CRUD e Lógica de Negócios Principal: Serviço de Busca e Disponibilidade de Hospedagens | Nico Rocha da Costa | `jesternook` | `✔️ Entregue` | [Seção 3.0](#3-especificacao-avancada-de-endpoints) | [x] |
 | **H36b** | `T2.4` | `ATV2.1` | Mecanismo de Segurança da API (Autenticação/Autorização JWT) | Gabriel Eger | `GabrielEger2` | `✔️ Entregue` | [Seção 3.3](#33-seguranca-e-autorizacao) | [x] |
 | **H35b** | `T2.5` | `ATV2.1` | Gateway, Integração de Serviços Web e Clientes HTTP Externos | [Nome do Aluno 5] | `username5` | `⌛ Não Iniciado` | [Seção 2.2](#22-integracao-e-infraestrutura-distribuida) | [ ] |
@@ -358,7 +358,7 @@ Abaixo se encontra os contratos que foram implementados, detalhando os métodos 
 | `GET` | `/api/v1/hospedagens/{id}` | Detalhes públicos de uma acomodação específica | Não | Nico Costa |
 | `GET` | `/api/v1/hospedagens/{id}/disponibilidade` | Períodos indisponíveis (bloqueios do proprietário e reservas confirmadas) em uma janela de datas | Não | Nico Costa |
 | `POST` | `/api/v1/gestao-hospedagens` | Cadastro de nova acomodação com fotos e endereço completo | Sim (`PROPRIETARIO`) | Luanna Gyovana |
-| `GET` | `/api/v1/gestao-hospedagens/{id}` | Detalhes completos da acomodação para o proprietário | Não (`AllowAnonymous`) | Luanna Gyovana |
+| `GET` | `/api/v1/gestao-hospedagens/{id}` | Detalhes completos da acomodação para o proprietário | Sim (`PROPRIETARIO` - Dono) | Luanna Gyovana |
 | `GET` | `/api/v1/gestao-hospedagens/minhas-propriedades` | Listagem das acomodações pertencentes ao proprietário autenticado | Sim (`PROPRIETARIO`) | Luanna Gyovana |
 | `PUT` | `/api/v1/gestao-hospedagens/{id}` | Atualização integral dos dados cadastrais do anúncio | Sim (`PROPRIETARIO` - Dono) | Luanna Gyovana |
 | `DELETE` | `/api/v1/gestao-hospedagens/{id}` | Desativação lógica (*soft delete*) alterando status para `EXCLUIDO` | Sim (`PROPRIETARIO` - Dono) | Luanna Gyovana |
@@ -368,7 +368,7 @@ Abaixo se encontra os contratos que foram implementados, detalhando os métodos 
 | `GET` | `/api/v1/reservas/{id}` | Detalhe de uma reserva | Sim (hóspede da reserva ou dono da hospedagem) |
 | `DELETE` | `/api/v1/reservas/{id}` | Cancelamento lógico: status passa a `CANCELADA` | Sim (hóspede da reserva ou dono da hospedagem) |
 
-As rotas marcadas `PROPRIETARIO` são protegidas por `[Authorize(Roles = "PROPRIETARIO")]` na classe `GestaoHospedagensController`; apenas `GET /api/v1/gestao-hospedagens/{id}` é liberada com `[AllowAnonymous]`. Um token de `HOSPEDE` recebe `403 ACESSO_NEGADO` e uma requisição sem token recebe `401 NAO_AUTENTICADO`.
+As rotas marcadas `PROPRIETARIO` são protegidas por `[Authorize(Roles = "PROPRIETARIO")]` na classe `GestaoHospedagensController`. As operações de detalhe, alteração, exclusão e bloqueio de datas validam adicionalmente a posse do proprietário sobre o recurso. Um token de `HOSPEDE` recebe `403 ACESSO_NEGADO` e uma requisição sem token recebe `401 NAO_AUTENTICADO`.
 
 **Divergência em relação à Etapa 1 (decisão da equipe):** a Etapa 1 previa leitura e escrita de hospedagens no mesmo recurso (`POST/PUT/DELETE /api/v1/hospedagens`). A equipe separou a leitura pública (`/api/v1/hospedagens`, módulo `Hospedagens`) da gestão pelo proprietário (`/api/v1/gestao-hospedagens`, módulo `GestaoHospedagens`), para que cada controller tenha uma única política de acesso — público de um lado, `PROPRIETARIO` do outro — sem misturar `[AllowAnonymous]` e restrição de perfil rota a rota. Alternativa descartada: manter um único controller em `/hospedagens` com autorização por método. A listagem do proprietário ficou em `/gestao-hospedagens/minhas-propriedades` (a Etapa 1 citava `/hospedagens/meus-anuncios`).
 
@@ -531,6 +531,43 @@ Todos os controllers da API devolvem erros nesse envelope, lançando a exceção
   - `400 Bad Request` (`DADOS_INVALIDOS`): dados em desacordo com as regras de validação.
   - `401 Unauthorized`  (`NAO_AUTENTICADO`): token JWT ausente ou expirado.
   - `403 Forbidden` (`ACESSO_NEGADO`): utilizador sem perfil de proprietário.
+
+#### Endpoint: `GET /api/v1/gestao-hospedagens/{id}` (Detalhes da Acomodação para o Proprietário)
+- **Autenticação**: Requer token JWT de perfil `PROPRIETARIO`. O serviço valida se o solicitante é o titular (`proprietarioId`) do registro.
+- **Parâmetros de Rota**: `id` (inteiro correspondente à acomodação).
+- **Resposta de Sucesso (`200 OK`)**:
+  ```json
+  {
+    "id": 12,
+    "proprietarioId": 15,
+    "titulo": "Chalé Vista da Serra",
+    "descricao": "Chalé acolhedor para 4 pessoas com lareira e vista panorâmica.",
+    "cep": "35400000",
+    "logradouro": "Rua das Flores",
+    "numero": "120",
+    "complemento": "Chalé 2",
+    "bairro": "Centro",
+    "cidade": "Ouro Preto",
+    "estado": "MG",
+    "capacidadeHospedes": 4,
+    "precoPorNoite": 320.00,
+    "status": "PUBLICADO",
+    "fotoCapa": "https://exemplo.com/fotos/chale1.jpg",
+    "fotos": [
+      {
+        "id": 1,
+        "url": "https://exemplo.com/fotos/chale1.jpg",
+        "isCapa": true
+      }
+    ],
+    "criadoEm": "2026-09-08T19:00:00Z",
+    "atualizadoEm": "2026-09-08T19:00:00Z"
+  }
+  ```
+- **Erros**:
+  - `401 Unauthorized` (`NAO_AUTENTICADO`): token JWT ausente ou inválido.
+  - `403 Forbidden` (`ACESSO_NEGADO`): perfil sem role de proprietário ou tentativa de visualizar acomodação de outro usuário.
+  - `404 Not Found` (`HOSPEDAGEM_NAO_ENCONTRADA`): acomodação inexistente.
 
 #### Endpoint:` GET /api/v1/gestao-hospedagens/minhas-propriedades`(Listagem do Proprietário)
 - **Autenticação**: Requer token JWT com perfil PROPRIETARIO. O filtro é realizado automaticamente pelo identificador extraído do token.
@@ -721,15 +758,15 @@ O controle de acesso usa o mecanismo declarativo de *roles* do ASP.NET Core, ali
 
 | Nível de acesso | Implementação | Rotas |
 | :--- | :--- | :--- |
-| Público | Sem atributo / `[AllowAnonymous]` | `POST /usuarios`, `POST /auth/login`, `GET /hospedagens`, `GET /hospedagens/{id}`, `GET /hospedagens/{id}/disponibilidade`, `GET /gestao-hospedagens/{id}` |
-| Perfil específico | `[Authorize(Roles = "PROPRIETARIO")]` na classe `GestaoHospedagensController` | `POST /gestao-hospedagens`, `GET /gestao-hospedagens/minhas-propriedades`, `PUT/DELETE /gestao-hospedagens/{id}`, `POST /gestao-hospedagens/{id}/bloqueios` |
+| Público | Sem atributo / `[AllowAnonymous]` | `POST /usuarios`, `POST /auth/login`, `GET /hospedagens`, `GET /hospedagens/{id}`, `GET /hospedagens/{id}/disponibilidade` |
+| Perfil específico | `[Authorize(Roles = "PROPRIETARIO")]` na classe `GestaoHospedagensController` | `POST /gestao-hospedagens`, `GET /gestao-hospedagens/{id}`, `GET /gestao-hospedagens/minhas-propriedades`, `PUT/DELETE /gestao-hospedagens/{id}`, `POST /gestao-hospedagens/{id}/bloqueios` |
 | Autenticado (qualquer perfil) | `[Authorize]` sem perfil na classe `ReservasController` | `POST /reservas`, `GET /reservas` (a listagem é filtrada pelo `sub` do token) |
-| Dono do recurso | Verificação na camada de serviço comparando o `sub` do token com o `proprietarioId` do registro | `PUT/DELETE /gestao-hospedagens/{id}`, `POST /gestao-hospedagens/{id}/bloqueios` |
+| Dono do recurso | Verificação na camada de serviço comparando o `sub` do token com o `proprietarioId` do registro | `GET /gestao-hospedagens/{id}`, `PUT/DELETE /gestao-hospedagens/{id}`, `POST /gestao-hospedagens/{id}/bloqueios` |
 | Envolvido na reserva | Verificação na camada de serviço: o `sub` do token precisa ser o `hospedeId` da reserva **ou** o `proprietarioId` da hospedagem reservada; caso contrário `403 ACESSO_NEGADO` | `GET/DELETE /reservas/{id}` |
 
 Reservas não exigem perfil específico porque a Etapa 1 define a criação como "Autenticado" e o cancelamento como permitido ao hóspede e ao proprietário envolvidos. Um proprietário pode reservar hospedagens de terceiros, mas não a própria (`400 REGRA_DE_NEGOCIO`), o que evita reservas fictícias para bloquear a agenda — para isso existe o bloqueio de datas. Alternativa descartada: `[Authorize(Roles = "HOSPEDE")]` na criação, que impediria um proprietário de também viajar pela plataforma com a mesma conta.
 
-A distinção entre os dois últimos níveis é importante: o atributo de *role* barra um hóspede de criar ou gerenciar hospedagens (`403 ACESSO_NEGADO`), mas não impede um proprietário de editar o anúncio *de outro* proprietário — essa checagem de posse é feita explicitamente no código do serviço, também retornando `403 Forbidden`. Antes, o controller de gestão exigia apenas autenticação (`[Authorize]` sem perfil), o que permitia a um hóspede cadastrar hospedagens; a restrição por perfil foi aplicada na classe, mantendo apenas o detalhe por id como público.
+A distinção entre os dois últimos níveis é importante: o atributo de *role* barra um hóspede de criar ou gerenciar hospedagens (`403 ACESSO_NEGADO`), mas não impede um proprietário de consultar ou editar o anúncio *de outro* proprietário — essa checagem de posse é feita explicitamente no código do serviço, também retornando `403 Forbidden`. O controller de gestão restringe integralmente suas rotas ao perfil `PROPRIETARIO`, e as operações de consulta, alteração, exclusão e bloqueio de agenda validam a posse do recurso.
 
 **Leitura das claims do token.** O token é emitido com as claims `sub` e `role`. O middleware `JwtBearer` do ASP.NET Core remapeia, por padrão, as claims recebidas para os tipos de `ClaimTypes` (`sub` → `ClaimTypes.NameIdentifier`, `role` → `ClaimTypes.Role`). A configuração anterior declarava `RoleClaimType = "role"`, que não corresponde ao nome da claim após o remapeamento: verificado em execução, com essa configuração **todo** token recebia `403`, inclusive o de proprietário. A equipe corrigiu para `RoleClaimType = ClaimTypes.Role` e manteve o remapeamento padrão, do qual depende a leitura do usuário logado por `ClaimTypes.NameIdentifier`. Alternativa descartada: desligar o remapeamento (`MapInboundClaims = false`), que exigiria alterar também a leitura do `sub` nos controllers. Verificação em execução após a correção: proprietário → `201` no cadastro e no bloqueio; hóspede → `403 ACESSO_NEGADO`; sem token → `401 NAO_AUTENTICADO`.
 
@@ -768,11 +805,11 @@ Alternativas descartadas: o provedor `InMemory` do EF Core, que não é relacion
 | Módulo do Sistema | Tipo de Teste | Cenários Avaliados | Status da Suíte |
 | :--- | :--- | :--- | :---: |
 | **Reservas** (`ReservaServiceTests`) | Integração de service com banco SQLite em memória | Período sobreposto a reserva `CONFIRMADA` e período que a contém → `409 RESERVA_CONFLITO`; check-in no dia do check-out existente e check-out no dia do check-in existente → aceitos; período de reserva `CANCELADA` → aceito; terceiro lê ou cancela reserva alheia → `403 ACESSO_NEGADO` (status preservado); valor total = noites × diária (3 × 250,00 = 750,00, também no banco); hóspedes acima da capacidade, check-out não posterior ao check-in e check-in no passado → `400 REGRA_DE_NEGOCIO`; cancelar reserva `CONCLUIDA` → `409 RESERVA_CONCLUIDA` | ✔️ Passou (13 de 13) |
-| **GestaoHospedagens** (`GestaoHospedagensServiceTests`) | Integração de service com banco SQLite em memória | Proprietário B edita hospedagem de A → `403 ACESSO_NEGADO`, sem alteração; proprietário B exclui hospedagem de A → `403 ACESSO_NEGADO`, hospedagem continua `PUBLICADO` | ✔️ Passou (2 de 2) |
+| **GestaoHospedagens** (`GestaoHospedagensServiceTests`) | Integração de service com banco SQLite em memória | Cadastro com fotos e status `PUBLICADO`; busca por id pelo dono e bloqueio a terceiro (`403`); listagem isolada por proprietário; atualização de anúncio e bloqueio a terceiro (`403`); exclusão lógica (*soft delete*) e bloqueio a terceiro (`403`); criação de bloqueio manual de agenda, validação de término <= início (`400`) e bloqueio a terceiro (`403`) | ✔️ Passou (12 de 12) |
 | **Hospedagens - Busca** (`HospedagemBuscaServiceTests`) | Integração de service com banco SQLite em memória | Retorno apenas de hospedagens publicadas; validação dos filtros (cidade, faixa de preço, capacidade mínima); exclusão de hospedagem com bloqueio no período pesquisado; exclusão de hospedagem com reserva `CONFIRMADA`; aceitação de períodos adjacentes ao check-out; validação de datas inválidas (rejeição de check-out anterior ao check-in com `400 REGRA_DE_NEGOCIO`| ✔️ Passou (8 de 8) |
 | **Hospedagens - Disponibilidade** (`HospedagemDisponibilidadeServiceTests`) | Integração de service com banco SQLite em memória | Retorno de bloqueio como período indisponível como `BLOQUEIO`; retorno de reserva `CONFIRMADA` como período indisponível; ignorar reserva `CANCELADA`; retorno `null` para hospedagem inexistente ou não publicada | ✔️ Passou (4 de 4) |
 
-Última execução: 54 testes, 54 aprovados, 0 falhas.
+Última execução: 64 testes, 64 aprovados, 0 falhas.
 
 ---
 

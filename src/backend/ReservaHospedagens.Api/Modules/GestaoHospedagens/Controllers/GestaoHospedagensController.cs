@@ -28,10 +28,10 @@ public class GestaoHospedagensController : ControllerBase
     }
 
     [HttpGet("{id:int}")]
-    [AllowAnonymous]
     public async Task<IActionResult> ObterPorId(int id)
     {
-        var resposta = await _service.ObterPorIdAsync(id);
+        var usuarioId = ObterUsuarioIdLogado();
+        var resposta = await _service.ObterPorIdAsync(id, usuarioId);
         return Ok(resposta);
     }
 

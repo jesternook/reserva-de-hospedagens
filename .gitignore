@@ -11,6 +11,10 @@
 /docs/specs/
 /PLANO_MESTRE_BACKEND.md
 /.metrics/
+.agent/
+.cursor/
+.github/
+.impeccable/
 
 # Build .NET (backend)
 **/bin/

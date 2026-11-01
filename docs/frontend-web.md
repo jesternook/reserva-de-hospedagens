@@ -31,13 +31,15 @@ Ao final desta Etapa, cada aluno será avaliado individualmente nestas 6 compet�
 | Rubrica Curricular | ID Tarefa | Atividade Semanal | Descrição Detalhada da Tarefa | Estudante Responsável | GitHub Username | Status de Entrega | Evidência/Seção Temática | Autoria Git |
 | :---: | :---: | :---: | :--- | :--- | :---: | :---: | :--- | :---: |
 | **H37b** | `T3.1` | `ATV3.1` | Configuração do Projeto Web (Create React App, Vite, etc.) | Gabriel Eger | `GabrielEger2` | `✔️ Entregue` | [Instalação/README](../src/frontend/README.md) | [X] |
-| **H37b** | `T3.2` | `ATV3.1` | Estilização Global, Layout Base Responsivo e Temas (CSS) | Luanna Gyovana Rodrigues da Silva  | `luannagyo` | `⌛ Não Iniciado` | [Seção 1.2](#12-estilizacao-e-design-sistema) | [ ] |
+| **H37b** | `T3.2` | `ATV3.1` | Estilização Global, Layout Base Responsivo e Temas (CSS) | Luanna Gyovana Rodrigues da Silva | `luannagyo` | `✔️ Entregue` | [Seção 1.1 e 1.2](#11-identidade-visual-da-interface-web) | [X] |
+| **H37b** | `T3.3` | `ATV3.1` | Desenvolvimento das Telas Chaves: telas de gestão de hospedagens do proprietário (minhas hospedagens, cadastro, edição, exclusão e bloqueio de datas) | Luanna Gyovana Rodrigues da Silva | `luannagyo` | `✔️ Entregue` | [Seção 2.1](#21-telas-implementadas) | [X] |
 | **H37b** | `T3.3` | `ATV3.1` | Desenvolvimento das Telas Chaves (Home, Cadastro, Dashboards) | [Nome do Aluno 3] | `username3` | `⌛ Não Iniciado` | [Seção 2.1](#21-telas-implementadas) | [ ] |
 | **H37b** | `T3.3` | `ATV3.1` | Desenvolvimento das Telas Chaves: telas de busca e detalhes do imóvel (e calendário de disponibilidade) | Nico Rocha da Costa | `jesternook` | `📝 Em Progresso` | [Seção 2.1](#21-telas-implementadas) | [ ] |
 | **H37b** | `T3.3` | `ATV3.1` | Desenvolvimento das Telas Chaves: Login, Cadastro (duas etapas), Minha conta (dados, senha, exclusão) e menu da conta | Gabriel Eger | `GabrielEger2` | `✔️ Entregue` | [Seção 2.1](#21-telas-implementadas) | [X] |
 | **H35b** | `T3.4` | `ATV3.1` | Consumo Assíncrono da API backend (Services HTTP / Axios) | Maria Eduarda Borges | `mariaesborges` | `✅ Finalizado` | [Seção 3.2](#32-servicos-de-chamada-a-api) | [X] |
 | **H35b** | `T3.4` | `ATV3.1` | Consumo Assíncrono da API backend (Services HTTP / Axios): implementação do serviço de busca e disponibilidade no front-end web | Nico Rocha da Costa | `jesternook` | `📝 Em Progresso` | [Seção 3.2](#32-servicos-de-chamada-a-api) | [ ] |
 | **H35b** | `T3.4` | `ATV3.1` | Consumo Assíncrono da API backend: endpoints de conta (`GET/PUT/DELETE /usuarios/{id}`, `PUT /usuarios/{id}/senha`), interceptor de sessão expirada e normalização de erros; CORS na API | Gabriel Eger | `GabrielEger2` | `✔️ Entregue` | [Seção 3.2](#32-servicos-de-chamada-a-api) | [X] |
+| **H35b** | `T3.4` | `ATV3.1` | Consumo Assíncrono da API backend (Services HTTP / Axios): integração das operações de gestão de hospedagens e bloqueios de calendário | Luanna Gyovana Rodrigues da Silva | `luannagyo` | `✔️ Entregue` | [Seção 3.2](#32-servicos-de-chamada-a-api) | [X] |
 | **H37b** | `T3.5` | `ATV3.1` | Gerenciamento de Estado Global do Cliente (Auth, Rotas Privadas) | Gabriel Eger | `GabrielEger2` | `✔️ Entregue` | [Seção 2.2](#22-rotas-e-estado-de-autenticacao) | [X] |
 | **H37c** | `T3.6` | `ATV3.2` | Desenvolvimento de Testes Modernos (Jest / Testing Library / Cypress) | [Nome do Aluno 6] | `username6` | `⌛ Não Iniciado` | [Seção 4.1](#41-arquivos-de-testes) | [ ] |
 | **H37c** | `T3.6` | `ATV3.2` | Desenvolvimento de Testes Modernos (Jest / Testing Library / Cypress): testes de filtros e paginação da busca de hospedagens | Nico Rocha da Costa | `jesternook` | `⌛ Não Iniciado` | [Seção 4.1](#41-arquivos-de-testes) | [ ] |
@@ -50,28 +52,33 @@ Ao final desta Etapa, cada aluno será avaliado individualmente nestas 6 compet�
 
 # 1. Escopo e Diretrizes da Interface Web
 
-O front-end web é uma **SPA (Single Page Application) em React 19**, empacotada pelo **Vite 8**, com roteamento no cliente pelo **React Router 7** e acesso à API pelo **Axios**. Ela é o primeiro dos dois clientes previstos na arquitetura (o segundo é o aplicativo móvel da Etapa 4) e **não contém regra de negócio**: toda leitura e escrita passa pela Web API REST da Etapa 2 (`/api/v1`, JSON sobre HTTP), que valida os dados, aplica as regras e persiste no SQL Server. Na topologia distribuída, o navegador conversa diretamente com a API em outra origem (`localhost:5173` ou `:3000` → `localhost:8080`); por isso a API libera essas origens por **CORS** e a autenticação é **stateless**, com o JWT emitido no login enviado como `Authorization: Bearer` em cada requisição.
+A interface Web da plataforma de Reserva de Hospedagens foi concebida sob o paradigma de **Single Page Application (SPA) em React 19**, empacotada pelo **Vite**, com roteamento no cliente pelo **React Router 7** e comunicação HTTP assíncrona orientada a serviços REST via **Axios**. Ela atende tanto aos hóspedes em busca de acomodações quanto aos proprietários no gerenciamento de seus imóveis e aos usuários na administração de suas contas.
 
-Nesta entrega foram implementadas as telas de **autenticação e gestão da própria conta** (RF-101): login, cadastro em duas etapas, "Minha conta" (dados pessoais, troca de senha e exclusão) e o menu da conta no cabeçalho, além do estado global de sessão, das rotas privadas e da suíte de testes. As telas de busca, hospedagem e reservas são as tarefas em andamento dos demais integrantes e reutilizam a mesma base (`services/`, `auth/`, componentes de formulário).
+A aplicação **não contém regra de negócio**: toda leitura e escrita passa pela Web API REST da Etapa 2 (`/api/v1`, JSON sobre HTTP), que valida os dados, aplica as regras e persiste no SQL Server. Na topologia distribuída, o navegador conversa diretamente com a API em outra origem (`localhost:5173` ou `:3000` → `localhost:8080`); por isso a API libera essas origens por **CORS** e a autenticação é **stateless**, com o JWT emitido no login enviado como `Authorization: Bearer` em cada requisição através de tokens armazenados em `localStorage`.
 
-Premissas de UX/UI priorizadas, seguindo os wireframes de [contexto.md, Seção 6.2](contexto.md#62-wireframes-web): **retorno imediato** (validação no cliente antes da requisição e mensagens da API mapeadas para o campo correspondente), **acessibilidade** (rótulos vinculados por `label/for`, erros anunciados com `role="alert"`, menu com `aria-expanded`/`role="menu"`, diálogo de confirmação com foco gerenciado e fechamento por `Esc`), **prevenção de erro** nas ações destrutivas (confirmação antes de excluir a conta, motivo exibido quando a API recusa) e **responsividade** (RNF-103) com layout de coluna única em telas estreitas.
+Nesta etapa foram consolidadas as entregas de:
+1. **Autenticação e Gestão da Própria Conta (RF-101 / Gabriel Eger)**: login, cadastro em duas etapas, "Minha conta" (dados pessoais, troca de senha e exclusão) e menu da conta no cabeçalho, com gestão de sessão e testes unitários/integração.
+2. **Estilização Global e Gestão de Hospedagens do Proprietário (RF-102 / Luanna Gyovana)**: painel completo de gestão de propriedades, cadastro, edição, exclusão lógica, gerenciamento de bloqueios de calendário e tokens globais de design system.
+
+Premissas de UX/UI priorizadas, alinhadas aos wireframes de [contexto.md, Seção 6.2](contexto.md#62-wireframes-web): **retorno imediato** (validação no cliente antes da requisição e mensagens da API mapeadas para o campo correspondente), **acessibilidade** (rótulos vinculados por `label/for`, erros anunciados com `role="alert"`, menu com `aria-expanded`/`role="menu"`, diálogo de confirmação com foco gerenciado e fechamento por `Esc`), **prevenção de erro** nas ações destrutivas (confirmação antes de excluir conta ou imóvel, motivo retornado exibido claramente) e **responsividade** (RNF-103) com layouts fluidos para mobile e desktop.
 
 ## 1.1. Identidade Visual da Interface Web
 
-A identidade visual segue os wireframes da Etapa 1 ([docs/img/wireframe-web](img/wireframe-web/)): cabeçalho branco com logotipo em bloco escuro, formulários centralizados em cartão, um único botão de ação primária por tela e rodapé em cinza-claro. As cores foram extraídas das próprias imagens:
+A identidade visual foi construída com um Design System em CSS nativo estruturado em variáveis semânticas ([src/frontend/src/index.css](../src/frontend/src/index.css) e [src/frontend/src/styles/componentes.css](../src/frontend/src/styles/componentes.css)), garantindo padronização, manutenibilidade e alta performance de renderização sem dependência de bibliotecas pesadas de terceiros:
 
-| Papel | Cor | Uso |
-| :--- | :--- | :--- |
-| Primária | `#2D3448` | Logotipo, botões primários, menu da conta, borda de foco dos campos |
-| Primária escura | `#1F2535` | Estado *hover* dos botões primários |
-| Primária clara | `#737B95` | Faixa de título dos cartões de autenticação |
-| Fundo / superfície | `#EDF0F7` / `#FFFFFF` | Fundo de seções e rodapé / cartões e campos |
-| Borda | `#C5CBD9` | Campos de formulário e cartões |
-| Texto / texto suave | `#1F2937` / `#5B6478` | Conteúdo / dicas e subtítulos |
-| Perigo / sucesso / informação | `#B42318` / `#067647` / `#1D4ED8` | Alertas, erros de campo e botão de exclusão |
-
-- **Tipografia**: pilha de sistema `system-ui, "Segoe UI", Roboto, sans-serif` (definida em `index.css`), sem fontes externas, para carregamento mais rápido e aparência nativa em cada plataforma.
-- **Biblioteca de componentes**: nenhuma. Os componentes (`Button`, `FormField`, `Alert`, `ConfirmDialog`, `AuthCard`, `MenuConta`) são próprios, estilizados com **CSS puro e variáveis CSS** em [src/frontend/src/styles/componentes.css](../src/frontend/src/styles/componentes.css). As variáveis (`--cor-primaria`, `--raio`, `--sombra`, …) concentram a paleta para a tarefa T3.2 (estilização global e temas) ajustá-la em um único lugar.
+- **Paleta de Cores e Tokens**:
+  - **Primária**: Azul Profundo institucional (`#1E3A8A` / `#2D3448`), com variantes de hover (`#1D4ED8` / `#1F2535`).
+  - **Secundária / Acento**: Turquesa Imobiliário (`#0D9488` e hover `#0F766E`), trazendo modernidade às ações de exploração.
+  - **Superfícies e Fundos**: Fundo suave `#F8FAFC` / `#EDF0F7`, cartões e modais em branco `#FFFFFF` com bordas sutis `#E2E8F0` / `#C5CBD9` e sombras suaves.
+  - **Estados e Feedback**:
+    - Sucesso / Publicado: `#16A34A` / `#067647` com fundo suave `#DCFCE7`
+    - Aviso / Pausado: `#D97706` com fundo `#FEF3C7`
+    - Perigo / Erro / Excluído: `#DC2626` / `#B42318` com fundo `#FEE2E2`
+- **Tipografia**: Pilha de fontes nativas do sistema (`system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`), sem fontes externas, proporcionando carregamento instantâneo e aparência nativa.
+- **Componentes Base e Padrões de Layout**:
+  - Botões modulares (`.btn`, `.btn-primary`, `.btn-outline`, `.btn-danger`) e componentes semânticos (`Button`, `FormField`, `Alert`, `ConfirmDialog`, `AuthCard`, `MenuConta`).
+  - Badges de status em pílula (`.badge`), modais com backdrop com desfoque (`backdrop-filter`) e animações suaves (`fadeIn`, `slideUp`).
+  - Grid fluido e responsivo para visualização em cartões (`.grid-cards`) e tabelas estruturadas.
 
 ---
 
@@ -82,6 +89,8 @@ A identidade visual segue os wireframes da Etapa 1 ([docs/img/wireframe-web](img
 Abaixo detalhe como as interfaces visuais foram implementadas nos diretórios de código em [src/frontend/](src/frontend/).
 
 ## 2.1. Telas Implementadas
+
+### 2.1.1. Módulo de Autenticação e Gestão de Conta (Gabriel Eger)
 
 Telas das funcionalidades de usuário, implementadas em [src/frontend/src/pages/](../src/frontend/src/pages/). Todas consomem a API pelos serviços de `src/services/` e tratam os códigos de erro documentados em [backend-apis.md, Seção 3](backend-apis.md#3-especificação-avançada-de-endpoints).
 
@@ -104,6 +113,41 @@ Telas das funcionalidades de usuário, implementadas em [src/frontend/src/pages/
 | Erro de credenciais | E-mail já cadastrado | Login em viewport móvel (375 px) |
 | :---: | :---: | :---: |
 | ![Credenciais inválidas](img/frontend-web/login-erro.png) | ![E-mail já cadastrado](img/frontend-web/cadastro-email-duplicado.png) | ![Login mobile](img/frontend-web/login-mobile.png) |
+
+### 2.1.2. Módulo de Gestão de Hospedagens do Proprietário (Luanna Gyovana)
+
+Abaixo detalham-se as interfaces e componentes desenvolvidos, comprovando a correspondência direta com os wireframes da Etapa 1 e o consumo rigoroso de todos os contratos de API de **Gestão de Hospedagens**.
+
+#### Matriz de Rastreabilidade: Wireframes da Etapa 1 vs. Endpoints vs. Componentes Web
+
+| Wireframe de Origem (Etapa 1) | Endpoint Consumido | Método HTTP | Componente / Página no Front-end | Responsabilidade Técnica |
+| :--- | :--- | :---: | :--- | :--- |
+| `Gestão de hospedagens (minhas hospedagens) - Proprietário.png` | `/api/v1/gestao-hospedagens/minhas-propriedades` | `GET` | `src/frontend/src/pages/GestaoHospedagens.jsx` | Painel do proprietário com abas superiores, listagem em cards responsivos e filtros por status (`PUBLICADO`, `PAUSADO`). |
+| `Cadastro de hospedagem - Proprietário.png` | `/api/v1/gestao-hospedagens` | `POST` | `src/frontend/src/components/HospedagemFormModal.jsx` | Formulário completo com validação de dados básicos, endereço (CEP, logradouro, número, bairro, cidade, UF) e múltiplas fotos. |
+| `Edição de hospedagem - Proprietário.png` | `/api/v1/gestao-hospedagens/{id}` | `PUT` | `src/frontend/src/components/HospedagemFormModal.jsx` | Atualização cadastral integral da acomodação (título, descrição, capacidade, preço e status). |
+| Detalhes da Acomodação (Proprietário) | `/api/v1/gestao-hospedagens/{id}` | `GET` | `src/frontend/src/components/DetalhesHospedagemModal.jsx` | Modal de visualização dos dados cadastrais completos, galeria de imagens e auditoria diretamente do banco. |
+| `Excluir hospedagem - Proprietário.png` | `/api/v1/gestao-hospedagens/{id}` | `DELETE` | `src/frontend/src/components/ConfirmarExclusaoModal.jsx` | Diálogo de confirmação para desativação lógica (*soft delete*), mantendo a integridade referencial com reservas anteriores. |
+| `Gerenciar datas de hospedagem - Proprietário.png` | `/api/v1/gestao-hospedagens/{id}/bloqueios` | `POST` | `src/frontend/src/components/GerenciarBloqueioModal.jsx` | Bloqueio manual de intervalos de datas no calendário (CheckIn, CheckOut, Motivo) para manutenção ou reformas. |
+
+#### Descrição Detalhada dos Componentes e Fluxos Operacionais
+
+1. **Painel do Proprietário com Navegação por Abas (`GestaoHospedagens.jsx`)**:
+   - Conforme especificado no wireframe `Gestão de hospedagens (minhas hospedagens) - Proprietário.png`, a interface disponibiliza abas superiores chave: **Minhas Hospedagens**, **Reservas Recebidas** e **Avaliações dos Hóspedes**.
+   - Na aba principal, consome `GET /api/v1/gestao-hospedagens/minhas-propriedades`. Cada card exibe a foto principal, título, localização (cidade/UF), status com badges coloridos (`PUBLICADO` em verde, `PAUSADO` em amarelo), valor formatado em reais e capacidade de hóspedes.
+   - Fornece filtros rápidos (Todas, Publicadas, Pausadas) e estado vazio (*empty state*) instrutivo.
+
+2. **Formulário de Cadastro e Edição (`HospedagemFormModal.jsx`)**:
+   - **No Cadastro**: consome `POST /api/v1/gestao-hospedagens`. O proprietário insere título, descrição, endereço completo com CEP (8 dígitos numéricos), logradouro, número, complemento, bairro, cidade, estado (UF de 2 letras), capacidade máxima, valor da diária e links diretos para fotos.
+   - **Na Edição**: aciona antecipadamente `GET /api/v1/gestao-hospedagens/{id}` para carregar o registro completo e, na submissão, dispara `PUT /api/v1/gestao-hospedagens/{id}` para atualizar as informações comerciais e alternar o status do anúncio.
+
+3. **Modal de Detalhes Completos (`DetalhesHospedagemModal.jsx`)**:
+   - Consome explicitamente `GET /api/v1/gestao-hospedagens/{id}` com autenticação Bearer JWT de proprietário titular, trazendo dados do proprietário, galeria completa de imagens, endereço estruturado e carimbos de auditoria (`CriadoEm` e `AtualizadoEm`).
+
+4. **Gerenciador de Bloqueio de Datas (`GerenciarBloqueioModal.jsx`)**:
+   - Fiel ao wireframe `Gerenciar datas de hospedagem - Proprietário.png`, permite interditar períodos manuais na agenda. Consome `POST /api/v1/gestao-hospedagens/{id}/bloqueios`, validando se a data final é posterior à data inicial do bloqueio e exibindo os períodos interditados confirmados na sessão.
+
+5. **Confirmação de Exclusão (`ConfirmarExclusaoModal.jsx`)**:
+   - Atende ao wireframe `Excluir hospedagem - Proprietário.png`. Evita remoções acidentais e executa `DELETE /api/v1/gestao-hospedagens/{id}`, aplicando o soft delete (status `EXCLUIDO`) e notificando o proprietário.
 
 ## 2.2. Rotas e Estado de Autenticação
 
