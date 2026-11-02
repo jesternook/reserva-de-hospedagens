@@ -16,10 +16,12 @@
 /* 2. VARIÁVEIS DO SISTEMA DE DESIGN (DESIGN TOKENS) */
 :root {
   /* Paleta de Cores Principais */
-  --color-primary: #1e3a8a;          /* Azul Profundo / Corporativo */
+  --color-primary: #1e3a8a;
+  /* Azul Profundo / Corporativo */
   --color-primary-hover: #1d4ed8;
   --color-primary-light: #eff6ff;
-  --color-secondary: #0d9488;        /* Turquesa / Acomodações */
+  --color-secondary: #0d9488;
+  /* Turquesa / Acomodações */
   --color-secondary-hover: #0f766e;
 
   /* Escala Neutra / Superfícies */
@@ -36,24 +38,34 @@
   --color-text-inverse: #ffffff;
 
   /* Estados e Feedback */
-  --color-success: #16a34a;          /* Publicado / Sucesso */
+  --color-success: #16a34a;
+  /* Publicado / Sucesso */
   --color-success-bg: #dcfce7;
-  --color-warning: #d97706;          /* Pausado / Alerta */
+  --color-warning: #d97706;
+  /* Pausado / Alerta */
   --color-warning-bg: #fef3c7;
-  --color-danger: #dc2626;           /* Excluído / Erro / Atenção */
+  --color-danger: #dc2626;
+  /* Excluído / Erro / Atenção */
   --color-danger-bg: #fee2e2;
   --color-info: #0284c7;
   --color-info-bg: #e0f2fe;
 
   /* Tipografia */
   --font-family-base: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  --font-size-xs: 0.75rem;     /* 12px */
-  --font-size-sm: 0.875rem;    /* 14px */
-  --font-size-md: 1rem;        /* 16px */
-  --font-size-lg: 1.125rem;    /* 18px */
-  --font-size-xl: 1.25rem;     /* 20px */
-  --font-size-2xl: 1.5rem;     /* 24px */
-  --font-size-3xl: 1.875rem;   /* 30px */
+  --font-size-xs: 0.75rem;
+  /* 12px */
+  --font-size-sm: 0.875rem;
+  /* 14px */
+  --font-size-md: 1rem;
+  /* 16px */
+  --font-size-lg: 1.125rem;
+  /* 18px */
+  --font-size-xl: 1.25rem;
+  /* 20px */
+  --font-size-2xl: 1.5rem;
+  /* 24px */
+  --font-size-3xl: 1.875rem;
+  /* 30px */
 
   /* Espaçamentos */
   --space-1: 0.25rem;
@@ -232,14 +244,17 @@ a:hover {
   background-color: var(--color-primary);
   color: var(--color-text-inverse);
 }
+
 .btn-primary:hover:not(:disabled) {
   background-color: var(--color-primary-hover);
+  color: var(--color-text-inverse);
 }
 
 .btn-secondary {
   background-color: var(--color-secondary);
   color: var(--color-text-inverse);
 }
+
 .btn-secondary:hover:not(:disabled) {
   background-color: var(--color-secondary-hover);
 }
@@ -249,6 +264,7 @@ a:hover {
   border-color: var(--color-border);
   color: var(--color-text-main);
 }
+
 .btn-outline:hover:not(:disabled) {
   background-color: var(--color-surface-hover);
   border-color: var(--color-text-subtle);
@@ -258,6 +274,7 @@ a:hover {
   background-color: var(--color-danger);
   color: var(--color-text-inverse);
 }
+
 .btn-danger:hover:not(:disabled) {
   background-color: #b91c1c;
 }
@@ -266,6 +283,7 @@ a:hover {
   background-color: var(--color-warning);
   color: var(--color-text-inverse);
 }
+
 .btn-warning:hover:not(:disabled) {
   background-color: #b45309;
 }
@@ -380,12 +398,12 @@ textarea.form-control {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
-  overflow: hidden;
+  /* overflow: hidden; */
   transition: transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .card:hover {
-  transform: translateY(-2px);
+  /* transform: translateY(-2px); */
   box-shadow: var(--shadow-md);
 }
 
@@ -472,7 +490,7 @@ textarea.form-control {
   animation: slideUp 200ms ease-out;
 }
 
-.modal-container > form {
+.modal-container>form {
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -535,8 +553,13 @@ textarea.form-control {
 
 /* 11. ANIMAÇÕES E RESPONSIVIDADE */
 @keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes slideUp {
@@ -544,6 +567,7 @@ textarea.form-control {
     opacity: 0;
     transform: translateY(16px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -1295,8 +1319,13 @@ textarea.form-control {
 }
 
 @keyframes shimmer {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
 }
 
 /* ==========================================================================

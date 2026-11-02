@@ -1,11 +1,21 @@
 import api from "./api";
 
+// Remover filtros vazios antes da requisição de busca
+function limparFiltros(filtros = {}) {
+  return Object.fromEntries(
+      Object.entries(filtros).filter(
+      ([, valor]) => valor !== undefined && valor !== null && valor !== ''
+      )
+  )
+}
+
 // Lista hospedagens com filtros de busca e paginação
-export const listarHospedagens = async (filtros = {}) => {
+export async function listarHospedagens(filtros = {}, options = {}) {
   try {
     const response = await api.get("/hospedagens", {
-      params: filtros,
-    });
+      params: limparFiltros(filtros),
+      signal: options.signal,
+    })
 
     return response.data;
   } catch (error) {
@@ -13,14 +23,16 @@ export const listarHospedagens = async (filtros = {}) => {
       error.response?.data?.mensagem ||
         "Erro ao listar hospedagens",
       { cause: error }
-    );
+    )
   }
-};
+}
 
 // Busca os detalhes públicos de uma hospedagem pelo ID
-export const buscarHospedagemPublica = async (id) => {
+export async function buscarHospedagemPublica (id, options = {}) {
   try {
-    const response = await api.get(`/hospedagens/${id}`);
+    const response = await api.get(`/hospedagens/${id}`, {
+      signal: options.signal,
+    })
 
     return response.data;
   } catch (error) {
@@ -28,22 +40,24 @@ export const buscarHospedagemPublica = async (id) => {
       error.response?.data?.mensagem ||
         "Erro ao buscar hospedagem",
       { cause: error }
-    );
+    )
   }
-};
+}
 
 // Consulta os períodos indisponíveis no calendário
-export const verificarDisponibilidade = async (
+export async function verificarDisponibilidade (
   id,
-  periodo = {}
-) => {
+  periodo = {},
+  options = {}
+) {
   try {
     const response = await api.get(
       `/hospedagens/${id}/disponibilidade`,
       {
-        params: periodo,
+        params: limparFiltros(periodo),
+        signal: options.signal,
       }
-    );
+    )
 
     return response.data;
   } catch (error) {
@@ -51,6 +65,25 @@ export const verificarDisponibilidade = async (
       error.response?.data?.mensagem ||
         "Erro ao verificar disponibilidade",
       { cause: error }
-    );
+    )
   }
-};
+}
+
+// Consumo de api IBGE localidades
+const URL_IBGE = 'https://servicodados.ibge.gov.br/api/v1/localidades'
+
+export async function listarMunicipios({ signal } = {}) {
+  const resposta = await fetch(`${URL_IBGE}/municipios?orderBy=nome`, { signal })
+
+  if (!resposta.ok) {
+    throw new Error('Não foi possível carregar as localidades.')
+  }
+
+  const municipios = await resposta.json()
+
+  return municipios.map((municipio) => ({
+    id: municipio.id,
+    cidade: municipio.nome,
+    estado: municipio.microrregiao?.mesorregiao?.UF?.sigla ?? ''
+  }))
+}

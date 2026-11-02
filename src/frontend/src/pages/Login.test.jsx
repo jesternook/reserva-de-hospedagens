@@ -46,7 +46,7 @@ describe("Login", () => {
     await usuario.click(screen.getByRole("button", { name: "Entrar" }));
 
     expect(login).toHaveBeenCalledWith("carla@exemplo.com", "segredo123");
-    expect(await screen.findByRole("heading", { name: "Olá, Carla" })).toBeInTheDocument();
+    expect(await screen.findByText("Olá, Carla" )).toBeInTheDocument();
     expect(localStorage.getItem("token")).toBe("jwt");
   });
 

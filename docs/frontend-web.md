@@ -34,15 +34,15 @@ Ao final desta Etapa, cada aluno será avaliado individualmente nestas 6 compet�
 | **H37b** | `T3.2` | `ATV3.1` | Estilização Global, Layout Base Responsivo e Temas (CSS) | Luanna Gyovana Rodrigues da Silva | `luannagyo` | `✔️ Entregue` | [Seção 1.1 e 1.2](#11-identidade-visual-da-interface-web) | [X] |
 | **H37b** | `T3.3` | `ATV3.1` | Desenvolvimento das Telas Chaves: telas de gestão de hospedagens do proprietário (minhas hospedagens, cadastro, edição, exclusão e bloqueio de datas) | Luanna Gyovana Rodrigues da Silva | `luannagyo` | `✔️ Entregue` | [Seção 2.1](#21-telas-implementadas) | [X] |
 | **H37b** | `T3.3` | `ATV3.1` | Desenvolvimento das Telas Chaves (Home, Cadastro, Dashboards) | [Nome do Aluno 3] | `username3` | `⌛ Não Iniciado` | [Seção 2.1](#21-telas-implementadas) | [ ] |
-| **H37b** | `T3.3` | `ATV3.1` | Desenvolvimento das Telas Chaves: telas de busca e detalhes do imóvel (e calendário de disponibilidade) | Nico Rocha da Costa | `jesternook` | `📝 Em Progresso` | [Seção 2.1](#21-telas-implementadas) | [ ] |
+| **H37b** | `T3.3` | `ATV3.1` | Desenvolvimento das Telas Chaves: telas de busca e detalhes do imóvel (e calendário de disponibilidade) | Nico Rocha da Costa | `jesternook` | `✔️ Entregue` | [Seção 2.1](#21-telas-implementadas) | [x] |
 | **H37b** | `T3.3` | `ATV3.1` | Desenvolvimento das Telas Chaves: Login, Cadastro (duas etapas), Minha conta (dados, senha, exclusão) e menu da conta | Gabriel Eger | `GabrielEger2` | `✔️ Entregue` | [Seção 2.1](#21-telas-implementadas) | [X] |
 | **H35b** | `T3.4` | `ATV3.1` | Consumo Assíncrono da API backend (Services HTTP / Axios) | Maria Eduarda Borges | `mariaesborges` | `✔️ Entregue` | [Seção 3.2](#32-servicos-de-chamada-a-api) | [X] |
-| **H35b** | `T3.4` | `ATV3.1` | Consumo Assíncrono da API backend (Services HTTP / Axios): implementação do serviço de busca e disponibilidade no front-end web | Nico Rocha da Costa | `jesternook` | `📝 Em Progresso` | [Seção 3.2](#32-servicos-de-chamada-a-api) | [ ] |
+| **H35b** | `T3.4` | `ATV3.1` | Consumo Assíncrono da API backend (Services HTTP / Axios): implementação do serviço de busca e disponibilidade no front-end web | Nico Rocha da Costa | `jesternook` | `✔️ Entregue` | [Seção 3.2](#32-servicos-de-chamada-a-api) | [x] |
 | **H35b** | `T3.4` | `ATV3.1` | Consumo Assíncrono da API backend: endpoints de conta (`GET/PUT/DELETE /usuarios/{id}`, `PUT /usuarios/{id}/senha`), interceptor de sessão expirada e normalização de erros; CORS na API | Gabriel Eger | `GabrielEger2` | `✔️ Entregue` | [Seção 3.2](#32-servicos-de-chamada-a-api) | [X] |
 | **H35b** | `T3.4` | `ATV3.1` | Consumo Assíncrono da API backend (Services HTTP / Axios): integração das operações de gestão de hospedagens e bloqueios de calendário | Luanna Gyovana Rodrigues da Silva | `luannagyo` | `✔️ Entregue` | [Seção 3.2](#32-servicos-de-chamada-a-api) | [X] |
 | **H37b** | `T3.5` | `ATV3.1` | Gerenciamento de Estado Global do Cliente (Auth, Rotas Privadas) | Gabriel Eger | `GabrielEger2` | `✔️ Entregue` | [Seção 2.2](#22-rotas-e-estado-de-autenticacao) | [X] |
 | **H37c** | `T3.6` | `ATV3.2` | Desenvolvimento de Testes Modernos (Jest / Testing Library / Cypress) | [Nome do Aluno 6] | `username6` | `⌛ Não Iniciado` | [Seção 4.1](#41-arquivos-de-testes) | [ ] |
-| **H37c** | `T3.6` | `ATV3.2` | Desenvolvimento de Testes Modernos (Jest / Testing Library / Cypress): testes de filtros e paginação da busca de hospedagens | Nico Rocha da Costa | `jesternook` | `⌛ Não Iniciado` | [Seção 4.1](#41-arquivos-de-testes) | [ ] |
+| **H37c** | `T3.6` | `ATV3.2` | Desenvolvimento de Testes Modernos (Jest / Testing Library / Cypress): testes de filtros e paginação da busca de hospedagens | Nico Rocha da Costa | `jesternook` | `✔️ Entregue` | [Seção 4.1](#41-arquivos-de-testes) | [x] |
 | **H37c** | `T3.6` | `ATV3.2` | Desenvolvimento de Testes Modernos: configuração do Vitest + Testing Library e suíte das telas de Login, Cadastro, Minha conta, sessão, guardiões de rota e cliente HTTP (57 testes) | Gabriel Eger | `GabrielEger2` | `✔️ Entregue` | [Seção 4.1](#41-arquivos-de-testes) | [X] |
 | **H37c** | `T3.6` | `ATV3.2` | Desenvolvimento de Testes Modernos: testes unitários de serviços com mocks/fallbacks resilientes (`gestaoHospedagemService`) e testes de interface de componentes (`ConfirmarExclusaoModal`) (23 testes) | Luanna Gyovana Rodrigues da Silva | `luannagyo` | `✔️ Entregue` | [Seção 4.1](#41-arquivos-de-testes) | [X] |
 | **H35c** | `T3.7` | `ATV3.1` | Configuração de Build, Otimização (Assets, Caching) e Docker | Gabriel Eger | `GabrielEger2` | `✔️ Entregue` | [Seção 5.1](#51-conteinerizacao-da-aplicacao-web) | [X] |
@@ -60,6 +60,7 @@ A aplicação **não contém regra de negócio**: toda leitura e escrita passa p
 Nesta etapa foram consolidadas as entregas de:
 1. **Autenticação e Gestão da Própria Conta (RF-101 / Gabriel Eger)**: login, cadastro em duas etapas, "Minha conta" (dados pessoais, troca de senha e exclusão) e menu da conta no cabeçalho, com gestão de sessão e testes unitários/integração.
 2. **Estilização Global e Gestão de Hospedagens do Proprietário (RF-102 / Luanna Gyovana)**: painel completo de gestão de propriedades, cadastro, edição, exclusão lógica, gerenciamento de bloqueios de calendário e tokens globais de design system.
+3. **Busca e Detalhes de Hospedagem (RF-103 / Nico Rocha)**: filtros de busca, paginação, resultados em cards responsivos, tela de detalhes com galeria de imagens e calendário de disponibilidade.
 
 Premissas de UX/UI priorizadas, alinhadas aos wireframes de [contexto.md, Seção 6.2](contexto.md#62-wireframes-web): **retorno imediato** (validação no cliente antes da requisição e mensagens da API mapeadas para o campo correspondente), **acessibilidade** (rótulos vinculados por `label/for`, erros anunciados com `role="alert"`, menu com `aria-expanded`/`role="menu"`, diálogo de confirmação com foco gerenciado e fechamento por `Esc`), **prevenção de erro** nas ações destrutivas (confirmação antes de excluir conta ou imóvel, motivo retornado exibido claramente) e **responsividade** (RNF-103) com layouts fluidos para mobile e desktop.
 
@@ -85,9 +86,8 @@ A identidade visual foi construída com um Design System em CSS nativo estrutura
 
 # 2. Desenvolvimento de Páginas e Componentes
 
-*(Esta seção atende diretamente à rubrica **H37b**)*
 
-Abaixo detalhe como as interfaces visuais foram implementadas nos diretórios de código em [src/frontend/](src/frontend/).
+Abaixo se encontra as interfaces visuais que foram implementadas nos diretórios de código em [src/frontend/](src/frontend/).
 
 ## 2.1. Telas Implementadas
 
@@ -149,6 +149,27 @@ Abaixo detalham-se as interfaces e componentes desenvolvidos, comprovando a corr
 
 5. **Confirmação de Exclusão (`ConfirmarExclusaoModal.jsx`)**:
    - Atende ao wireframe `Excluir hospedagem - Proprietário.png`. Evita remoções acidentais e executa `DELETE /api/v1/gestao-hospedagens/{id}`, aplicando o soft delete (status `EXCLUIDO`) e notificando o proprietário.
+
+### 2.1.3. Módulo de Busca e Detalhes de Hospedagem (Nico Rocha)
+
+Este módulo contempla a implementação das telas de busca de hospedagens e visualização detalhada de cada hospedagem, incluindo o calendário de disponibilidade. As telas foram desenvolvidas com base nos wireframes desenvolvidos na Etapa 1, e a integração com a API backend foi realizada utilizando os serviços HTTP correspondentes.
+
+1. **Tela de Busca de Hospedagens**:
+   - A tela de busca permite que os usuários filtrem as hospedagens disponíveis com base em critérios como localização, datas, número de hóspedes e preço. A interface consome o endpoint `GET /api/v1/hospedagens` com parâmetros de consulta para aplicar os filtros.
+   - Os resultados são exibidos em uma grade responsiva de cards, cada um mostrando a imagem principal da hospedagem, título, localização e preço por noite.
+   - O campo de localização possui autocomplete, permitindo que os usuários selecionem cidades válidas, enquanto os campos de datas utilizam um calendário interativo para seleção de check-in e check-out.
+   - A paginação é implementada para lidar com grandes volumes de resultados, e os usuários podem navegar entre as páginas de resultados sem recarregar a página inteira, mantendo a experiência de SPA.
+
+   ![tela de busca](img/telas-frontweb/tela-busca.jpeg)
+
+2. **Tela de Detalhes da Hospedagem**:
+   - Ao clicar em uma hospedagem na tela de busca, os usuários são redirecionados para a tela de detalhes da hospedagem, que consome o endpoint `GET /api/v1/hospedagens/{id}` para obter informações detalhadas.
+   - A tela exibe uma galeria de imagens, descrição completa, informações sobre capacidade, local e preço.
+   - O calendário de disponibilidade é integrado à API para mostrar as datas disponíveis e bloqueadas, permitindo que os usuários selecionem datas válidas para reserva.
+   - Um botão de ação permite que os usuários iniciem o processo de reserva (módulo de reserva pendente para o funcionamento completo).
+   ![tela hospedagem](img/telas-frontweb/tela-hospedagem-detalhes.jpeg)
+
+
 
 ## 2.2. Rotas e Estado de Autenticação
 
@@ -225,6 +246,15 @@ api.interceptors.response.use(
 );
 ```
 
+**Serviço de Busca de Hospedagens**, implementado em [hospedagemService.js](../src/frontend/src/services/hospedagemService.js):
+
+- **`listarHospedagens(filtros)`**: `GET /api/v1/hospedagens` com query string de filtros (cidade, checkIn, checkOut, capacidadeHospedes, precoMinimo, precoMaximo, pagina, tamanhoPagina). Retorna `{ hospedagens: [] }`.
+- **`buscarHospedagemPublica(id)`**: `GET /api/v1/hospedagens/{id}` para exibir detalhes de hospedagem sem autenticação (para links públicos).
+- **`**verificarDisponibilidade(id, periodo)`**: `GET /api/v1/hospedagens/{id}/disponibilidade` para exibir os dias bloqueados no calendário, e trazer hospedagens disponíveis na busca.
+- **`listarMunicipios()`**: `GET https://servicodados.ibge.gov.br/api/v1/localidades` para popular o autocomplete de cidades na tela de busca.
+
+
+
 ---
 
 # 4. Estratégia e Relatório de Testes Web
@@ -260,6 +290,8 @@ Os testes ficam ao lado do código (`*.test.js` / `*.test.jsx`); a configuraçã
 | **Tela de Login** | `pages/Login.test.jsx` | Integração de página | Validação sem chamar a API; e-mail mal formado; login com sucesso inicia sessão e vai à home; retorno à rota privada de origem; mensagem de `CREDENCIAIS_INVALIDAS`; botão desabilitado durante o envio; ausência de aviso sem estado de navegação (7) | ✔️ Passou |
 | **Tela de Cadastro** | `pages/Cadastro.test.jsx` | Integração de página | Perfil obrigatório; avanço e retorno entre etapas mantendo a escolha; validação dos dados; cadastro + login automático + home; `EMAIL_JA_CADASTRADO` no campo; `DADOS_INVALIDOS` distribuído nos campos; falha do login automático leva ao login com aviso (7) | ✔️ Passou |
 | **Tela Minha conta** | `pages/Conta/Conta.test.jsx` | Integração de página | Carrega o usuário pela API; erro de carregamento com "Tentar novamente"; salvar só com alteração e reflexo do nome no cabeçalho/sessão; `EMAIL_JA_CADASTRADO`; validação da troca de senha; troca com sucesso limpa o formulário; `SENHA_ATUAL_INCORRETA`; confirmação de exclusão cancelável; exclusão encerra sessão e leva ao login com aviso; `409` de reservas ativas mantém a conta e mostra o motivo (10) | ✔️ Passou |
+| **Tela Home** | `pages/Home.test.jsx` | Integração de página | Confirma o envio correto de busca (com os filtros) para o hook `useBuscaHospedagens`; avança para as páginas seguintes ao clicar em "Próxima" e reseta automaticamente a navegação para a página 1 sempre que novos filtros são aplicados; verifica os estados da interface, para carregando (exibe indicador visual), erro (exibe mensagem) e vazio (exibe mensagem de feedback); renderiza o link da tela de detalhes com o ID da hospedagem, propaga os parâmetros de busca(`checkIn`, `checkOut`, `capacidadeHospedes`) via URL params no link do card (8)  | ✔️ Passou |
+| **Calendário de Disponibilidade** | `components/hospedagem/CalendarioDisponibilidade.test.jsx` | Componente | Verifica se datas fora dos períodos bloqueados permanecem ativas para seleção; confirma a exibição de mensagem de erro na interface quando a consulta de dilponibilidade falha (2) | ✔️ Passou |
 
 ---
 

@@ -16,6 +16,19 @@ namespace ReservaHospedagens.Api.Modules.Hospedagens.Services
 			_reservaProvider = reservaProvider;
 		}
 
+		private static DateTime HojeNoFusoDoNegocio()
+		{
+			var idFuso = OperatingSystem.IsWindows()
+				? "E. South America Standard Time"
+				: "America/Sao_Paulo";
+
+			var fuso = TimeZoneInfo.FindSystemTimeZoneById(idFuso);
+
+			return TimeZoneInfo
+				.ConvertTimeFromUtc(DateTime.UtcNow, fuso)
+				.Date;
+		}
+
 		//metodo de uso interno para verificar se existe conflito de datas antes da criação/alteracao de bloqueios e reservas
 		public async Task<bool> ExisteConflitosAsync(int hospedagemId, DateTime inicio, DateTime fim)
 		{
@@ -45,7 +58,7 @@ namespace ReservaHospedagens.Api.Modules.Hospedagens.Services
 			if (!hospedagemExiste)
 				return null;
 
-			var hoje = DateTime.UtcNow.Date;
+			var hoje = HojeNoFusoDoNegocio();
 			var limite = hoje.AddMonths(6);
 
 			var inicio = request.Inicio?.Date ?? hoje;

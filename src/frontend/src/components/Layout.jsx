@@ -1,7 +1,14 @@
 import { NavLink, Link, Outlet } from 'react-router-dom'
+import { useAuth } from '../auth/useAuth'
 import MenuConta from './MenuConta'
 
 export default function Layout() {
+  const { autenticado, usuario } = useAuth()
+  const podeGerenciarHospedagens =
+    autenticado && usuario?.perfil === 'PROPRIETARIO'
+  const podeRealizarReservas = autenticado && usuario?.perfil === 'HOSPEDE'
+
+
   return (
     <div className="app">
       <header className="app-header">
@@ -12,12 +19,23 @@ export default function Layout() {
           <NavLink to="/" end className={({ isActive }) => (isActive ? 'active' : '')}>
             Início
           </NavLink>
-          <NavLink
-            to="/gestao-hospedagens"
-            className={({ isActive }) => (isActive ? 'active' : '')}
-          >
-            Minhas Hospedagens
-          </NavLink>
+          {podeGerenciarHospedagens && (
+            <NavLink
+              to="/gestao-hospedagens"
+              className={({ isActive }) => (isActive ? 'active' : '')}
+            >
+              Minhas Hospedagens
+            </NavLink>
+          )}
+
+          {podeRealizarReservas && (
+            <NavLink
+              to="/reservas"
+              className={({ isActive }) => (isActive ? 'active' : '')}
+            >
+              Minhas Reservas
+            </NavLink>
+          )}
         </nav>
         <MenuConta />
       </header>

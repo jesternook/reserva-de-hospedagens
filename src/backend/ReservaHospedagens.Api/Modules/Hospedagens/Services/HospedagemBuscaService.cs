@@ -14,20 +14,40 @@ namespace ReservaHospedagens.Api.Modules.Hospedagens.Services
 			_repository = repository;
 		}
 
+		private static DateTime HojeNoFusoDoNegocio()
+		{
+			var idFuso = OperatingSystem.IsWindows()
+				? "E. South America Standard Time"
+				: "America/Sao_Paulo";
+
+			var fuso = TimeZoneInfo.FindSystemTimeZoneById(idFuso);
+
+			return TimeZoneInfo
+				.ConvertTimeFromUtc(DateTime.UtcNow, fuso)
+				.Date;
+		}
 
 		//chamada de metodos do repository e montagem de resposta com dto
 
 		//busca de hospedagens (listagem) 
 		public async Task<(List<HospedagemBuscaResponse> Hospedagens, int TotalRegistros)> BuscaAsync(FiltroBuscaRequest filtro)
 		{
-			var hoje = DateTime.UtcNow.Date;
+			var hoje = HojeNoFusoDoNegocio();
+			var limiteBusca = hoje.AddMonths(12);
+
 
 			//verificar validade da data de checkin e checkout do filtro
 
-			if (filtro.CheckIn.HasValue && !filtro.CheckOut.HasValue)
+			if (!filtro.CheckIn.HasValue && !filtro.CheckOut.HasValue)
+			{
+				// Sem período informado, a busca considera hospedagem para hoje.
+				filtro.CheckIn = hoje;
+				filtro.CheckOut = hoje.AddDays(1);
+			}
+			else if (filtro.CheckIn.HasValue && !filtro.CheckOut.HasValue)
 			{
 				filtro.CheckOut = filtro.CheckIn.Value.Date.AddDays(1);
-			} 
+			}
 			else if (!filtro.CheckIn.HasValue && filtro.CheckOut.HasValue)
 			{
 				filtro.CheckIn = hoje;
@@ -35,7 +55,7 @@ namespace ReservaHospedagens.Api.Modules.Hospedagens.Services
 
 			if (filtro.CheckIn.HasValue && filtro.CheckOut.HasValue)
 			{
-				if (filtro.CheckIn.Value.Date < hoje)
+				if (filtro.CheckIn.Value.Date < hoje.Date)
 				{
 					throw new ApiException(
 						StatusCodes.Status400BadRequest,
@@ -50,6 +70,15 @@ namespace ReservaHospedagens.Api.Modules.Hospedagens.Services
 						StatusCodes.Status400BadRequest,
 						"REGRA_DE_NEGOCIO",
 						"Data de check-out inválida."
+						);
+				}
+
+				if (filtro.CheckIn.Value.Date > limiteBusca || filtro.CheckOut.Value.Date > limiteBusca)
+				{
+					throw new ApiException(
+						StatusCodes.Status400BadRequest,
+						"REGRA_DE_NEGOCIO",
+						"Data de check-in/check-ou fora do limite."
 						);
 				}
 			}
