@@ -1,23 +1,29 @@
 :root {
-  --cor-primaria: #2d3448;
-  --cor-primaria-escura: #1f2535;
-  --cor-primaria-clara: #737b95;
-  --cor-texto: #1f2937;
-  --cor-texto-suave: #5b6478;
-  --cor-borda: #c5cbd9;
-  --cor-superficie: #ffffff;
-  --cor-fundo: #edf0f7;
-  --cor-fundo-suave: #f6f7fb;
-  --cor-perigo: #b42318;
-  --cor-perigo-fundo: #fdecea;
-  --cor-sucesso: #067647;
-  --cor-sucesso-fundo: #e7f6ee;
-  --cor-info: #1d4ed8;
-  --cor-info-fundo: #e8efff;
-  --cor-foco: #4f6ef7;
-  --raio: 6px;
-  --sombra: 0 1px 3px rgba(31, 37, 53, 0.08), 0 8px 24px rgba(31, 37, 53, 0.06);
+  --cor-primaria: var(--color-primary);
+  --cor-primaria-clara: var(--color-primary-hover);
+  --cor-primaria-escura: #172554;
+  --cor-secundaria: var(--color-secondary);
+  --cor-secundaria-clara: #5eead4;
+  --cor-secundaria-escura: var(--color-secondary-hover);
+  --cor-texto: var(--color-text-main);
+  --cor-texto-suave: var(--color-text-muted);
+  --cor-texto-inverso: var(--color-text-inverse);
+  --cor-borda: var(--color-border);
+  --cor-superficie: var(--color-surface);
+  --cor-fundo: var(--color-bg-app);
+  --cor-fundo-suave: var(--color-surface-hover);
+  --cor-perigo: var(--color-danger);
+  --cor-perigo-fundo: var(--color-danger-bg);
+  --cor-sucesso: var(--color-success);
+  --cor-sucesso-fundo: var(--color-success-bg);
+  --cor-info: var(--color-info);
+  --cor-info-fundo: var(--color-info-bg);
+  --cor-foco: var(--color-border-focus);
+  --raio: var(--radius-md);
+  --sombra: var(--shadow-md);
 }
+
+
 
 :focus-visible {
   outline: 3px solid var(--cor-foco);
@@ -45,6 +51,7 @@
   display: flex;
   gap: 0.5rem;
 }
+
 .menu {
   position: relative;
   display: flex;
@@ -62,6 +69,7 @@
   width: 44px;
   height: 44px;
   padding: 0;
+  color: var(--cor-texto-inverso);
   background: var(--cor-primaria);
   border: 0;
   border-radius: var(--raio);
@@ -82,7 +90,7 @@
   display: block;
   width: 18px;
   height: 2px;
-  background: #fff;
+  background: var(--cor-texto-inverso);
   border-radius: 1px;
 }
 
@@ -144,7 +152,7 @@
 }
 
 .botao--primario {
-  color: #fff;
+  color: var(--cor-texto-inverso);
   background: var(--cor-primaria);
 }
 
@@ -163,7 +171,7 @@
 }
 
 .botao--perigo {
-  color: #fff;
+  color: var(--cor-texto-inverso);
   background: var(--cor-perigo);
 }
 
@@ -321,7 +329,7 @@
   display: inline-block;
   padding: 0.5rem 1rem;
   font-size: 1.35rem;
-  color: #fff;
+  color: var(--cor-texto-inverso);
   background: var(--cor-primaria-clara);
   border-radius: var(--raio);
 }
@@ -338,7 +346,8 @@
 }
 
 .home__destaque {
-  max-width: 640px;
+  max-width: min(1200px, calc(100% - 32px));
+  max-width: none;
   margin: 2rem 0 3rem;
 }
 
@@ -349,44 +358,6 @@
 .home__destaque p {
   font-size: 1.1rem;
   color: var(--cor-texto-suave);
-}
-
-.home__acoes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
-
-.painel {
-  padding: 1.5rem;
-  background: var(--cor-superficie);
-  border-radius: var(--raio);
-  box-shadow: var(--sombra);
-}
-
-.cartoes {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 1rem;
-}
-
-.cartao {
-  display: block;
-  padding: 1.25rem;
-  color: inherit;
-  text-decoration: none;
-  background: var(--cor-fundo-suave);
-  border: 1px solid var(--cor-borda);
-  border-radius: var(--raio);
-}
-
-.cartao p {
-  margin: 0;
-  color: var(--cor-texto-suave);
-}
-
-a.cartao:hover {
-  border-color: var(--cor-primaria);
 }
 
 .cartao--inativo {
@@ -466,6 +437,486 @@ a.cartao:hover {
   flex-wrap: wrap;
   gap: 0.75rem;
   justify-content: flex-end;
+}
+
+/* Componentes de busca e hospedagens */
+.pagina-home,
+.pagina-detalhes {
+  width: min(1200px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+.filtros-card {
+  width: min(100%, 1000px);
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-top: 5%;
+}
+
+.filtros-card>.form-row:first-child {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  width: 100%;
+}
+
+.filtros-card>.form-row:first-child .form-group {
+  flex: 1 1 220px;
+  min-width: 0;
+  margin-bottom: 0;
+}
+
+.filtros-card .form-label {
+  padding: 0;
+}
+
+.filtros-card .form-control {
+  min-height: 46px;
+}
+
+.filtros-principais {
+  width: 100%;
+}
+
+.lista-sugestoes {
+  position: absolute;
+  z-index: 10;
+  top: 100%;
+  right: 0;
+  left: 0;
+  padding: 0;
+  margin: 4px 0 0;
+  overflow: hidden;
+  list-style: none;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+}
+
+.campo-localizacao {
+  position: relative;
+}
+
+.lista-sugestoes button {
+  width: 100%;
+  padding: 12px;
+  color: var(--cor-texto);
+  text-align: left;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.lista-sugestoes button:hover,
+.lista-sugestoes button:focus-visible {
+  background: var(--cor-fundo-suave);
+}
+
+.botao-buscar {
+  flex: 0 0 52px;
+  align-items: center;
+  justify-content: center;
+  align-self: end;
+  justify-self: center;
+  width: 52px;
+  min-height: 46px;
+  padding: 0;
+  line-height: 1;
+}
+
+.filtros-toggle {
+  align-self: flex-start;
+  width: max-content;
+}
+
+.botao-buscar svg {
+  display: block;
+}
+
+.campo-preco {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.preco-valores {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 75%;
+}
+
+.preco-valores label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  color: var(--cor-texto-suave);
+  font-size: 0.85rem;
+}
+
+.preco-valores input {
+  width: 100%;
+  min-height: 40px;
+  padding: 0.5rem 0.75rem;
+  color: var(--cor-texto);
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+}
+
+.calendario-hospedagem.react-datepicker {
+  display: flex;
+  flex-wrap: nowrap;
+  width: auto;
+  color: var(--cor-texto);
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+}
+
+.calendario-hospedagem .react-datepicker__month-container {
+  float: none;
+}
+
+.calendario-hospedagem .react-datepicker__month-container+.react-datepicker__month-container {
+  margin-left: 0.75rem;
+}
+
+.calendario-hospedagem .react-datepicker__header {
+  padding-top: 0.75rem;
+  background: var(--cor-superficie);
+  border-bottom: 0;
+}
+
+.calendario-hospedagem .react-datepicker__day-name {
+  color: var(--cor-texto-suave);
+}
+
+.calendario-hospedagem .react-datepicker__navigation-icon::before {
+  border-color: var(--cor-texto-suave);
+}
+
+.calendario-hospedagem .react-datepicker__day {
+  color: var(--cor-texto-suave);
+
+}
+
+.calendario-hospedagem .react-datepicker__day--selected,
+.calendario-hospedagem .react-datepicker__day--keyboard-selected {
+  color: var(--cor-texto-inverso);
+  background: var(--cor-primaria-clara);
+}
+
+.calendario-hospedagem .react-datepicker__day--in-range,
+.calendario-hospedagem .react-datepicker__day--selecting-range {
+  color: var(--cor-texto-inverso);
+  background: var(--cor-primaria-clara);
+}
+
+.calendario-hospedagem .react-datepicker__day--range-start,
+.calendario-hospedagem .react-datepicker__day--range-end {
+  color: var(--cor-texto-inverso);
+  background: var(--cor-primaria-escura);
+}
+
+.calendario-hospedagem .react-datepicker__day--disabled {
+  color: var(--cor-secundaria-clara);
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.card-hospedagem-imagem {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+}
+
+.card-hospedagem {
+  overflow: hidden;
+}
+
+.card-hospedagem-conteudo {
+  padding: 1.6rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-hospedagem-conteudo p {
+  margin: 0;
+}
+
+.card-hospedagem-conteudo strong {
+  font-size: 1.1rem;
+}
+
+.card-hospedagem-conteudo strong span {
+  font-size: 0.85rem;
+  font-weight: normal;
+}
+
+.card-hospedagem-conteudo h2 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-text-main);
+  line-height: 1.35;
+  margin-bottom: 0.35rem;
+}
+
+.card-hospedagem-local {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  margin-bottom: 0.75rem;
+}
+
+.card-hospedagem-info {
+  margin-top: auto;
+  padding: 1rem 0.5rem 0.5rem 0.5rem;
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-hospedagem-preco-tag {
+  display: flex;
+  align-items: baseline;
+  gap: 0.25rem;
+}
+
+.card-hospedagem-preco {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  color: var(--color-text-main);
+  font-variant-numeric: tabular-nums;
+}
+
+.card-hospedagem-periodo {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.card-hospedagem-hospedes {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  font-weight: 500;
+  background-color: #f1f5f9;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-full);
+}
+
+.paginacao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 32px 0;
+}
+
+.paginacao button {
+  padding: 8px 14px;
+  color: var(--cor-primaria);
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  cursor: pointer;
+}
+
+.paginacao button:hover:not(:disabled) {
+  background: var(--cor-fundo-suave);
+  border-color: var(--cor-primaria-clara);
+}
+
+.paginacao button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.estado-lista,
+.estado-pagina {
+  padding: 32px 0;
+  color: var(--cor-texto-suave);
+  text-align: center;
+}
+
+.pagina-detalhes {
+  padding: 32px 0;
+}
+
+.pagina-detalhes>.galeria-hospedagem {
+  margin-top: var(--space-6);
+}
+
+.detalhes-grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(300px, 0.8fr);
+  align-items: start;
+  gap: var(--space-6);
+  margin-top: var(--space-6);
+}
+
+.informacoes-hospedagem {
+  min-width: 0;
+}
+
+.reserva-card {
+  position: sticky;
+  top: calc(56px + var(--space-4));
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.reserva-card .disponibilidade {
+  padding: 0;
+}
+
+.reserva-card .disponibilidade>.input-periodo,
+.reserva-card .disponibilidade .react-datepicker-wrapper {
+  width: 100%;
+}
+
+.reserva-card .disponibilidade .react-datepicker-wrapper input {
+  width: 100%;
+}
+
+.preco-reserva {
+  color: #1e3a8a;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.preco-reserva .form-label {
+  padding: 0;
+}
+
+.preco-reserva strong {
+  color: var(--cor-texto);
+  font-size: var(--font-size-xl);
+}
+
+.preco-hospedagem {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-1);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--cor-borda);
+}
+
+.preco-hospedagem strong {
+  color: var(--cor-texto);
+  font-size: var(--font-size-xl);
+}
+
+.disponibilidade-ok {
+  color: var(--cor-sucesso);
+}
+
+.galeria-hospedagem {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.galeria-imagem-principal {
+  width: 100%;
+  max-height: 520px;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.galeria-miniaturas {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+}
+
+.galeria-miniaturas button {
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+}
+
+.galeria-miniaturas img {
+  width: 88px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.informacoes-hospedagem,
+.disponibilidade {
+  padding: 24px;
+}
+
+.disponibilidade-datas {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.detalhes-local {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-lg);
+  font-weight: 500;
+}
+
+.detalhes-capacidade {
+  margin-bottom: 5%;
+  color: var(--color-text-main);
+  font-size: var(--font-size-md);
+}
+
+.detalhes-capacidade strong {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+
+@media (max-width: 600px) {
+  .filtros-card>.form-row:first-child .form-group {
+    flex-basis: 100%;
+  }
+
+  .filtros-card>.form-row:first-child .botao-buscar {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
+  .filtros-toggle {
+    align-self: stretch;
+    width: 100%;
+  }
+
+  .disponibilidade-datas {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 800px) {
+  .detalhes-grade {
+    grid-template-columns: 1fr;
+  }
+
+  .reserva-card {
+    position: static;
+  }
 }
 
 @media (max-width: 640px) {

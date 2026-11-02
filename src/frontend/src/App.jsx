@@ -8,6 +8,7 @@ import Home from './pages/Home.jsx'
 import Login from './pages/Login.jsx'
 import GestaoHospedagens from './pages/GestaoHospedagens.jsx'
 import NotFound from './pages/NotFound.jsx'
+import HospedagemDetalhes from './pages/Hospedagem/HospedagemDetalhes.jsx'
 
 function App() {
   return (
@@ -16,6 +17,10 @@ function App() {
         <Route element={<Layout />}>
           <Route index element={<Home />} />
           <Route element={<SomenteVisitante />}>
+          <Route
+            path="/hospedagens/:id"
+            element={<HospedagemDetalhes />}
+        />
             <Route path="login" element={<Login />} />
             <Route path="cadastro" element={<Cadastro />} />
           </Route>
