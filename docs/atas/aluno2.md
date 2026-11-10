@@ -10,7 +10,7 @@
 
 | Etapa | % Participação | Commits |
 | :---: | :---: | :---: |
-| Etapa 3 | `95%` | `Em andamento` |
+| Etapa 3 | `90%` | `2` |
 | Etapa 2 | `95%` | `15` |
 | Etapa 1 | `87%` | `5` |
 
@@ -18,26 +18,20 @@
 
 ## 🔍 Avaliação por Etapa
 
-### 🏗️ ETAPA 3 - Interface Web Responsiva (Front-end Web)
-*   **Participação**: `95%` — Commits: `Em andamento`
-*   **Funcionalidades em que atuou**:
-    - F5 — Painel de Gestão de Hospedagens e Bloqueios pelo Proprietário: implementação completa da página principal e componentes modais em React 19.
-    - Design System e Estilização: estruturação das variáveis semânticas CSS em `src/frontend/src/index.css` e layout responsivo.
-    - Integração de Serviços HTTP: implementação da camada Axios em `src/frontend/src/services/gestaoHospedagemService.js`.
+### 🏗️ ETAPA 3 - Etapa 3: Interface Web Responsiva
+*   **Participação**: `90%` — Commits: `2`
+*   **Funcionalidades em que atuou** (do total de 6 do front-end web):
+    - F2 — Gestão de hospedagens do proprietário: cadastro, edição, exclusão lógica e listagem (RF-102): implementou — `345983f`
+    - F4 — Bloqueio de datas na agenda (parte de RF-105): implementou modal de bloqueio — `345983f` (contribuição parcial)
+    - F6 — Serviço HTTP de gestão de hospedagens e design system CSS: implementou — `345983f`
 *   **Atividades Entregues**:
-    - Estilização Global e Layout Base Responsivo (H37b, T3.2): variáveis CSS de cores, tipografia, elevação, badges e grid de cartões documentados na Seção 1 de `docs/frontend-web.md`.
-    - Desenvolvimento das Telas Chaves da Gestão do Proprietário (H37b, T3.3):
-      - Página principal: `src/frontend/src/pages/GestaoHospedagens.jsx` com abas, cards de acomodações e filtros de status.
-      - Modal de cadastro e edição: `src/frontend/src/components/HospedagemFormModal.jsx`.
-      - Modal de detalhes completos: `src/frontend/src/components/DetalhesHospedagemModal.jsx`.
-      - Modal de bloqueio de datas na agenda: `src/frontend/src/components/GerenciarBloqueioModal.jsx`.
-      - Modal de confirmação de exclusão lógica (*soft delete*): `src/frontend/src/components/ConfirmarExclusaoModal.jsx`.
-    - Consumo Assíncrono da API Backend (H35b, T3.4): serviço `src/frontend/src/services/gestaoHospedagemService.js` integrado com os 6 endpoints de `/api/v1/gestao-hospedagens` com tratamento de falhas e fallback mock.
-    - Documentação de evidências e matriz de rastreabilidade (H37a): Seções 1, 2.1 e 3.2 de `docs/frontend-web.md`.
-    - Desenvolvimento de Testes Automatizados no Front-end (H37c, T3.6): 23 novos testes implementados no Vitest + Testing Library, cobrindo testes unitários de serviços remotos com mocks e fallbacks resilientes (src/frontend/src/services/gestaoHospedagemService.test.js — 16 testes) e testes de componentes com asserção de acessibilidade e eventos de usuário (src/frontend/src/components/ConfirmarExclusaoModal.test.jsx — 7 testes). A suíte global da aplicação avançou para 80 testes 100% aprovados.
+    - Página `GestaoHospedagens.jsx` e modais de formulário, detalhes, bloqueio e exclusão (H37b, T3.2/T3.3) — `345983f`: ~860 linhas na página principal, estilização global e ícones.
+    - Serviço `gestaoHospedagemService.js` com os endpoints de gestão e bloqueios (H35b, T3.4) — `345983f`.
+    - Testes de serviço e de `ConfirmarExclusaoModal` (H37c, T3.6) — `11cd89b`: ~400 linhas de testes.
 *   **Atividades Pendentes/Incompletas**:
-    - Nenhuma pendência técnica nas tarefas de código sob sua responsabilidade (build Vite e ESLint 100% aprovados).
-*   **Parecer de Evolução**: Implementação completa e robusta do módulo de front-end web do proprietário, com fidelidade aos wireframes da Etapa 1, tratamento rigoroso de contratos da API e conformidade com as regras do ESLint/React 19.
+    - Entrega concentrada em um único dia (01/11), sem presença anterior na etapa.
+    - Cancelamento de reservas pelo proprietário (restante de RF-105) não implementado na interface.
+*   **Parecer do Professor**: Implementou por completo o RF-102 com código, estilização e testes de qualidade. Participação alta, porém concentrada em um único dia.
 
 ### 🏗️ ETAPA 2 - Etapa 2: APIs, Web Services e Persistência de Dados Distribuída
 *   **Participação**: `95%` — Commits: `15`

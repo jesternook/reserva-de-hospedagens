@@ -10,12 +10,29 @@
 
 | Etapa | % Participação | Commits |
 | :---: | :---: | :---: |
+| Etapa 3 | `90%` | `3` |
 | Etapa 2 | `95%` | `10` |
 | Etapa 1 | `83%` | `5` |
 
 ---
 
 ## 🔍 Avaliação por Etapa
+
+### 🏗️ ETAPA 3 - Etapa 3: Interface Web Responsiva
+*   **Participação**: `90%` — Commits: `3`
+*   **Funcionalidades em que atuou** (do total de 6 do front-end web):
+    - F3 — Busca e detalhes de hospedagem: filtros, paginação, cards, galeria e página de detalhes (RF-103 na versão web): implementou — `af4bfa2`
+    - F4 — Calendário de disponibilidade (parte de RF-105): implementou — `af4bfa2` (contribuição parcial)
+    - F6 — Serviço de busca/disponibilidade e hooks de dados: implementou — `af4bfa2`
+*   **Atividades Entregues**:
+    - Componentes de busca, `HospedagemDetalhes`, galeria e `CalendarioDisponibilidade` (H37b, T3.3) — `af4bfa2`: hooks `useBuscaHospedagens`, `useDisponibilidade`, `useHospedagem`, validação de filtros e Home.
+    - Serviço de busca e disponibilidade no front-end (H35b, T3.4) — `af4bfa2`.
+    - Testes de filtros, paginação e calendário (H37c, T3.6) — `af4bfa2`: `Home.test.jsx` (228 linhas) e teste do calendário.
+    - Atualização do quadro e seções da etapa em `docs/frontend-web.md` (H37a) — `6a3b8cb`, `af4bfa2`.
+*   **Atividades Pendentes/Incompletas**:
+    - Entrega de código em um único commit grande (02/11), com presença anterior apenas no quadro (13/10).
+    - Fluxo de reserva a partir da tela de detalhes (RF-104) não implementado.
+*   **Parecer do Professor**: Implementou o RF-103 no web com código, hooks e testes consistentes, integrando-se bem ao backend que você mesmo criou na Etapa 2. Participação alta, com código concentrado na última semana.
 
 ### 🏗️ ETAPA 2 - Etapa 2: APIs, Web Services e Persistência de Dados Distribuída
 *   **Participação**: `95%` — Commits: `10`

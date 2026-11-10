@@ -10,12 +10,26 @@
 
 | Etapa | % Participação | Commits |
 | :---: | :---: | :---: |
+| Etapa 3 | `72%` | `7` |
 | Etapa 2 | `51%` | `7` |
 | Etapa 1 | `78%` | `7` |
 
 ---
 
 ## 🔍 Avaliação por Etapa
+
+### 🏗️ ETAPA 3 - Etapa 3: Interface Web Responsiva
+*   **Participação**: `72%` — Commits: `7`
+*   **Funcionalidades em que atuou** (do total de 6 do front-end web):
+    - F6 — Camada de serviços HTTP (Axios) para auth, usuários, hospedagens, gestão e reservas: implementou — `33c7826`, `1ac1187`
+    - F5 — Reserva pelo hóspede (RF-104): apenas `reservaService.js` (45 linhas), sem tela que o consuma — `33c7826` (contribuição parcial)
+*   **Atividades Entregues**:
+    - Consumo assíncrono da API com Axios (H35b, T3.4) — `33c7826` (+228 linhas): serviços por módulo e interceptor básico, depois estendidos por Gabriel e Luanna.
+    - Setup inicial React/Vite (H37b, T3.1) — `29d7fa0`: majoritariamente scaffolding automático e substituído pelo boilerplate de `48a0113`; não conta como autoria de telas.
+*   **Atividades Pendentes/Incompletas**:
+    - Nenhuma tela ou componente de sua autoria; `reservaService.js` não é usado por nenhuma tela.
+    - Edições sucessivas no quadro de `frontend-web.md` (`ad9aba2`, `5e89450`, `5863ac8`, `7c9f7f1`) são ajustes de uma linha.
+*   **Parecer do Professor**: Entregou a camada de serviços HTTP, útil e coerente com os contratos, mas sem telas. Presença distribuída entre 05/10 e 01/11; avance para a interface de reserva (RF-104).
 
 ### 🏗️ ETAPA 2 - Etapa 2: APIs, Web Services e Persistência de Dados Distribuída
 *   **Participação**: `51%` — Commits: `7`

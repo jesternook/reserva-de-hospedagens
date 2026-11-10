@@ -1,101 +1,80 @@
-# 📊 Painel de Avaliação e Feedback Contínuo: Etapa 3 (Front-end Web)
+# 📊 Feedback da Etapa 3: Interface Web Responsiva
 
-Este documento serve como painel de monitoramento do progresso individual e coletivo da equipe referente às competências e rubricas da **Etapa 3: Interface Web Responsiva**.
-
----
-
-## 📅 Histórico de Avaliações
-- **Última Execução**: *Aguardando primeira verificação e consolidação do painel de notas*
-- **Avaliador**: Coordenação Acadêmica / Mecanismos de Feedback
-- **Submissão Atual**: `Versão de Inicialização de Planejamento (Template)`
+- **Última Avaliação**: `2026-11-10`
 
 ---
 
-## 📊 PAINEL GERAL DE PARTICIPAÇÃO E RUBRICAS (ETAPA 3)
+## 🌟 Pontos Fortes da Equipe
+- Front-end React/Vite funcional em `src/frontend/`, cobrindo autenticação/conta (RF-101), gestão de hospedagens (RF-102) e busca/detalhes (RF-103), integrado à API da Etapa 2.
+- Boa suíte de testes automatizados (Vitest + Testing Library) em telas, serviços e componentes, além de Docker/Nginx e CI documentados.
+- `docs/frontend-web.md` preenchido e coerente com as telas implementadas, com screenshots.
 
-Análise estruturada de entregas do frontend web (código em [src/](src/) ou equivalente web-app), do progresso do Portal de Acompanhamento e autoria de componentes/documentação:
-
-| Estudante Avaliado | Nota Contribuição Real | H35b (Arq Distr Cod) | H35c (Arq Distr Ops) | H37b (Web Dev) | H37c (Web Ops Teste) | Status Global da Etapa |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Aluno 1** | `0%` | `0%` | `0%` | `0%` | `0%` | ❌ Pendente |
-| **Aluno 2** | `0%` | `0%` | `0%` | `0%` | `0%` | ❌ Pendente |
-| **Aluno 3** | `0%` | `0%` | `0%` | `0%` | `0%` | ❌ Pendente |
-| **Aluno 4** | `0%` | `0%` | `0%` | `0%` | `0%` | ❌ Pendente |
-| **Aluno 5** | `0%` | `0%` | `0%` | `0%` | `0%` | ❌ Pendente |
-| **Aluno 6** | `0%` | `0%` | `0%` | `0%` | `0%` | ❌ Pendente |
-
-*Legenda de Status*: `❌ Pendente (<50%)` | `⚠️ Atenção (51% a 89%)` | `✔️ Concluído (>=90%)`
+## ⚠️ Oportunidades de Melhoria
+- Fluxo de reserva pelo hóspede (RF-104) e cancelamento de reservas (restante de RF-105) não têm tela; `reservaService.js` não é consumido por nenhuma página.
+- Participação desequilibrada: dois integrantes sem nenhuma contribuição de front-end (Aluno 3 e Aluno 5) e linhas do quadro ainda com placeholders (T3.3, T3.6, T3.8).
+- Entregas concentradas em commits grandes nas duas últimas semanas (28/10, 01/11 e 02/11); distribuir o trabalho e usar commits menores.
 
 ---
 
-## 🔍 MAPEAMENTO DETALHADO POR ESTUDANTE (ENTREGUE vs. LACUNAS)
+## 👥 Quadro de Participação da Equipe
 
-O quadro abaixo mapeia o que foi constatado de entrega técnica no repositório de frontend web e as respectivas tarefas/atividades em andamento:
+| Aluno | Nome | GitHub | Commits | Funcionalidades | % Participação |
+| :---: | :--- | :--- | :---: | :--- | :---: |
+| 1 | Gabriel Eger | `GabrielEger2` | 6 | F1 Autenticação/Conta, F6 Base do cliente | `95%` |
+| 2 | Luanna Gyovana Rodrigues da Silva | `luannagyo` | 2 | F2 Gestão de hospedagens, F4 Bloqueio (parcial), F6 | `90%` |
+| 3 | Matheus Fernandes da Silva Otoni | `mfotoni` | 0 | Nenhuma | `0%` |
+| 4 | Maria Eduarda Borges | `mariaesborges` | 7 | F6 Serviços HTTP, F5 (apenas serviço) | `72%` |
+| 5 | Não informado (placeholder) | — | 0 | Nenhuma | `0%` |
+| 6 | Nico Rocha da Costa | `jesternook` | 3 | F3 Busca/Detalhes, F4 Calendário (parcial), F6 | `90%` |
 
-### 👤 Aluno 1: [Nome do Aluno 1]
-- **Tarefas de Código / Frontend Associadas**: `T3.1` (Configuração do boiler plate de interface) e `T3.7` (Docker/Build Otimizado)
-- **✔️ O que foi entregue (Sinal de Contribuição Real)**:
-  - *Evidência*: Nenhuma alteração substantiva encontrada no código web.
-- **❌ Lacunas Identificadas (O que falta fazer)**:
-  - Inicializar o projeto frontend web com a estrutura de componentes em [src/frontend/](src/frontend/).
-  - Configurar Dockerfile de produção servido por Nginx e estratégias de build.
-  - Atualizar o status físico das tarefas no Portal de Acompanhamento [docs/atas/aluno1.md](docs/atas/aluno1.md).
-
----
-
-### 👤 Aluno 2: [Nome do Aluno 2]
-- **Tarefas de Código / Frontend Associadas**: `T3.2` (Estilização Global, Temas e CSS)
-- **✔️ O que foi entregue (Sinal de Contribuição Real)**:
-  - *Evidência*: Nenhuma alteração substantiva encontrada no código web.
-- **❌ Lacunas Identificadas (O que falta fazer)**:
-  - Desenvolver o layout central global responsivo, estilos ou Tailwind config.
-  - Atualizar o status físico das tarefas no Portal de Acompanhamento [docs/atas/aluno2.md](docs/atas/aluno2.md).
+*Total de 6 funcionalidades do front-end web: F1 Autenticação/Conta (RF-101), F2 Gestão de hospedagens (RF-102), F3 Busca e detalhes (RF-103), F4 Calendário/bloqueios (RF-105), F5 Reserva pelo hóspede (RF-104, não implementada), F6 Base do cliente e serviços HTTP. Commits contados desde 05/10, como contexto.*
 
 ---
 
-### 👤 Aluno 3: [Nome do Aluno 3]
-- **Tarefas de Código / Frontend Associadas**: `T3.3` (Desenvolvimento de Telas Chaves)
-- **✔️ O que foi entregue (Sinal de Contribuição Real)**:
-  - *Evidência*: Nenhuma alteração substantiva encontrada no código web.
-- **❌ Lacunas Identificadas (O que falta fazer)**:
-  - Criar e modelar os principais formulários e views chaves do frontend web.
-  - Atualizar o status físico das tarefas no Portal de Acompanhamento [docs/atas/aluno3.md](docs/atas/aluno3.md).
+## 🔍 Avaliação Individual por Atividades Entregues
+
+### 👤 Aluno 1: Gabriel Eger
+- **🧩 Funcionalidades**: F1 Autenticação/Conta (RF-101), F6 Base do cliente (2 de 6)
+- **✔️ Entregue**: Login, Cadastro, Minha conta, sessão, rotas privadas, interceptor, Docker/Nginx, CI e 57 testes — `ab2e89d`, `48a0113`, `65037d7`, `a711709`
+- **❌ Pendente/Incompleto**: nada relevante; evitar commits muito grandes.
+- **Parecer**: Autor do núcleo do front-end com código e testes consistentes, em duas datas distintas.
 
 ---
 
-### 👤 Aluno 4: [Nome do Aluno 4]
-- **Tarefas de Código / Frontend Associadas**: `T3.4` (Consumo Assíncrono da API / HTTP Services)
-- **✔️ O que foi entregue (Sinal de Contribuição Real)**:
-  - *Evidência*: Nenhuma alteração substantiva encontrada no código web.
-- **❌ Lacunas Identificadas (O que falta fazer)**:
-  - Desenvolver a camada de serviços remotos Axios/Fetch conectando controllers na API distribuída.
-  - Atualizar o status físico das tarefas no Portal de Acompanhamento [docs/atas/aluno4.md](docs/atas/aluno4.md).
+### 👤 Aluno 2: Luanna Gyovana Rodrigues da Silva
+- **🧩 Funcionalidades**: F2 Gestão de hospedagens (RF-102), F4 Bloqueio de datas (parcial), F6 (2 de 6)
+- **✔️ Entregue**: página de gestão, modais, serviço de gestão, design system e 23 testes — `345983f`, `11cd89b`
+- **❌ Pendente/Incompleto**: cancelamento de reservas na interface; entrega concentrada em um único dia.
+- **Parecer**: RF-102 completo e bem testado; participação alta, porém concentrada em 01/11.
 
 ---
 
-### 👤 Aluno 5: [Nome do Aluno 5]
-- **Tarefas de Código / Frontend Associadas**: `T3.5` (Gerenciamento de Estado/Auth) e `T3.8` (Pipeline Deploy/Vercel)
-- **✔️ O que foi entregue (Sinal de Contribuição Real)**:
-  - *Evidência*: Nenhuma alteração substantiva encontrada no código web.
-- **❌ Lacunas Identificadas (O que falta fazer)**:
-  - Codificar os hooks contextuais e barreiras de proteção de rotas privadas.
-  - Configurar deploys expressos automatizados na nuvem e o fluxo CI/CD.
-  - Atualizar o status físico das tarefas no Portal de Acompanhamento [docs/atas/aluno5.md](docs/atas/aluno5.md).
+### 👤 Aluno 3: Matheus Fernandes da Silva Otoni
+- **🧩 Funcionalidades**: nenhuma (0 de 6)
+- **✔️ Entregue**: nada nesta etapa.
+- **❌ Pendente/Incompleto**: sem commits em `src/frontend/` ou em `docs/frontend-web.md`; linha T3.3 (Home, Cadastro, Dashboards) segue sem autoria; função de `STUDENTS.md` ainda com texto-modelo.
+- **Parecer**: Sem contribuição de front-end comprovada, apesar da função declarada; assuma e entregue uma tarefa (ex.: RF-104) na próxima rodada.
 
 ---
 
-### 👤 Aluno 6: [Nome do Aluno 6]
-- **Tarefas de Código / Frontend Associadas**: `T3.6` (Testes automatizados frontend)
-- **✔️ O que foi entregue (Sinal de Contribuição Real)**:
-  - *Evidência*: Nenhuma alteração substantiva encontrada no código web.
-- **❌ Lacunas Identificadas (O que falta fazer)**:
-  - Escrever suites de asserção funcional / Jest para testagem de views reativas.
-  - Atualizar o status físico das tarefas no Portal de Acompanhamento [docs/atas/aluno6.md](docs/atas/aluno6.md).
+### 👤 Aluno 4: Maria Eduarda Borges
+- **🧩 Funcionalidades**: F6 Serviços HTTP, F5 (somente `reservaService.js`) (1 de 6, com parcial)
+- **✔️ Entregue**: camada Axios de consumo da API — `33c7826`; setup Vite (scaffolding) — `29d7fa0`
+- **❌ Pendente/Incompleto**: nenhuma tela ou componente de sua autoria; serviço de reservas sem uso em tela.
+- **Parecer**: Camada de serviços útil e presença distribuída entre 05/10 e 01/11, mas sem telas; avance para a interface de reserva.
 
 ---
 
-## 🛠| DIRETRIZES DE AVALIAÇÃO WEB
+### 👤 Aluno 5: Não informado
+- **🧩 Funcionalidades**: nenhuma (0 de 6)
+- **✔️ Entregue**: nada.
+- **❌ Pendente/Incompleto**: cadastro em `STUDENTS.md` ainda com placeholders; linhas T3.6 e T3.8 sem autoria; nenhum commit identificado.
+- **Parecer**: Sem evidência de participação em três etapas consecutivas; regularizar cadastro ou composição da equipe.
 
-1. **Validação de Ingestão de API**: O avaliador checa se o front de fato consome e injeta dinamicamente dados do backend, analisando imports centrais (Axios/Fetch).
-2. **Conformidade Responsiva**: Verifica as regras e tags CSS para atestar se a renderização em diferentes resoluções funciona corretamente e atende o design dos mockups.
-3. **Mapeamento de Testes e Deploy**: Checa se existem scripts funcionais de auditorias web (Lighthouse) e suítes de testes unitários ou ponta a ponta executáveis.
+---
+
+### 👤 Aluno 6: Nico Rocha da Costa
+- **🧩 Funcionalidades**: F3 Busca/Detalhes (RF-103), F4 Calendário (parcial), F6 (2 de 6)
+- **✔️ Entregue**: busca com filtros e paginação, detalhes com galeria, calendário de disponibilidade, hooks, serviço e testes — `af4bfa2`; quadro de doc — `6a3b8cb`
+- **❌ Pendente/Incompleto**: fluxo de reserva a partir dos detalhes (RF-104); código concentrado em um commit de 02/11.
+- **Parecer**: RF-103 completo com testes e boa integração à API; participação alta, com código na última semana.

@@ -10,12 +10,27 @@
 
 | Etapa | % Participação | Commits |
 | :---: | :---: | :---: |
+| Etapa 3 | `95%` | `6` |
 | Etapa 2 | `96%` | `13` |
 | Etapa 1 | `87%` | `5` |
 
 ---
 
 ## 🔍 Avaliação por Etapa
+
+### 🏗️ ETAPA 3 - Etapa 3: Interface Web Responsiva
+*   **Participação**: `95%` — Commits: `6`
+*   **Funcionalidades em que atuou** (do total de 6 do front-end web):
+    - F1 — Login, cadastro em duas etapas, Minha conta e menu da conta (RF-101): implementou as telas e a integração com a API — `ab2e89d`
+    - F6 — Base do cliente web (estado de sessão/rotas privadas, interceptor Axios, tokens de sessão, Docker/Nginx e CORS): implementou — `48a0113`, `65037d7`, `a711709`, `f355b7b`, `ab2e89d`
+*   **Atividades Entregues**:
+    - Telas Login, Cadastro, Conta, AuthProvider, RouteGuards e Home (H37b, T3.3/T3.5) — `ab2e89d`: ~3.900 linhas, com validação, tratamento dos códigos de erro da API e estados de carregamento.
+    - Consumo da API de conta e interceptor de sessão expirada (H35b, T3.4) — `ab2e89d`, `f355b7b`.
+    - Boilerplate do client, Docker, Nginx e pipeline de CI do front-end `frontend-ci.yml` (H37b/H35c, T3.1/T3.7/T3.8) — `48a0113`, `65037d7`, `a711709`.
+    - Testes automatizados de Login, Cadastro, Conta, sessão, guardas e cliente HTTP (H37c, T3.6) — `ab2e89d`: 57 testes.
+*   **Atividades Pendentes/Incompletas**:
+    - Boa parte do código chegou em um único commit grande (`ab2e89d`); prefira commits menores.
+*   **Parecer do Professor**: Autor do núcleo do front-end (RF-101) e da infraestrutura de sessão/rotas, com código e testes consistentes. Presença em 18/10 e 28/10, com um commit concentrando a maior parte da entrega.
 
 ### 🏗️ ETAPA 2 - Etapa 2: APIs, Web Services e Persistência de Dados Distribuída
 *   **Participação**: `96%` — Commits: `13`

@@ -10,12 +10,24 @@
 
 | Etapa | % Participação | Commits |
 | :---: | :---: | :---: |
+| Etapa 3 | `0%` | `0` |
 | Etapa 2 | `0%` | `0` |
 | Etapa 1 | `0%` | `0` |
 
 ---
 
 ## 🔍 Avaliação por Etapa
+
+### 🏗️ ETAPA 3 - Etapa 3: Interface Web Responsiva
+*   **Participação**: `0%` — Commits: `0`
+*   **Funcionalidades em que atuou** (do total de 6 do front-end web):
+    - Nenhuma funcionalidade identificada.
+*   **Atividades Entregues**:
+    - Nenhuma.
+*   **Atividades Pendentes/Incompletas**:
+    - Linha de `STUDENTS.md` ainda com placeholders; sem commits identificáveis.
+    - Linhas T3.6 e T3.8 do quadro com `[Nome do Aluno 5/6]` seguem sem autoria.
+*   **Parecer do Professor**: Sem evidência de participação na Etapa 3 (terceira etapa consecutiva). Regularize o cadastro ou a composição da equipe imediatamente.
 
 ### 🏗️ ETAPA 2 - Etapa 2: APIs, Web Services e Persistência de Dados Distribuída
 *   **Participação**: `0%` — Commits: `0`

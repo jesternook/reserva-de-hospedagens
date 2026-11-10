@@ -10,12 +10,25 @@
 
 | Etapa | % Participação | Commits |
 | :---: | :---: | :---: |
+| Etapa 3 | `0%` | `0` |
 | Etapa 2 | `97%` | `13` |
 | Etapa 1 | `78%` | `8` |
 
 ---
 
 ## 🔍 Avaliação por Etapa
+
+### 🏗️ ETAPA 3 - Etapa 3: Interface Web Responsiva
+*   **Participação**: `0%` — Commits: `0`
+*   **Funcionalidades em que atuou** (do total de 6 do front-end web):
+    - Nenhuma funcionalidade identificada.
+*   **Atividades Entregues**:
+    - Nenhuma.
+*   **Atividades Pendentes/Incompletas**:
+    - Telas Chaves (Home, Cadastro, Dashboards) — linha do quadro com `[Nome do Aluno 3]`/`username3` segue como Não Iniciado e sem autoria; a Home entregue é de outros colegas.
+    - Nenhum commit seu em `src/frontend/` nem em `docs/frontend-web.md`; sua função declarada é Frontend Web / Testes.
+    - `STUDENTS.md` ainda mantém o texto-modelo na coluna de função.
+*   **Parecer do Professor**: Sem nenhum código ou documentação de front-end comprovados nesta etapa, apesar da função declarada de Frontend Web. As contribuições de backend da Etapa 2 não contam aqui; assuma e entregue uma tarefa de front-end (por exemplo RF-104, reserva) na próxima rodada.
 
 ### 🏗️ ETAPA 2 - Etapa 2: APIs, Web Services e Persistência de Dados Distribuída
 *   **Participação**: `97%` — Commits: `13`
