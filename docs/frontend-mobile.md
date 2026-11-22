@@ -145,7 +145,7 @@ O serviço `gestaoHospedagemService.js` implementa resiliência de rede e tratam
 
 ## 4.1. Suíte de Testes Mobile
 
-- **Ferramenta de Teste Utilizada**: `Vitest` com `@testing-library/react` e ambiente simulado `jsdom` (com polyfill de `AsyncStorage`).
+- **Ferramenta de Teste Utilizada**: `Jest` (preset `jest-expo`) com `@testing-library/react-native` e mock oficial do `AsyncStorage`.
 - **Comando de Execução**: `npm test` na pasta `src/mobile/`.
 
 ### Tabela de Cobertura de Testes Mobile:

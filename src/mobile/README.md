@@ -15,7 +15,7 @@ A solução foi projetada de acordo com as diretrizes da **Etapa 4**, integrando
 - **Hardware Integrado**:
   - **Câmera e Galeria (`cameraService.js`)**: Captura e seleção de fotos das acomodações
   - **Persistência Local (`storage.js`)**: Armazenamento em cache com `AsyncStorage` / fallback seguro para operação sem conectividade
-- **Testes Automatizados**: Vitest e React Testing Library
+- **Testes Automatizados**: Jest (preset `jest-expo`) e React Native Testing Library
 
 ---
 
@@ -25,7 +25,8 @@ A solução foi projetada de acordo com as diretrizes da **Etapa 4**, integrando
 src/mobile/
 ├── app.json                     # Configuração do Expo / App nativo
 ├── package.json                 # Dependências e scripts de execução/teste
-├── vite.config.js               # Configuração da suíte de testes Vitest
+├── babel.config.js              # Configuração de transpilação (Expo/Hermes)
+├── index.js                     # Registro do componente raiz no Expo
 ├── App.jsx                      # Ponto de entrada do aplicativo móvel
 ├── src/
 │   ├── constants/
@@ -53,7 +54,7 @@ src/mobile/
 ## 🚀 Como Executar a Aplicação Localmente
 
 ### 1. Pré-requisitos
-- [Node.js](https://nodejs.org/) v18 ou superior instalado
+- [Node.js](https://nodejs.org/) v20 ou superior instalado
 - [Expo Go](https://expo.dev/go) instalado no smartphone Android/iOS (ou emulador Android Studio / Xcode Simulator)
 
 ### 2. Instalação das Dependências
