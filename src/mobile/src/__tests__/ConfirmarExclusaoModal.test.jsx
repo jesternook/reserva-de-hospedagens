@@ -1,6 +1,5 @@
 import React from 'react';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
-import { describe, it, expect, vi } from 'vitest';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react-native';
 import ConfirmarExclusaoModal from '../components/ConfirmarExclusaoModal';
 import gestaoHospedagemService from '../services/gestaoHospedagemService';
 
@@ -10,39 +9,45 @@ describe('ConfirmarExclusaoModal Componente', () => {
     titulo: 'Chalé Teste Exclusão',
   };
 
+  afterEach(() => {
+    jest.restoreAllMocks();
+  });
+
   it('não deve renderizar nada quando isOpen for false', () => {
-    const { container } = render(
-      <ConfirmarExclusaoModal isOpen={false} onClose={vi.fn()} hospedagem={hospedagemMock} />
+    render(
+      <ConfirmarExclusaoModal isOpen={false} onClose={jest.fn()} hospedagem={hospedagemMock} />
     );
-    expect(container.firstChild).toBeNull();
+    expect(screen.toJSON()).toBeNull();
   });
 
   it('deve exibir mensagem com o título da acomodação ao abrir', () => {
     render(
-      <ConfirmarExclusaoModal isOpen={true} onClose={vi.fn()} hospedagem={hospedagemMock} />
+      <ConfirmarExclusaoModal isOpen={true} onClose={jest.fn()} hospedagem={hospedagemMock} />
     );
 
-    expect(screen.getByText('Desativar Acomodação?')).toBeInTheDocument();
-    expect(screen.getByText(/Chalé Teste Exclusão/i)).toBeInTheDocument();
+    expect(screen.getByText('Desativar Acomodação?')).toBeOnTheScreen();
+    expect(screen.getByText(/Chalé Teste Exclusão/i)).toBeOnTheScreen();
   });
 
-  it('deve chamar onClose ao clicar em Cancelar sem acionar o serviço', () => {
-    const mockClose = vi.fn();
-    const spyExcluir = vi.spyOn(gestaoHospedagemService, 'excluirHospedagem');
+  it('deve chamar onClose ao tocar em Cancelar sem acionar o serviço', () => {
+    const mockClose = jest.fn();
+    const spyExcluir = jest.spyOn(gestaoHospedagemService, 'excluirHospedagem');
 
     render(
       <ConfirmarExclusaoModal isOpen={true} onClose={mockClose} hospedagem={hospedagemMock} />
     );
 
-    fireEvent.click(screen.getByText('Cancelar'));
+    fireEvent.press(screen.getByText('Cancelar'));
     expect(mockClose).toHaveBeenCalledTimes(1);
     expect(spyExcluir).not.toHaveBeenCalled();
   });
 
   it('deve acionar excluirHospedagem ao confirmar', async () => {
-    const mockSucesso = vi.fn();
-    const mockClose = vi.fn();
-    vi.spyOn(gestaoHospedagemService, 'excluirHospedagem').mockResolvedValue({ sucesso: true });
+    const mockSucesso = jest.fn();
+    const mockClose = jest.fn();
+    jest
+      .spyOn(gestaoHospedagemService, 'excluirHospedagem')
+      .mockResolvedValue({ sucesso: true });
 
     render(
       <ConfirmarExclusaoModal
@@ -53,7 +58,7 @@ describe('ConfirmarExclusaoModal Componente', () => {
       />
     );
 
-    fireEvent.click(screen.getByText('Sim, Desativar'));
+    fireEvent.press(screen.getByText('Sim, Desativar'));
 
     await waitFor(() => {
       expect(mockSucesso).toHaveBeenCalledTimes(1);

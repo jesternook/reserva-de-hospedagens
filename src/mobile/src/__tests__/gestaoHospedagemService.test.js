@@ -1,13 +1,22 @@
-import { describe, it, expect, beforeEach, vi } from 'vitest';
 import api from '../services/api';
 import gestaoHospedagemService, { DADOS_INICIAIS } from '../services/gestaoHospedagemService';
 import mobileStorage from '../services/storage';
 
-vi.mock('../services/api');
+jest.mock('../services/api', () => ({
+  __esModule: true,
+  default: {
+    get: jest.fn(),
+    post: jest.fn(),
+    put: jest.fn(),
+    delete: jest.fn(),
+  },
+  extrairMensagemErro: (error) =>
+    error?.message || 'Ocorreu uma falha na comunicação com o servidor.',
+}));
 
 describe('gestaoHospedagemService (Mobile)', () => {
   beforeEach(async () => {
-    vi.clearAllMocks();
+    jest.clearAllMocks();
     await mobileStorage.clear();
     await gestaoHospedagemService.salvarHospedagensLocais([...DADOS_INICIAIS]);
   });

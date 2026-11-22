@@ -1,61 +1,62 @@
 import React from 'react';
-import { render, screen, fireEvent, waitFor, act } from '@testing-library/react';
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { render, screen, fireEvent } from '@testing-library/react-native';
 import MinhasHospedagensScreen from '../screens/MinhasHospedagensScreen';
 import gestaoHospedagemService, { DADOS_INICIAIS } from '../services/gestaoHospedagemService';
 
 describe('MinhasHospedagensScreen Componente', () => {
   beforeEach(() => {
-    vi.spyOn(gestaoHospedagemService, 'listarMinhasPropriedades').mockResolvedValue({
+    jest.spyOn(gestaoHospedagemService, 'listarMinhasPropriedades').mockResolvedValue({
       dados: DADOS_INICIAIS,
       origem: 'servidor',
     });
   });
 
+  afterEach(() => {
+    jest.restoreAllMocks();
+  });
+
   it('deve renderizar o título da tela e as abas superiores conforme o wireframe', async () => {
-    await act(async () => {
-      render(<MinhasHospedagensScreen onNovaHospedagem={vi.fn()} onEditarHospedagem={vi.fn()} />);
-    });
+    render(
+      <MinhasHospedagensScreen onNovaHospedagem={jest.fn()} onEditarHospedagem={jest.fn()} />
+    );
 
-    expect(screen.getByText('Minhas hospedagens')).toBeInTheDocument();
-    expect(screen.getByText(/Anúncios/i)).toBeInTheDocument();
-    expect(screen.getByText('Reservas')).toBeInTheDocument();
-    expect(screen.getByText('Avaliações')).toBeInTheDocument();
+    expect(screen.getByText('Minhas hospedagens')).toBeOnTheScreen();
+    expect(screen.getByText(/Anúncios/i)).toBeOnTheScreen();
+    expect(screen.getByText('Reservas')).toBeOnTheScreen();
+    expect(screen.getByText('Avaliações')).toBeOnTheScreen();
 
-    await waitFor(() => {
-      expect(screen.getByText('Chalé Suíço com Vista para a Serra da Moeda')).toBeInTheDocument();
-      expect(screen.getByText('Loft Moderno no Bairro Funcionários')).toBeInTheDocument();
-    });
+    expect(
+      await screen.findByText('Chalé Suíço com Vista para a Serra da Moeda')
+    ).toBeOnTheScreen();
+    expect(screen.getByText('Loft Moderno no Bairro Funcionários')).toBeOnTheScreen();
   });
 
-  it('deve alternar para a aba de Reservas e Avaliações ao clicar', async () => {
-    await act(async () => {
-      render(<MinhasHospedagensScreen onNovaHospedagem={vi.fn()} onEditarHospedagem={vi.fn()} />);
-    });
+  it('deve alternar para a aba de Reservas e Avaliações ao tocar', async () => {
+    render(
+      <MinhasHospedagensScreen onNovaHospedagem={jest.fn()} onEditarHospedagem={jest.fn()} />
+    );
 
-    await act(async () => {
-      fireEvent.click(screen.getByText('Reservas'));
-    });
-    expect(screen.getByText('Reservas Recebidas')).toBeInTheDocument();
+    await screen.findByText('Chalé Suíço com Vista para a Serra da Moeda');
 
-    await act(async () => {
-      fireEvent.click(screen.getByText('Avaliações'));
-    });
-    expect(screen.getByText('Avaliações dos Hóspedes')).toBeInTheDocument();
+    fireEvent.press(screen.getByText('Reservas'));
+    expect(screen.getByText('Reservas Recebidas')).toBeOnTheScreen();
+
+    fireEvent.press(screen.getByText('Avaliações'));
+    expect(screen.getByText('Avaliações dos Hóspedes')).toBeOnTheScreen();
   });
 
-  it('deve disparar onNovaHospedagem ao clicar no FAB (+)', async () => {
-    const mockNova = vi.fn();
-    await act(async () => {
-      render(<MinhasHospedagensScreen onNovaHospedagem={mockNova} onEditarHospedagem={vi.fn()} />);
-    });
+  it('deve disparar onNovaHospedagem ao tocar no FAB (+)', async () => {
+    const mockNova = jest.fn();
+    render(
+      <MinhasHospedagensScreen onNovaHospedagem={mockNova} onEditarHospedagem={jest.fn()} />
+    );
+
+    await screen.findByText('Chalé Suíço com Vista para a Serra da Moeda');
 
     const fab = screen.getByTestId('fab-nova-hospedagem');
-    expect(fab).toBeInTheDocument();
+    expect(fab).toBeOnTheScreen();
 
-    await act(async () => {
-      fireEvent.click(fab);
-    });
+    fireEvent.press(fab);
 
     expect(mockNova).toHaveBeenCalledTimes(1);
   });
