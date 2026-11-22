@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { View, Text, Image, TouchableOpacity, StyleSheet } from 'react-native';
 import cameraService from '../services/cameraService';
 import { THEME } from '../constants/theme';
 
@@ -29,142 +30,159 @@ export const PhotoUploader = ({ fotos = [], onFotosChange }) => {
   };
 
   return (
-    <div style={{ marginBottom: THEME.spacing.md }}>
-      <label
-        style={{
-          display: 'block',
-          fontSize: 13,
-          fontWeight: '600',
-          color: THEME.colors.textMain,
-          marginBottom: 6,
-        }}
-      >
-        Fotos da Hospedagem (Câmera / Galeria)
-      </label>
+    <View style={styles.container}>
+      <Text style={styles.rotulo}>Fotos da Hospedagem (Câmera / Galeria)</Text>
 
-      {/* Botões de Ação com Hardware do Smartphone */}
-      <div style={{ display: 'flex', gap: 8, marginBottom: 10 }}>
-        <button
-          type="button"
-          onClick={handleTirarFoto}
+      <View style={styles.linhaBotoes}>
+        <TouchableOpacity
+          onPress={handleTirarFoto}
           disabled={carregando}
-          style={{
-            flex: 1,
-            padding: '10px 12px',
-            backgroundColor: THEME.colors.primaryLight,
-            border: `1px solid ${THEME.colors.borderFocus}`,
-            borderRadius: THEME.borderRadius.md,
-            color: THEME.colors.primary,
-            fontSize: 13,
-            fontWeight: '600',
-            cursor: 'pointer',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            gap: 6,
-          }}
+          style={[styles.botaoCamera, carregando && { opacity: 0.6 }]}
+          testID="botao-tirar-foto"
         >
-          📷 Tirar Foto (Câmera)
-        </button>
+          <Text style={styles.botaoCameraTexto}>📷 Tirar Foto (Câmera)</Text>
+        </TouchableOpacity>
 
-        <button
-          type="button"
-          onClick={handleGaleria}
+        <TouchableOpacity
+          onPress={handleGaleria}
           disabled={carregando}
-          style={{
-            flex: 1,
-            padding: '10px 12px',
-            backgroundColor: THEME.colors.surfaceHover,
-            border: `1px solid ${THEME.colors.border}`,
-            borderRadius: THEME.borderRadius.md,
-            color: THEME.colors.textMain,
-            fontSize: 13,
-            fontWeight: '600',
-            cursor: 'pointer',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            gap: 6,
-          }}
+          style={[styles.botaoGaleria, carregando && { opacity: 0.6 }]}
+          testID="botao-abrir-galeria"
         >
-          🖼️ Abrir Galeria
-        </button>
-      </div>
+          <Text style={styles.botaoGaleriaTexto}>🖼️ Abrir Galeria</Text>
+        </TouchableOpacity>
+      </View>
 
-      {/* Grade de Miniaturas das Fotos */}
       {fotos.length > 0 && (
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(3, 1fr)',
-            gap: 8,
-            marginTop: 8,
-          }}
-        >
+        <View style={styles.grade}>
           {fotos.map((uri, index) => (
-            <div
-              key={index}
-              style={{
-                position: 'relative',
-                borderRadius: THEME.borderRadius.md,
-                overflow: 'hidden',
-                aspectRatio: '1',
-                backgroundColor: THEME.colors.surfaceHover,
-                border: index === 0 ? `2px solid ${THEME.colors.secondary}` : `1px solid ${THEME.colors.border}`,
-              }}
+            <View
+              key={`${uri}-${index}`}
+              style={[
+                styles.miniatura,
+                index === 0
+                  ? { borderWidth: 2, borderColor: THEME.colors.secondary }
+                  : { borderWidth: 1, borderColor: THEME.colors.border },
+              ]}
             >
-              <img
-                src={uri}
-                alt={`Foto ${index + 1}`}
-                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+              <Image
+                source={{ uri }}
+                accessibilityLabel={`Foto ${index + 1}`}
+                style={styles.miniaturaImagem}
               />
               {index === 0 && (
-                <span
-                  style={{
-                    position: 'absolute',
-                    bottom: 2,
-                    left: 2,
-                    backgroundColor: 'rgba(0,0,0,0.6)',
-                    color: '#FFF',
-                    fontSize: 9,
-                    fontWeight: '700',
-                    padding: '2px 4px',
-                    borderRadius: 4,
-                  }}
-                >
-                  CAPA
-                </span>
+                <View style={styles.badgeCapa}>
+                  <Text style={styles.badgeCapaTexto}>CAPA</Text>
+                </View>
               )}
-              <button
-                type="button"
-                onClick={() => handleRemoverFoto(index)}
-                aria-label={`Remover foto ${index + 1}`}
-                style={{
-                  position: 'absolute',
-                  top: 2,
-                  right: 2,
-                  width: 20,
-                  height: 20,
-                  borderRadius: '50%',
-                  backgroundColor: 'rgba(220, 38, 38, 0.85)',
-                  color: '#FFF',
-                  border: 'none',
-                  fontSize: 11,
-                  fontWeight: 'bold',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  cursor: 'pointer',
-                }}
+              <TouchableOpacity
+                onPress={() => handleRemoverFoto(index)}
+                accessibilityLabel={`Remover foto ${index + 1}`}
+                style={styles.botaoRemover}
               >
-                ✕
-              </button>
-            </div>
+                <Text style={styles.botaoRemoverTexto}>✕</Text>
+              </TouchableOpacity>
+            </View>
           ))}
-        </div>
+        </View>
       )}
-    </div>
+    </View>
   );
 };
+
+const styles = StyleSheet.create({
+  container: {
+    marginBottom: THEME.spacing.md,
+  },
+  rotulo: {
+    fontSize: 13,
+    fontWeight: '600',
+    color: THEME.colors.textMain,
+    marginBottom: 6,
+  },
+  linhaBotoes: {
+    flexDirection: 'row',
+    gap: 8,
+    marginBottom: 10,
+  },
+  botaoCamera: {
+    flex: 1,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    backgroundColor: THEME.colors.primaryLight,
+    borderWidth: 1,
+    borderColor: THEME.colors.borderFocus,
+    borderRadius: THEME.borderRadius.md,
+    alignItems: 'center',
+  },
+  botaoCameraTexto: {
+    color: THEME.colors.primary,
+    fontSize: 13,
+    fontWeight: '600',
+  },
+  botaoGaleria: {
+    flex: 1,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    backgroundColor: THEME.colors.surfaceHover,
+    borderWidth: 1,
+    borderColor: THEME.colors.border,
+    borderRadius: THEME.borderRadius.md,
+    alignItems: 'center',
+  },
+  botaoGaleriaTexto: {
+    color: THEME.colors.textMain,
+    fontSize: 13,
+    fontWeight: '600',
+  },
+  grade: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+    marginTop: 8,
+  },
+  miniatura: {
+    width: '31%',
+    aspectRatio: 1,
+    borderRadius: THEME.borderRadius.md,
+    overflow: 'hidden',
+    backgroundColor: THEME.colors.surfaceHover,
+  },
+  miniaturaImagem: {
+    width: '100%',
+    height: '100%',
+  },
+  badgeCapa: {
+    position: 'absolute',
+    bottom: 2,
+    left: 2,
+    backgroundColor: 'rgba(0,0,0,0.6)',
+    paddingHorizontal: 4,
+    paddingVertical: 2,
+    borderRadius: 4,
+  },
+  badgeCapaTexto: {
+    color: '#FFFFFF',
+    fontSize: 9,
+    fontWeight: '700',
+  },
+  botaoRemover: {
+    position: 'absolute',
+    top: 2,
+    right: 2,
+    width: 20,
+    height: 20,
+    borderRadius: 10,
+    backgroundColor: 'rgba(220, 38, 38, 0.85)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  botaoRemoverTexto: {
+    color: '#FFFFFF',
+    fontSize: 11,
+    fontWeight: 'bold',
+    lineHeight: 13,
+  },
+});
 
 export default PhotoUploader;

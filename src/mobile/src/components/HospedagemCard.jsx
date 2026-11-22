@@ -1,5 +1,9 @@
 import React from 'react';
+import { View, Text, Image, TouchableOpacity, StyleSheet } from 'react-native';
 import { THEME } from '../constants/theme';
+
+const FOTO_PADRAO =
+  'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=400&q=80';
 
 export const HospedagemCard = ({
   hospedagem,
@@ -11,181 +15,206 @@ export const HospedagemCard = ({
   const isPublicado = hospedagem.status === 'PUBLICADO';
 
   return (
-    <div
-      style={{
-        backgroundColor: THEME.colors.surface,
-        borderRadius: THEME.borderRadius.xl,
-        border: `1px solid ${THEME.colors.border}`,
-        padding: THEME.spacing.md,
-        marginBottom: THEME.spacing.md,
-        boxShadow: '0 2px 8px rgba(0, 0, 0, 0.04)',
-      }}
-      data-testid={`card-hospedagem-${hospedagem.id}`}
-    >
-      <div style={{ display: 'flex', gap: THEME.spacing.md, alignItems: 'flex-start' }}>
-        {/* Thumbnail da Hospedagem */}
-        <img
-          src={hospedagem.fotoCapa || (hospedagem.fotos && hospedagem.fotos[0]?.url) || 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=400&q=80'}
-          alt={hospedagem.titulo}
-          style={{
-            width: 88,
-            height: 88,
-            borderRadius: THEME.borderRadius.lg,
-            objectFit: 'cover',
-            backgroundColor: THEME.colors.surfaceHover,
-            flexShrink: 0,
+    <View style={styles.card} testID={`card-hospedagem-${hospedagem.id}`}>
+      <View style={styles.linhaSuperior}>
+        <Image
+          source={{
+            uri:
+              hospedagem.fotoCapa ||
+              (hospedagem.fotos && hospedagem.fotos[0]?.url) ||
+              FOTO_PADRAO,
           }}
+          accessibilityLabel={hospedagem.titulo}
+          style={styles.thumbnail}
         />
 
-        {/* Informações Principais */}
-        <div style={{ flex: 1, minWidth: 0 }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-            <h3
-              style={{
-                margin: 0,
-                fontSize: 16,
-                fontWeight: '700',
-                color: THEME.colors.textMain,
-                lineHeight: 1.3,
-                wordBreak: 'break-word',
-              }}
-            >
+        <View style={styles.informacoes}>
+          <View style={styles.linhaTitulo}>
+            <Text style={styles.cardTitulo} numberOfLines={2}>
               {hospedagem.titulo}
-            </h3>
+            </Text>
 
-            {/* Menu Opções / Excluir */}
-            <button
-              onClick={() => onExcluir(hospedagem)}
-              title="Excluir acomodação"
-              aria-label="Excluir acomodação"
-              style={{
-                background: 'none',
-                border: 'none',
-                color: THEME.colors.textMuted,
-                cursor: 'pointer',
-                padding: '4px 8px',
-                fontSize: 16,
-                lineHeight: 1,
-              }}
+            <TouchableOpacity
+              onPress={() => onExcluir(hospedagem)}
+              accessibilityLabel="Excluir acomodação"
+              style={styles.botaoMenu}
             >
-              ⋮
-            </button>
-          </div>
+              <Text style={styles.botaoMenuTexto}>⋮</Text>
+            </TouchableOpacity>
+          </View>
 
-          {/* Localização e Capacidade */}
-          <p
-            style={{
-              margin: '4px 0',
-              fontSize: 13,
-              color: THEME.colors.textMuted,
-            }}
-          >
-            {hospedagem.cidade && hospedagem.estado ? `${hospedagem.cidade}, ${hospedagem.estado}` : 'Localização'} • {hospedagem.capacidadeHospedes || 2} hóspedes
-          </p>
+          <Text style={styles.localizacao}>
+            {hospedagem.cidade && hospedagem.estado
+              ? `${hospedagem.cidade}, ${hospedagem.estado}`
+              : 'Localização'}{' '}
+            • {hospedagem.capacidadeHospedes || 2} hóspedes
+          </Text>
 
-          {/* Preço e Badge de Status */}
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: THEME.spacing.sm,
-              marginTop: 6,
-            }}
-          >
-            <span
-              style={{
-                display: 'inline-block',
-                padding: '3px 10px',
-                borderRadius: THEME.borderRadius.full,
-                fontSize: 11,
-                fontWeight: '700',
-                letterSpacing: '0.04em',
-                backgroundColor: isPublicado ? THEME.colors.successBg : THEME.colors.warningBg,
-                color: isPublicado ? THEME.colors.success : THEME.colors.warning,
-              }}
-              data-testid={`badge-status-${hospedagem.id}`}
+          <View style={styles.linhaPreco}>
+            <View
+              style={[
+                styles.badgeStatus,
+                { backgroundColor: isPublicado ? THEME.colors.successBg : THEME.colors.warningBg },
+              ]}
+              testID={`badge-status-${hospedagem.id}`}
             >
-              {hospedagem.status}
-            </span>
+              <Text
+                style={[
+                  styles.badgeStatusTexto,
+                  { color: isPublicado ? THEME.colors.success : THEME.colors.warning },
+                ]}
+              >
+                {hospedagem.status}
+              </Text>
+            </View>
 
-            <span
-              style={{
-                fontSize: 14,
-                fontWeight: '700',
-                color: THEME.colors.textMain,
-              }}
-            >
+            <Text style={styles.preco}>
               R$ {Number(hospedagem.precoPorNoite || 0).toFixed(2)}
-              <span style={{ fontSize: 12, fontWeight: '400', color: THEME.colors.textMuted }}> / noite</span>
-            </span>
-          </div>
-        </div>
-      </div>
+              <Text style={styles.precoSufixo}> / noite</Text>
+            </Text>
+          </View>
+        </View>
+      </View>
 
-      {/* Linha de Botões de Ação Touch (Wireframe: Editar | Gerenciar datas | Pausar/Publicar) */}
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: '1fr 1.3fr 1fr',
-          gap: 8,
-          marginTop: THEME.spacing.md,
-          paddingTop: 10,
-          borderTop: `1px solid ${THEME.colors.border}`,
-        }}
-      >
-        <button
-          onClick={() => onEditar(hospedagem)}
-          style={{
-            padding: '8px 10px',
-            backgroundColor: THEME.colors.surface,
-            border: `1px solid ${THEME.colors.border}`,
-            borderRadius: THEME.borderRadius.full,
-            color: THEME.colors.textMain,
-            fontSize: 12,
-            fontWeight: '600',
-            cursor: 'pointer',
-            textAlign: 'center',
-          }}
-        >
-          Editar
-        </button>
+      <View style={styles.linhaAcoes}>
+        <TouchableOpacity onPress={() => onEditar(hospedagem)} style={styles.botaoAcao}>
+          <Text style={styles.botaoAcaoTexto}>Editar</Text>
+        </TouchableOpacity>
 
-        <button
-          onClick={() => onGerenciarDatas(hospedagem)}
-          style={{
-            padding: '8px 10px',
-            backgroundColor: THEME.colors.surface,
-            border: `1px solid ${THEME.colors.border}`,
-            borderRadius: THEME.borderRadius.full,
-            color: THEME.colors.textMain,
-            fontSize: 12,
-            fontWeight: '600',
-            cursor: 'pointer',
-            textAlign: 'center',
-          }}
+        <TouchableOpacity
+          onPress={() => onGerenciarDatas(hospedagem)}
+          style={[styles.botaoAcao, { flex: 1.3 }]}
         >
-          Gerenciar datas
-        </button>
+          <Text style={styles.botaoAcaoTexto}>Gerenciar datas</Text>
+        </TouchableOpacity>
 
-        <button
-          onClick={() => onAlternarStatus(hospedagem)}
-          style={{
-            padding: '8px 10px',
-            backgroundColor: isPublicado ? THEME.colors.surface : THEME.colors.primaryLight,
-            border: `1px solid ${isPublicado ? THEME.colors.border : THEME.colors.primary}`,
-            borderRadius: THEME.borderRadius.full,
-            color: isPublicado ? THEME.colors.textMain : THEME.colors.primary,
-            fontSize: 12,
-            fontWeight: '700',
-            cursor: 'pointer',
-            textAlign: 'center',
-          }}
+        <TouchableOpacity
+          onPress={() => onAlternarStatus(hospedagem)}
+          style={[
+            styles.botaoAcao,
+            !isPublicado && {
+              backgroundColor: THEME.colors.primaryLight,
+              borderColor: THEME.colors.primary,
+            },
+          ]}
         >
-          {isPublicado ? 'Pausar' : 'Publicar'}
-        </button>
-      </div>
-    </div>
+          <Text
+            style={[
+              styles.botaoAcaoTexto,
+              { fontWeight: '700' },
+              !isPublicado && { color: THEME.colors.primary },
+            ]}
+          >
+            {isPublicado ? 'Pausar' : 'Publicar'}
+          </Text>
+        </TouchableOpacity>
+      </View>
+    </View>
   );
 };
+
+const styles = StyleSheet.create({
+  card: {
+    backgroundColor: THEME.colors.surface,
+    borderRadius: THEME.borderRadius.xl,
+    borderWidth: 1,
+    borderColor: THEME.colors.border,
+    padding: THEME.spacing.md,
+    marginBottom: THEME.spacing.md,
+    elevation: 2,
+    shadowColor: '#000000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.04,
+    shadowRadius: 8,
+  },
+  linhaSuperior: {
+    flexDirection: 'row',
+    gap: THEME.spacing.md,
+    alignItems: 'flex-start',
+  },
+  thumbnail: {
+    width: 88,
+    height: 88,
+    borderRadius: THEME.borderRadius.lg,
+    backgroundColor: THEME.colors.surfaceHover,
+  },
+  informacoes: {
+    flex: 1,
+  },
+  linhaTitulo: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
+  },
+  cardTitulo: {
+    flex: 1,
+    fontSize: 16,
+    fontWeight: '700',
+    color: THEME.colors.textMain,
+    lineHeight: 21,
+  },
+  botaoMenu: {
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+  },
+  botaoMenuTexto: {
+    fontSize: 16,
+    color: THEME.colors.textMuted,
+  },
+  localizacao: {
+    marginTop: 4,
+    fontSize: 13,
+    color: THEME.colors.textMuted,
+  },
+  linhaPreco: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: THEME.spacing.sm,
+    marginTop: 6,
+  },
+  badgeStatus: {
+    paddingHorizontal: 10,
+    paddingVertical: 3,
+    borderRadius: THEME.borderRadius.full,
+  },
+  badgeStatusTexto: {
+    fontSize: 11,
+    fontWeight: '700',
+    letterSpacing: 0.5,
+  },
+  preco: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: THEME.colors.textMain,
+  },
+  precoSufixo: {
+    fontSize: 12,
+    fontWeight: '400',
+    color: THEME.colors.textMuted,
+  },
+  linhaAcoes: {
+    flexDirection: 'row',
+    gap: 8,
+    marginTop: THEME.spacing.md,
+    paddingTop: 10,
+    borderTopWidth: 1,
+    borderTopColor: THEME.colors.border,
+  },
+  botaoAcao: {
+    flex: 1,
+    paddingHorizontal: 10,
+    paddingVertical: 8,
+    backgroundColor: THEME.colors.surface,
+    borderWidth: 1,
+    borderColor: THEME.colors.border,
+    borderRadius: THEME.borderRadius.full,
+    alignItems: 'center',
+  },
+  botaoAcaoTexto: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: THEME.colors.textMain,
+  },
+});
 
 export default HospedagemCard;

@@ -1,7 +1,5 @@
-/**
- * Camada unificada de armazenamento local para o cliente móvel.
- * Suporta AsyncStorage nativo, localStorage web e fallback seguro em memória.
- */
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
 class MobileStorage {
   constructor() {
     this.memoryFallback = new Map();
@@ -9,13 +7,7 @@ class MobileStorage {
 
   async getItem(key) {
     try {
-      if (typeof global !== 'undefined' && global.AsyncStorage) {
-        return await global.AsyncStorage.getItem(key);
-      }
-      if (typeof window !== 'undefined' && window.localStorage) {
-        return window.localStorage.getItem(key);
-      }
-      return this.memoryFallback.get(key) || null;
+      return await AsyncStorage.getItem(key);
     } catch (e) {
       console.warn('Erro ao ler dados locais:', e);
       return this.memoryFallback.get(key) || null;
@@ -23,51 +15,30 @@ class MobileStorage {
   }
 
   async setItem(key, value) {
+    const valStr = typeof value === 'string' ? value : JSON.stringify(value);
     try {
-      const valStr = typeof value === 'string' ? value : JSON.stringify(value);
-      if (typeof global !== 'undefined' && global.AsyncStorage) {
-        await global.AsyncStorage.setItem(key, valStr);
-        return;
-      }
-      if (typeof window !== 'undefined' && window.localStorage) {
-        window.localStorage.setItem(key, valStr);
-        return;
-      }
-      this.memoryFallback.set(key, valStr);
+      await AsyncStorage.setItem(key, valStr);
     } catch (e) {
       console.warn('Erro ao salvar dados locais:', e);
-      this.memoryFallback.set(key, String(value));
+      this.memoryFallback.set(key, valStr);
     }
   }
 
   async removeItem(key) {
     try {
-      if (typeof global !== 'undefined' && global.AsyncStorage) {
-        await global.AsyncStorage.removeItem(key);
-        return;
-      }
-      if (typeof window !== 'undefined' && window.localStorage) {
-        window.localStorage.removeItem(key);
-        return;
-      }
-      this.memoryFallback.delete(key);
-    } catch (e) {
+      await AsyncStorage.removeItem(key);
+    } catch {
       this.memoryFallback.delete(key);
     }
   }
 
   async clear() {
     try {
-      if (typeof global !== 'undefined' && global.AsyncStorage) {
-        await global.AsyncStorage.clear();
-      }
-      if (typeof window !== 'undefined' && window.localStorage) {
-        window.localStorage.clear();
-      }
-      this.memoryFallback.clear();
-    } catch (e) {
-      this.memoryFallback.clear();
+      await AsyncStorage.clear();
+    } catch {
+      // segue com o fallback
     }
+    this.memoryFallback.clear();
   }
 }
 

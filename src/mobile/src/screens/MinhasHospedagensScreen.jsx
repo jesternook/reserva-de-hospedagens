@@ -1,12 +1,21 @@
 import React, { useState, useEffect } from 'react';
+import {
+  View,
+  Text,
+  TextInput,
+  ScrollView,
+  TouchableOpacity,
+  ActivityIndicator,
+  StyleSheet,
+  Alert,
+} from 'react-native';
 import { THEME } from '../constants/theme';
 import gestaoHospedagemService from '../services/gestaoHospedagemService';
 import HospedagemCard from '../components/HospedagemCard';
 import GerenciarBloqueioModal from '../components/GerenciarBloqueioModal';
 import ConfirmarExclusaoModal from '../components/ConfirmarExclusaoModal';
 
-export const MinhasHospedagensScreen = ({ onNovaHospedagem, onEditarHospedagem }) => {
-  // Aba ativa: 'anuncios' | 'reservas' | 'avaliacoes' (conforme wireframe)
+export const MinhasHospedagensScreen = ({ navigation, onNovaHospedagem, onEditarHospedagem }) => {
   const [abaAtiva, setAbaAtiva] = useState('anuncios');
 
   const [hospedagens, setHospedagens] = useState([]);
@@ -14,11 +23,9 @@ export const MinhasHospedagensScreen = ({ onNovaHospedagem, onEditarHospedagem }
   const [origemDados, setOrigemDados] = useState('servidor');
   const [mensagemSucesso, setMensagemSucesso] = useState(null);
 
-  // Filtros
   const [filtroStatus, setFiltroStatus] = useState('TODAS');
   const [buscaTexto, setBuscaTexto] = useState('');
 
-  // Modais
   const [hospedagemBloqueio, setHospedagemBloqueio] = useState(null);
   const [hospedagemExclusao, setHospedagemExclusao] = useState(null);
 
@@ -29,7 +36,6 @@ export const MinhasHospedagensScreen = ({ onNovaHospedagem, onEditarHospedagem }
       setHospedagens(resultado.dados || []);
       setOrigemDados(resultado.origem || 'servidor');
     } catch {
-      // fallback já tratado no service
     } finally {
       setCarregando(false);
     }
@@ -37,6 +43,10 @@ export const MinhasHospedagensScreen = ({ onNovaHospedagem, onEditarHospedagem }
 
   useEffect(() => {
     carregarHospedagens();
+    if (navigation?.addListener) {
+      const unsubscribe = navigation.addListener('focus', carregarHospedagens);
+      return unsubscribe;
+    }
   }, []);
 
   const handleAlternarStatus = async (item) => {
@@ -48,11 +58,10 @@ export const MinhasHospedagensScreen = ({ onNovaHospedagem, onEditarHospedagem }
       setTimeout(() => setMensagemSucesso(null), 3000);
       carregarHospedagens();
     } catch (err) {
-      alert(err.message || 'Erro ao alterar status.');
+      Alert.alert('Erro', err.message || 'Erro ao alterar status.');
     }
   };
 
-  // Filtragem dos cards
   const hospedagensFiltradas = hospedagens.filter((h) => {
     if (h.status === 'EXCLUIDO') return false;
     if (filtroStatus !== 'TODAS' && h.status !== filtroStatus) return false;
@@ -68,172 +77,122 @@ export const MinhasHospedagensScreen = ({ onNovaHospedagem, onEditarHospedagem }
   const totalAtivas = hospedagens.filter((h) => h.status === 'PUBLICADO').length;
   const totalPausadas = hospedagens.filter((h) => h.status === 'PAUSADO').length;
 
+  const abas = [
+    { id: 'anuncios', label: `Anúncios (${hospedagens.length})` },
+    { id: 'reservas', label: 'Reservas' },
+    { id: 'avaliacoes', label: 'Avaliações' },
+  ];
+
   return (
-    <div
-      style={{
-        backgroundColor: THEME.colors.background,
-        minHeight: '100vh',
-        display: 'flex',
-        flexDirection: 'column',
-        position: 'relative',
-        paddingBottom: 80, // espaço para navegação inferior
-      }}
-      data-testid="screen-minhas-hospedagens"
-    >
-      {/* Header Mobile com Título Principal */}
-      <div
-        style={{
-          backgroundColor: THEME.colors.surface,
-          padding: '16px 20px 12px',
-          borderBottom: `1px solid ${THEME.colors.border}`,
-          position: 'sticky',
-          top: 0,
-          zIndex: 10,
-        }}
-      >
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <h1 style={{ margin: 0, fontSize: 22, fontWeight: '700', color: THEME.colors.textMain }}>
-            Minhas hospedagens
-          </h1>
+    <View style={styles.tela} testID="screen-minhas-hospedagens">
+      <View style={styles.header}>
+        <View style={styles.headerLinha}>
+          <Text style={styles.titulo}>Minhas hospedagens</Text>
 
-          {/* Badge de Conectividade / Modo Offline */}
-          <span
-            style={{
-              fontSize: 11,
-              fontWeight: '600',
-              padding: '3px 8px',
-              borderRadius: THEME.borderRadius.full,
-              backgroundColor: origemDados === 'servidor' ? THEME.colors.primaryLight : THEME.colors.warningBg,
-              color: origemDados === 'servidor' ? THEME.colors.primary : THEME.colors.warning,
-            }}
+          <View
+            style={[
+              styles.badgeConexao,
+              {
+                backgroundColor:
+                  origemDados === 'servidor' ? THEME.colors.primaryLight : THEME.colors.warningBg,
+              },
+            ]}
           >
-            {origemDados === 'servidor' ? '● Online (API)' : '⚡ Modo Offline'}
-          </span>
-        </div>
+            <Text
+              style={[
+                styles.badgeConexaoTexto,
+                { color: origemDados === 'servidor' ? THEME.colors.primary : THEME.colors.warning },
+              ]}
+            >
+              {origemDados === 'servidor' ? '● Online (API)' : '⚡ Modo Offline'}
+            </Text>
+          </View>
+        </View>
 
-        {/* Abas Superiores do Wireframe: Anúncios | Reservas | Avaliações */}
-        <div style={{ display: 'flex', gap: 8, marginTop: 14 }}>
-          <button
-            onClick={() => setAbaAtiva('anuncios')}
-            style={{
-              padding: '8px 16px',
-              borderRadius: THEME.borderRadius.full,
-              border: 'none',
-              backgroundColor: abaAtiva === 'anuncios' ? THEME.colors.textMain : THEME.colors.surfaceHover,
-              color: abaAtiva === 'anuncios' ? '#FFFFFF' : THEME.colors.textMain,
-              fontSize: 13,
-              fontWeight: '600',
-              cursor: 'pointer',
-            }}
-          >
-            Anúncios ({hospedagens.length})
-          </button>
+        <View style={styles.abasLinha}>
+          {abas.map((aba) => {
+            const ativa = abaAtiva === aba.id;
+            return (
+              <TouchableOpacity
+                key={aba.id}
+                onPress={() => setAbaAtiva(aba.id)}
+                style={[
+                  styles.abaChip,
+                  { backgroundColor: ativa ? THEME.colors.textMain : THEME.colors.surfaceHover },
+                ]}
+              >
+                <Text
+                  style={[
+                    styles.abaChipTexto,
+                    { color: ativa ? '#FFFFFF' : THEME.colors.textMain },
+                  ]}
+                >
+                  {aba.label}
+                </Text>
+              </TouchableOpacity>
+            );
+          })}
+        </View>
+      </View>
 
-          <button
-            onClick={() => setAbaAtiva('reservas')}
-            style={{
-              padding: '8px 16px',
-              borderRadius: THEME.borderRadius.full,
-              border: 'none',
-              backgroundColor: abaAtiva === 'reservas' ? THEME.colors.textMain : THEME.colors.surfaceHover,
-              color: abaAtiva === 'reservas' ? '#FFFFFF' : THEME.colors.textMain,
-              fontSize: 13,
-              fontWeight: '600',
-              cursor: 'pointer',
-            }}
-          >
-            Reservas
-          </button>
-
-          <button
-            onClick={() => setAbaAtiva('avaliacoes')}
-            style={{
-              padding: '8px 16px',
-              borderRadius: THEME.borderRadius.full,
-              border: 'none',
-              backgroundColor: abaAtiva === 'avaliacoes' ? THEME.colors.textMain : THEME.colors.surfaceHover,
-              color: abaAtiva === 'avaliacoes' ? '#FFFFFF' : THEME.colors.textMain,
-              fontSize: 13,
-              fontWeight: '600',
-              cursor: 'pointer',
-            }}
-          >
-            Avaliações
-          </button>
-        </div>
-      </div>
-
-      {/* Conteúdo da Aba */}
-      <div style={{ padding: '16px 20px', flex: 1 }}>
+      <ScrollView style={styles.conteudo} contentContainerStyle={{ paddingBottom: 110 }}>
         {abaAtiva === 'anuncios' ? (
           <>
-            {/* Mensagem de Feedback de Ação */}
             {mensagemSucesso && (
-              <div
-                style={{
-                  backgroundColor: THEME.colors.successBg,
-                  color: THEME.colors.success,
-                  padding: 10,
-                  borderRadius: THEME.borderRadius.md,
-                  fontSize: 13,
-                  fontWeight: '600',
-                  marginBottom: 12,
-                }}
-              >
-                {mensagemSucesso}
-              </div>
+              <View style={styles.feedbackSucesso}>
+                <Text style={styles.feedbackSucessoTexto}>{mensagemSucesso}</Text>
+              </View>
             )}
 
-            {/* Barra de Busca Rápida e Filtros */}
-            <div style={{ marginBottom: 14 }}>
-              <input
-                type="text"
+            <View style={{ marginBottom: 14 }}>
+              <TextInput
                 placeholder="Buscar por título ou cidade..."
+                placeholderTextColor={THEME.colors.textSubtle}
                 value={buscaTexto}
-                onChange={(e) => setBuscaTexto(e.target.value)}
-                style={{
-                  width: '100%',
-                  padding: '10px 14px',
-                  borderRadius: THEME.borderRadius.lg,
-                  border: `1px solid ${THEME.colors.border}`,
-                  backgroundColor: THEME.colors.surface,
-                  fontSize: 14,
-                  boxSizing: 'border-box',
-                  marginBottom: 10,
-                }}
+                onChangeText={setBuscaTexto}
+                style={styles.inputBusca}
               />
 
-              <div style={{ display: 'flex', gap: 6 }}>
+              <View style={styles.filtrosLinha}>
                 {[
                   { id: 'TODAS', label: `Todas (${hospedagens.length})` },
                   { id: 'PUBLICADO', label: `Publicadas (${totalAtivas})` },
                   { id: 'PAUSADO', label: `Pausadas (${totalPausadas})` },
-                ].map((f) => (
-                  <button
-                    key={f.id}
-                    onClick={() => setFiltroStatus(f.id)}
-                    style={{
-                      padding: '5px 12px',
-                      borderRadius: THEME.borderRadius.full,
-                      border: `1px solid ${filtroStatus === f.id ? THEME.colors.secondary : THEME.colors.border}`,
-                      backgroundColor: filtroStatus === f.id ? THEME.colors.primaryLight : THEME.colors.surface,
-                      color: filtroStatus === f.id ? THEME.colors.secondary : THEME.colors.textMuted,
-                      fontSize: 12,
-                      fontWeight: '600',
-                      cursor: 'pointer',
-                    }}
-                  >
-                    {f.label}
-                  </button>
-                ))}
-              </div>
-            </div>
+                ].map((f) => {
+                  const selecionado = filtroStatus === f.id;
+                  return (
+                    <TouchableOpacity
+                      key={f.id}
+                      onPress={() => setFiltroStatus(f.id)}
+                      style={[
+                        styles.filtroChip,
+                        {
+                          borderColor: selecionado ? THEME.colors.secondary : THEME.colors.border,
+                          backgroundColor: selecionado
+                            ? THEME.colors.primaryLight
+                            : THEME.colors.surface,
+                        },
+                      ]}
+                    >
+                      <Text
+                        style={[
+                          styles.filtroChipTexto,
+                          { color: selecionado ? THEME.colors.secondary : THEME.colors.textMuted },
+                        ]}
+                      >
+                        {f.label}
+                      </Text>
+                    </TouchableOpacity>
+                  );
+                })}
+              </View>
+            </View>
 
-            {/* Listagem de Cards de Hospedagens */}
             {carregando ? (
-              <div style={{ textAlign: 'center', padding: '40px 0', color: THEME.colors.textMuted }}>
-                Carregando acomodações...
-              </div>
+              <View style={styles.carregandoBox}>
+                <ActivityIndicator color={THEME.colors.primary} />
+                <Text style={styles.carregandoTexto}>Carregando acomodações...</Text>
+              </View>
             ) : hospedagensFiltradas.length > 0 ? (
               hospedagensFiltradas.map((hosp) => (
                 <HospedagemCard
@@ -246,108 +205,46 @@ export const MinhasHospedagensScreen = ({ onNovaHospedagem, onEditarHospedagem }
                 />
               ))
             ) : (
-              <div
-                style={{
-                  textAlign: 'center',
-                  padding: '48px 16px',
-                  backgroundColor: THEME.colors.surface,
-                  borderRadius: THEME.borderRadius.xl,
-                  border: `1px dashed ${THEME.colors.border}`,
-                }}
-              >
-                <div style={{ fontSize: 36, marginBottom: 8 }}>🏡</div>
-                <h3 style={{ margin: '0 0 6px', fontSize: 16, color: THEME.colors.textMain }}>
-                  Nenhuma acomodação encontrada
-                </h3>
-                <p style={{ margin: '0 0 16px', fontSize: 13, color: THEME.colors.textMuted }}>
+              <View style={styles.vazioBox}>
+                <Text style={styles.vazioIcone}>🏡</Text>
+                <Text style={styles.vazioTitulo}>Nenhuma acomodação encontrada</Text>
+                <Text style={styles.vazioDescricao}>
                   Cadastre o seu primeiro imóvel para começar a receber reservas.
-                </p>
-                <button
-                  onClick={onNovaHospedagem}
-                  style={{
-                    padding: '10px 18px',
-                    borderRadius: THEME.borderRadius.lg,
-                    backgroundColor: THEME.colors.primary,
-                    color: '#FFF',
-                    border: 'none',
-                    fontWeight: '600',
-                    cursor: 'pointer',
-                  }}
-                >
-                  + Nova Hospedagem
-                </button>
-              </div>
+                </Text>
+                <TouchableOpacity onPress={onNovaHospedagem} style={styles.vazioBotao}>
+                  <Text style={styles.vazioBotaoTexto}>+ Nova Hospedagem</Text>
+                </TouchableOpacity>
+              </View>
             )}
           </>
         ) : abaAtiva === 'reservas' ? (
-          <div
-            style={{
-              textAlign: 'center',
-              padding: '48px 16px',
-              backgroundColor: THEME.colors.surface,
-              borderRadius: THEME.borderRadius.xl,
-              border: `1px solid ${THEME.colors.border}`,
-            }}
-          >
-            <div style={{ fontSize: 36, marginBottom: 8 }}>📅</div>
-            <h3 style={{ margin: '0 0 6px', fontSize: 16, color: THEME.colors.textMain }}>
-              Reservas Recebidas
-            </h3>
-            <p style={{ margin: 0, fontSize: 13, color: THEME.colors.textMuted }}>
+          <View style={styles.cardInformativo}>
+            <Text style={styles.vazioIcone}>📅</Text>
+            <Text style={styles.vazioTitulo}>Reservas Recebidas</Text>
+            <Text style={styles.vazioDescricao}>
               Acompanhe as reservas confirmadas e solicitações dos hóspedes para suas acomodações.
-            </p>
-          </div>
+            </Text>
+          </View>
         ) : (
-          <div
-            style={{
-              textAlign: 'center',
-              padding: '48px 16px',
-              backgroundColor: THEME.colors.surface,
-              borderRadius: THEME.borderRadius.xl,
-              border: `1px solid ${THEME.colors.border}`,
-            }}
-          >
-            <div style={{ fontSize: 36, marginBottom: 8 }}>⭐</div>
-            <h3 style={{ margin: '0 0 6px', fontSize: 16, color: THEME.colors.textMain }}>
-              Avaliações dos Hóspedes
-            </h3>
-            <p style={{ margin: 0, fontSize: 13, color: THEME.colors.textMuted }}>
+          <View style={styles.cardInformativo}>
+            <Text style={styles.vazioIcone}>⭐</Text>
+            <Text style={styles.vazioTitulo}>Avaliações dos Hóspedes</Text>
+            <Text style={styles.vazioDescricao}>
               Feedbacks, notas e comentários deixados por hóspedes que se hospedaram em seus imóveis.
-            </p>
-          </div>
+            </Text>
+          </View>
         )}
-      </div>
+      </ScrollView>
 
-      {/* FAB: Botão Flutuante (+) Conforme Wireframe Oficial (FAB: nova hospedagem) */}
-      <button
-        onClick={onNovaHospedagem}
-        title="Cadastrar nova hospedagem"
-        aria-label="Cadastrar nova hospedagem"
-        data-testid="fab-nova-hospedagem"
-        style={{
-          position: 'fixed',
-          bottom: 84,
-          right: 20,
-          width: 58,
-          height: 58,
-          borderRadius: '50%',
-          backgroundColor: THEME.colors.textMain, // '#0F172A' tom escuro do wireframe
-          color: '#FFFFFF',
-          border: 'none',
-          boxShadow: '0 6px 16px rgba(15, 23, 42, 0.35)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          fontSize: 28,
-          fontWeight: '300',
-          cursor: 'pointer',
-          zIndex: 90,
-        }}
+      <TouchableOpacity
+        onPress={onNovaHospedagem}
+        accessibilityLabel="Cadastrar nova hospedagem"
+        testID="fab-nova-hospedagem"
+        style={styles.fab}
       >
-        +
-      </button>
+        <Text style={styles.fabTexto}>+</Text>
+      </TouchableOpacity>
 
-      {/* Modais de Bloqueio de Datas e Confirmação de Exclusão */}
       <GerenciarBloqueioModal
         isOpen={Boolean(hospedagemBloqueio)}
         hospedagem={hospedagemBloqueio}
@@ -368,8 +265,176 @@ export const MinhasHospedagensScreen = ({ onNovaHospedagem, onEditarHospedagem }
           carregarHospedagens();
         }}
       />
-    </div>
+    </View>
   );
 };
+
+const styles = StyleSheet.create({
+  tela: {
+    flex: 1,
+    backgroundColor: THEME.colors.background,
+  },
+  header: {
+    backgroundColor: THEME.colors.surface,
+    paddingHorizontal: 20,
+    paddingTop: 16,
+    paddingBottom: 12,
+    borderBottomWidth: 1,
+    borderBottomColor: THEME.colors.border,
+  },
+  headerLinha: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  titulo: {
+    fontSize: 22,
+    fontWeight: '700',
+    color: THEME.colors.textMain,
+  },
+  badgeConexao: {
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: THEME.borderRadius.full,
+  },
+  badgeConexaoTexto: {
+    fontSize: 11,
+    fontWeight: '600',
+  },
+  abasLinha: {
+    flexDirection: 'row',
+    gap: 8,
+    marginTop: 14,
+  },
+  abaChip: {
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    borderRadius: THEME.borderRadius.full,
+  },
+  abaChipTexto: {
+    fontSize: 13,
+    fontWeight: '600',
+  },
+  conteudo: {
+    flex: 1,
+    paddingHorizontal: 20,
+    paddingTop: 16,
+  },
+  feedbackSucesso: {
+    backgroundColor: THEME.colors.successBg,
+    padding: 10,
+    borderRadius: THEME.borderRadius.md,
+    marginBottom: 12,
+  },
+  feedbackSucessoTexto: {
+    color: THEME.colors.success,
+    fontSize: 13,
+    fontWeight: '600',
+  },
+  inputBusca: {
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    borderRadius: THEME.borderRadius.lg,
+    borderWidth: 1,
+    borderColor: THEME.colors.border,
+    backgroundColor: THEME.colors.surface,
+    fontSize: 14,
+    color: THEME.colors.textMain,
+    marginBottom: 10,
+  },
+  filtrosLinha: {
+    flexDirection: 'row',
+    gap: 6,
+  },
+  filtroChip: {
+    paddingHorizontal: 12,
+    paddingVertical: 5,
+    borderRadius: THEME.borderRadius.full,
+    borderWidth: 1,
+  },
+  filtroChipTexto: {
+    fontSize: 12,
+    fontWeight: '600',
+  },
+  carregandoBox: {
+    alignItems: 'center',
+    paddingVertical: 40,
+    gap: 8,
+  },
+  carregandoTexto: {
+    color: THEME.colors.textMuted,
+    fontSize: 14,
+  },
+  vazioBox: {
+    alignItems: 'center',
+    paddingVertical: 48,
+    paddingHorizontal: 16,
+    backgroundColor: THEME.colors.surface,
+    borderRadius: THEME.borderRadius.xl,
+    borderWidth: 1,
+    borderStyle: 'dashed',
+    borderColor: THEME.colors.border,
+  },
+  cardInformativo: {
+    alignItems: 'center',
+    paddingVertical: 48,
+    paddingHorizontal: 16,
+    backgroundColor: THEME.colors.surface,
+    borderRadius: THEME.borderRadius.xl,
+    borderWidth: 1,
+    borderColor: THEME.colors.border,
+  },
+  vazioIcone: {
+    fontSize: 36,
+    marginBottom: 8,
+  },
+  vazioTitulo: {
+    fontSize: 16,
+    fontWeight: '700',
+    color: THEME.colors.textMain,
+    marginBottom: 6,
+    textAlign: 'center',
+  },
+  vazioDescricao: {
+    fontSize: 13,
+    color: THEME.colors.textMuted,
+    textAlign: 'center',
+    marginBottom: 16,
+  },
+  vazioBotao: {
+    paddingHorizontal: 18,
+    paddingVertical: 10,
+    borderRadius: THEME.borderRadius.lg,
+    backgroundColor: THEME.colors.primary,
+  },
+  vazioBotaoTexto: {
+    color: '#FFFFFF',
+    fontWeight: '600',
+    fontSize: 14,
+  },
+  fab: {
+    position: 'absolute',
+    bottom: 24,
+    right: 20,
+    width: 58,
+    height: 58,
+    borderRadius: 29,
+    backgroundColor: THEME.colors.textMain,
+    alignItems: 'center',
+    justifyContent: 'center',
+    elevation: 6,
+    shadowColor: '#0F172A',
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.35,
+    shadowRadius: 16,
+    zIndex: 90,
+  },
+  fabTexto: {
+    color: '#FFFFFF',
+    fontSize: 28,
+    fontWeight: '300',
+    lineHeight: 32,
+  },
+});
 
 export default MinhasHospedagensScreen;

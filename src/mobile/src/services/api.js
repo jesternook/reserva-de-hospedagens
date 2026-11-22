@@ -1,9 +1,11 @@
 import axios from 'axios';
+import { Platform } from 'react-native';
 import mobileStorage from './storage';
 
-// URL base da API REST (.NET Backend)
-// Em emulador Android usa 10.0.2.2, em iOS/Web usa localhost
-export const DEFAULT_API_URL = 'http://localhost:5000/api/v1';
+// emulador Android acessa o host via 10.0.2.2; em dispositivo físico use EXPO_PUBLIC_API_URL
+const DEV_HOST = Platform.OS === 'android' ? '10.0.2.2' : 'localhost';
+export const DEFAULT_API_URL =
+  process.env.EXPO_PUBLIC_API_URL || `http://${DEV_HOST}:5000/api/v1`;
 
 const api = axios.create({
   baseURL: DEFAULT_API_URL,

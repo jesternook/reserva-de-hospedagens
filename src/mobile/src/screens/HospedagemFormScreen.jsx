@@ -1,7 +1,28 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
+import {
+  View,
+  Text,
+  TextInput,
+  ScrollView,
+  TouchableOpacity,
+  KeyboardAvoidingView,
+  Platform,
+  StyleSheet,
+} from 'react-native';
 import { THEME } from '../constants/theme';
 import gestaoHospedagemService from '../services/gestaoHospedagemService';
 import PhotoUploader from '../components/PhotoUploader';
+
+const CampoTexto = ({ rotulo, ...props }) => (
+  <View style={styles.campo}>
+    <Text style={styles.rotulo}>{rotulo}</Text>
+    <TextInput
+      style={styles.input}
+      placeholderTextColor={THEME.colors.textSubtle}
+      {...props}
+    />
+  </View>
+);
 
 export const HospedagemFormScreen = ({ hospedagemParaEditar, onVoltar, onSalvo }) => {
   const isEdicao = Boolean(hospedagemParaEditar);
@@ -11,8 +32,7 @@ export const HospedagemFormScreen = ({ hospedagemParaEditar, onVoltar, onSalvo }
   const [precoPorNoite, setPrecoPorNoite] = useState(hospedagemParaEditar?.precoPorNoite?.toString() || '');
   const [capacidadeHospedes, setCapacidadeHospedes] = useState(hospedagemParaEditar?.capacidadeHospedes?.toString() || '2');
   const [status, setStatus] = useState(hospedagemParaEditar?.status || 'PUBLICADO');
-  
-  // Endereço
+
   const [cep, setCep] = useState(hospedagemParaEditar?.cep || '');
   const [logradouro, setLogradouro] = useState(hospedagemParaEditar?.logradouro || '');
   const [numero, setNumero] = useState(hospedagemParaEditar?.numero || '');
@@ -21,7 +41,6 @@ export const HospedagemFormScreen = ({ hospedagemParaEditar, onVoltar, onSalvo }
   const [cidade, setCidade] = useState(hospedagemParaEditar?.cidade || '');
   const [estado, setEstado] = useState(hospedagemParaEditar?.estado || 'MG');
 
-  // Fotos
   const [fotos, setFotos] = useState(
     hospedagemParaEditar?.fotos?.map((f) => f.url) || [
       'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=800&q=80',
@@ -31,8 +50,7 @@ export const HospedagemFormScreen = ({ hospedagemParaEditar, onVoltar, onSalvo }
   const [carregando, setCarregando] = useState(false);
   const [erro, setErro] = useState(null);
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  const handleSubmit = async () => {
     setErro(null);
 
     if (!titulo || titulo.trim().length < 5) {
@@ -101,353 +119,311 @@ export const HospedagemFormScreen = ({ hospedagemParaEditar, onVoltar, onSalvo }
   };
 
   return (
-    <div
-      style={{
-        backgroundColor: THEME.colors.background,
-        minHeight: '100vh',
-        display: 'flex',
-        flexDirection: 'column',
-      }}
-      data-testid="screen-formulario-hospedagem"
-    >
-      {/* Header Fixo do Mobile */}
-      <div
-        style={{
-          backgroundColor: THEME.colors.surface,
-          padding: '16px 20px',
-          borderBottom: `1px solid ${THEME.colors.border}`,
-          display: 'flex',
-          alignItems: 'center',
-          gap: 12,
-          position: 'sticky',
-          top: 0,
-          zIndex: 10,
-        }}
-      >
-        <button
-          onClick={onVoltar}
-          aria-label="Voltar"
-          style={{
-            background: 'none',
-            border: 'none',
-            fontSize: 22,
-            color: THEME.colors.textMain,
-            cursor: 'pointer',
-            padding: 4,
-          }}
-        >
-          ←
-        </button>
-        <h1 style={{ margin: 0, fontSize: 18, fontWeight: '700', color: THEME.colors.textMain }}>
+    <View style={styles.tela} testID="screen-formulario-hospedagem">
+      <View style={styles.header}>
+        <TouchableOpacity onPress={onVoltar} accessibilityLabel="Voltar" style={styles.botaoVoltar}>
+          <Text style={styles.botaoVoltarTexto}>←</Text>
+        </TouchableOpacity>
+        <Text style={styles.headerTitulo}>
           {isEdicao ? 'Editar Hospedagem' : 'Cadastrar Hospedagem'}
-        </h1>
-      </div>
+        </Text>
+      </View>
 
-      {/* Conteúdo do Formulário Rolável */}
-      <form onSubmit={handleSubmit} style={{ padding: 16, flex: 1, maxWidth: 600, margin: '0 auto', width: '100%', boxSizing: 'border-box' }}>
-        {erro && (
-          <div
-            style={{
-              backgroundColor: THEME.colors.dangerBg,
-              color: THEME.colors.danger,
-              padding: 12,
-              borderRadius: THEME.borderRadius.md,
-              fontSize: 13,
-              marginBottom: 16,
-              fontWeight: '500',
-            }}
-          >
-            {erro}
-          </div>
-        )}
+      <KeyboardAvoidingView
+        style={{ flex: 1 }}
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      >
+        <ScrollView style={styles.formulario} contentContainerStyle={{ paddingBottom: 48 }}>
+          {erro && (
+            <View style={styles.erroBox}>
+              <Text style={styles.erroTexto}>{erro}</Text>
+            </View>
+          )}
 
-        {/* Integração de Fotos (Câmera / Galeria) */}
-        <PhotoUploader fotos={fotos} onFotosChange={setFotos} />
+          <PhotoUploader fotos={fotos} onFotosChange={setFotos} />
 
-        {/* Seção Dados Básicos */}
-        <div style={{ backgroundColor: THEME.colors.surface, borderRadius: THEME.borderRadius.xl, padding: 16, marginBottom: 16, border: `1px solid ${THEME.colors.border}` }}>
-          <h2 style={{ fontSize: 15, fontWeight: '700', margin: '0 0 12px', color: THEME.colors.textMain }}>
-            Informações Gerais
-          </h2>
+          <View style={styles.secao}>
+            <Text style={styles.secaoTitulo}>Informações Gerais</Text>
 
-          <div style={{ marginBottom: 12 }}>
-            <label style={{ display: 'block', fontSize: 13, fontWeight: '600', marginBottom: 4, color: THEME.colors.textMain }}>
-              Título do Anúncio *
-            </label>
-            <input
-              type="text"
+            <CampoTexto
+              rotulo="Título do Anúncio *"
               placeholder="Ex: Chalé na Serra com Vista Panorâmica"
               value={titulo}
-              onChange={(e) => setTitulo(e.target.value)}
-              required
+              onChangeText={setTitulo}
               maxLength={100}
-              style={{
-                width: '100%',
-                padding: '10px 12px',
-                borderRadius: THEME.borderRadius.md,
-                border: `1px solid ${THEME.colors.border}`,
-                fontSize: 14,
-                boxSizing: 'border-box',
-              }}
             />
-          </div>
 
-          <div style={{ marginBottom: 12 }}>
-            <label style={{ display: 'block', fontSize: 13, fontWeight: '600', marginBottom: 4, color: THEME.colors.textMain }}>
-              Descrição
-            </label>
-            <textarea
-              placeholder="Descreva as comodidades, diferenciais e ambiente..."
-              value={descricao}
-              onChange={(e) => setDescricao(e.target.value)}
-              rows={3}
-              maxLength={500}
-              style={{
-                width: '100%',
-                padding: '10px 12px',
-                borderRadius: THEME.borderRadius.md,
-                border: `1px solid ${THEME.colors.border}`,
-                fontSize: 14,
-                boxSizing: 'border-box',
-                fontFamily: 'inherit',
-              }}
-            />
-          </div>
-
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-            <div>
-              <label style={{ display: 'block', fontSize: 13, fontWeight: '600', marginBottom: 4, color: THEME.colors.textMain }}>
-                Diária (R$) *
-              </label>
-              <input
-                type="number"
-                step="0.01"
-                placeholder="Ex: 350.00"
-                value={precoPorNoite}
-                onChange={(e) => setPrecoPorNoite(e.target.value)}
-                required
-                style={{
-                  width: '100%',
-                  padding: '10px 12px',
-                  borderRadius: THEME.borderRadius.md,
-                  border: `1px solid ${THEME.colors.border}`,
-                  fontSize: 14,
-                  boxSizing: 'border-box',
-                }}
+            <View style={styles.campo}>
+              <Text style={styles.rotulo}>Descrição</Text>
+              <TextInput
+                placeholder="Descreva as comodidades, diferenciais e ambiente..."
+                placeholderTextColor={THEME.colors.textSubtle}
+                value={descricao}
+                onChangeText={setDescricao}
+                multiline
+                numberOfLines={3}
+                maxLength={500}
+                style={[styles.input, styles.inputMultilinha]}
               />
-            </div>
+            </View>
 
-            <div>
-              <label style={{ display: 'block', fontSize: 13, fontWeight: '600', marginBottom: 4, color: THEME.colors.textMain }}>
-                Capacidade (Hóspedes) *
-              </label>
-              <input
-                type="number"
-                min="1"
-                value={capacidadeHospedes}
-                onChange={(e) => setCapacidadeHospedes(e.target.value)}
-                required
-                style={{
-                  width: '100%',
-                  padding: '10px 12px',
-                  borderRadius: THEME.borderRadius.md,
-                  border: `1px solid ${THEME.colors.border}`,
-                  fontSize: 14,
-                  boxSizing: 'border-box',
-                }}
-              />
-            </div>
-          </div>
+            <View style={styles.linhaDupla}>
+              <View style={{ flex: 1 }}>
+                <CampoTexto
+                  rotulo="Diária (R$) *"
+                  placeholder="Ex: 350.00"
+                  value={precoPorNoite}
+                  onChangeText={setPrecoPorNoite}
+                  keyboardType="decimal-pad"
+                />
+              </View>
+              <View style={{ flex: 1 }}>
+                <CampoTexto
+                  rotulo="Capacidade (Hóspedes) *"
+                  value={capacidadeHospedes}
+                  onChangeText={setCapacidadeHospedes}
+                  keyboardType="number-pad"
+                />
+              </View>
+            </View>
 
-          {isEdicao && (
-            <div style={{ marginTop: 12 }}>
-              <label style={{ display: 'block', fontSize: 13, fontWeight: '600', marginBottom: 4, color: THEME.colors.textMain }}>
-                Status do Anúncio
-              </label>
-              <select
-                value={status}
-                onChange={(e) => setStatus(e.target.value)}
-                style={{
-                  width: '100%',
-                  padding: '10px 12px',
-                  borderRadius: THEME.borderRadius.md,
-                  border: `1px solid ${THEME.colors.border}`,
-                  fontSize: 14,
-                  boxSizing: 'border-box',
-                  backgroundColor: '#FFF',
-                }}
-              >
-                <option value="PUBLICADO">PUBLICADO (Visível nas buscas)</option>
-                <option value="PAUSADO">PAUSADO (Oculto temporariamente)</option>
-              </select>
-            </div>
-          )}
-        </div>
+            {isEdicao && (
+              <View style={styles.campo}>
+                <Text style={styles.rotulo}>Status do Anúncio</Text>
+                <View style={styles.statusLinha}>
+                  {[
+                    { id: 'PUBLICADO', label: 'PUBLICADO (Visível nas buscas)' },
+                    { id: 'PAUSADO', label: 'PAUSADO (Oculto temporariamente)' },
+                  ].map((opcao) => {
+                    const selecionado = status === opcao.id;
+                    return (
+                      <TouchableOpacity
+                        key={opcao.id}
+                        onPress={() => setStatus(opcao.id)}
+                        style={[
+                          styles.statusOpcao,
+                          {
+                            borderColor: selecionado ? THEME.colors.primary : THEME.colors.border,
+                            backgroundColor: selecionado
+                              ? THEME.colors.primaryLight
+                              : THEME.colors.surface,
+                          },
+                        ]}
+                      >
+                        <Text
+                          style={[
+                            styles.statusOpcaoTexto,
+                            { color: selecionado ? THEME.colors.primary : THEME.colors.textMuted },
+                          ]}
+                        >
+                          {opcao.label}
+                        </Text>
+                      </TouchableOpacity>
+                    );
+                  })}
+                </View>
+              </View>
+            )}
+          </View>
 
-        {/* Seção Endereço (para novos cadastros) */}
-        {!isEdicao && (
-          <div style={{ backgroundColor: THEME.colors.surface, borderRadius: THEME.borderRadius.xl, padding: 16, marginBottom: 16, border: `1px solid ${THEME.colors.border}` }}>
-            <h2 style={{ fontSize: 15, fontWeight: '700', margin: '0 0 12px', color: THEME.colors.textMain }}>
-              Localização
-            </h2>
+          {!isEdicao && (
+            <View style={styles.secao}>
+              <Text style={styles.secaoTitulo}>Localização</Text>
 
-            <div style={{ marginBottom: 12 }}>
-              <label style={{ display: 'block', fontSize: 13, fontWeight: '600', marginBottom: 4, color: THEME.colors.textMain }}>
-                CEP (8 dígitos) *
-              </label>
-              <input
-                type="text"
+              <CampoTexto
+                rotulo="CEP (8 dígitos) *"
                 placeholder="Ex: 35400000"
                 value={cep}
-                onChange={(e) => setCep(e.target.value)}
+                onChangeText={setCep}
                 maxLength={8}
-                required
-                style={{
-                  width: '100%',
-                  padding: '10px 12px',
-                  borderRadius: THEME.borderRadius.md,
-                  border: `1px solid ${THEME.colors.border}`,
-                  fontSize: 14,
-                  boxSizing: 'border-box',
-                }}
+                keyboardType="number-pad"
               />
-            </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: 12, marginBottom: 12 }}>
-              <div>
-                <label style={{ display: 'block', fontSize: 13, fontWeight: '600', marginBottom: 4, color: THEME.colors.textMain }}>
-                  Logradouro *
-                </label>
-                <input
-                  type="text"
-                  placeholder="Rua, Avenida, Estrada..."
-                  value={logradouro}
-                  onChange={(e) => setLogradouro(e.target.value)}
-                  required
-                  style={{
-                    width: '100%',
-                    padding: '10px 12px',
-                    borderRadius: THEME.borderRadius.md,
-                    border: `1px solid ${THEME.colors.border}`,
-                    fontSize: 14,
-                    boxSizing: 'border-box',
-                  }}
-                />
-              </div>
+              <View style={styles.linhaDupla}>
+                <View style={{ flex: 2 }}>
+                  <CampoTexto
+                    rotulo="Logradouro *"
+                    placeholder="Rua, Avenida, Estrada..."
+                    value={logradouro}
+                    onChangeText={setLogradouro}
+                  />
+                </View>
+                <View style={{ flex: 1 }}>
+                  <CampoTexto
+                    rotulo="Número *"
+                    placeholder="Ex: 120"
+                    value={numero}
+                    onChangeText={setNumero}
+                  />
+                </View>
+              </View>
 
-              <div>
-                <label style={{ display: 'block', fontSize: 13, fontWeight: '600', marginBottom: 4, color: THEME.colors.textMain }}>
-                  Número *
-                </label>
-                <input
-                  type="text"
-                  placeholder="Ex: 120"
-                  value={numero}
-                  onChange={(e) => setNumero(e.target.value)}
-                  required
-                  style={{
-                    width: '100%',
-                    padding: '10px 12px',
-                    borderRadius: THEME.borderRadius.md,
-                    border: `1px solid ${THEME.colors.border}`,
-                    fontSize: 14,
-                    boxSizing: 'border-box',
-                  }}
-                />
-              </div>
-            </div>
+              <CampoTexto
+                rotulo="Complemento"
+                placeholder="Apto, bloco, chalé... (opcional)"
+                value={complemento}
+                onChangeText={setComplemento}
+              />
 
-            <div style={{ marginBottom: 12 }}>
-              <label style={{ display: 'block', fontSize: 13, fontWeight: '600', marginBottom: 4, color: THEME.colors.textMain }}>
-                Bairro *
-              </label>
-              <input
-                type="text"
+              <CampoTexto
+                rotulo="Bairro *"
                 placeholder="Ex: Centro"
                 value={bairro}
-                onChange={(e) => setBairro(e.target.value)}
-                required
-                style={{
-                  width: '100%',
-                  padding: '10px 12px',
-                  borderRadius: THEME.borderRadius.md,
-                  border: `1px solid ${THEME.colors.border}`,
-                  fontSize: 14,
-                  boxSizing: 'border-box',
-                }}
+                onChangeText={setBairro}
               />
-            </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: 12 }}>
-              <div>
-                <label style={{ display: 'block', fontSize: 13, fontWeight: '600', marginBottom: 4, color: THEME.colors.textMain }}>
-                  Cidade *
-                </label>
-                <input
-                  type="text"
-                  placeholder="Ex: Tiradentes"
-                  value={cidade}
-                  onChange={(e) => setCidade(e.target.value)}
-                  required
-                  style={{
-                    width: '100%',
-                    padding: '10px 12px',
-                    borderRadius: THEME.borderRadius.md,
-                    border: `1px solid ${THEME.colors.border}`,
-                    fontSize: 14,
-                    boxSizing: 'border-box',
-                  }}
-                />
-              </div>
+              <View style={styles.linhaDupla}>
+                <View style={{ flex: 2 }}>
+                  <CampoTexto
+                    rotulo="Cidade *"
+                    placeholder="Ex: Tiradentes"
+                    value={cidade}
+                    onChangeText={setCidade}
+                  />
+                </View>
+                <View style={{ flex: 1 }}>
+                  <CampoTexto
+                    rotulo="UF *"
+                    placeholder="MG"
+                    maxLength={2}
+                    value={estado}
+                    onChangeText={(texto) => setEstado(texto.toUpperCase())}
+                    autoCapitalize="characters"
+                  />
+                </View>
+              </View>
+            </View>
+          )}
 
-              <div>
-                <label style={{ display: 'block', fontSize: 13, fontWeight: '600', marginBottom: 4, color: THEME.colors.textMain }}>
-                  UF *
-                </label>
-                <input
-                  type="text"
-                  placeholder="MG"
-                  maxLength={2}
-                  value={estado}
-                  onChange={(e) => setEstado(e.target.value.toUpperCase())}
-                  required
-                  style={{
-                    width: '100%',
-                    padding: '10px 12px',
-                    borderRadius: THEME.borderRadius.md,
-                    border: `1px solid ${THEME.colors.border}`,
-                    fontSize: 14,
-                    boxSizing: 'border-box',
-                  }}
-                />
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* Botão de Envio Touch */}
-        <button
-          type="submit"
-          disabled={carregando}
-          style={{
-            width: '100%',
-            padding: '14px',
-            backgroundColor: THEME.colors.primary,
-            color: '#FFFFFF',
-            border: 'none',
-            borderRadius: THEME.borderRadius.lg,
-            fontSize: 16,
-            fontWeight: '700',
-            cursor: 'pointer',
-            boxShadow: '0 4px 12px rgba(30, 58, 138, 0.25)',
-            marginBottom: 24,
-          }}
-        >
-          {carregando ? 'Salvando Acomodação...' : isEdicao ? 'Salvar Alterações' : 'Cadastrar Hospedagem'}
-        </button>
-      </form>
-    </div>
+          <TouchableOpacity
+            onPress={handleSubmit}
+            disabled={carregando}
+            style={[styles.botaoSalvar, carregando && { opacity: 0.7 }]}
+            testID="botao-salvar-hospedagem"
+          >
+            <Text style={styles.botaoSalvarTexto}>
+              {carregando ? 'Salvando Acomodação...' : isEdicao ? 'Salvar Alterações' : 'Cadastrar Hospedagem'}
+            </Text>
+          </TouchableOpacity>
+        </ScrollView>
+      </KeyboardAvoidingView>
+    </View>
   );
 };
+
+const styles = StyleSheet.create({
+  tela: {
+    flex: 1,
+    backgroundColor: THEME.colors.background,
+  },
+  header: {
+    backgroundColor: THEME.colors.surface,
+    paddingHorizontal: 20,
+    paddingVertical: 16,
+    borderBottomWidth: 1,
+    borderBottomColor: THEME.colors.border,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+  },
+  botaoVoltar: {
+    padding: 4,
+  },
+  botaoVoltarTexto: {
+    fontSize: 22,
+    color: THEME.colors.textMain,
+  },
+  headerTitulo: {
+    fontSize: 18,
+    fontWeight: '700',
+    color: THEME.colors.textMain,
+  },
+  formulario: {
+    flex: 1,
+    padding: 16,
+  },
+  erroBox: {
+    backgroundColor: THEME.colors.dangerBg,
+    padding: 12,
+    borderRadius: THEME.borderRadius.md,
+    marginBottom: 16,
+  },
+  erroTexto: {
+    color: THEME.colors.danger,
+    fontSize: 13,
+    fontWeight: '500',
+  },
+  secao: {
+    backgroundColor: THEME.colors.surface,
+    borderRadius: THEME.borderRadius.xl,
+    padding: 16,
+    marginBottom: 16,
+    borderWidth: 1,
+    borderColor: THEME.colors.border,
+  },
+  secaoTitulo: {
+    fontSize: 15,
+    fontWeight: '700',
+    marginBottom: 12,
+    color: THEME.colors.textMain,
+  },
+  campo: {
+    marginBottom: 12,
+  },
+  rotulo: {
+    fontSize: 13,
+    fontWeight: '600',
+    marginBottom: 4,
+    color: THEME.colors.textMain,
+  },
+  input: {
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    borderRadius: THEME.borderRadius.md,
+    borderWidth: 1,
+    borderColor: THEME.colors.border,
+    backgroundColor: THEME.colors.surface,
+    fontSize: 14,
+    color: THEME.colors.textMain,
+  },
+  inputMultilinha: {
+    minHeight: 72,
+    textAlignVertical: 'top',
+  },
+  linhaDupla: {
+    flexDirection: 'row',
+    gap: 12,
+  },
+  statusLinha: {
+    gap: 8,
+  },
+  statusOpcao: {
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    borderRadius: THEME.borderRadius.md,
+    borderWidth: 1,
+  },
+  statusOpcaoTexto: {
+    fontSize: 13,
+    fontWeight: '600',
+  },
+  botaoSalvar: {
+    paddingVertical: 14,
+    backgroundColor: THEME.colors.primary,
+    borderRadius: THEME.borderRadius.lg,
+    alignItems: 'center',
+    marginBottom: 24,
+    elevation: 4,
+    shadowColor: '#1E3A8A',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.25,
+    shadowRadius: 12,
+  },
+  botaoSalvarTexto: {
+    color: '#FFFFFF',
+    fontSize: 16,
+    fontWeight: '700',
+  },
+});
 
 export default HospedagemFormScreen;

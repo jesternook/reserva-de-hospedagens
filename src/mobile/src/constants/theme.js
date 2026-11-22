@@ -24,7 +24,7 @@ export const THEME = {
     dangerBg: '#FEE2E2',
   },
   typography: {
-    family: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+    family: 'System',
     title: { fontSize: 20, fontWeight: '700', lineHeight: 26 },
     subtitle: { fontSize: 16, fontWeight: '600', lineHeight: 22 },
     body: { fontSize: 14, fontWeight: '400', lineHeight: 20 },

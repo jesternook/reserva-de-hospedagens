@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { View, Text, TouchableOpacity, Modal, StyleSheet } from 'react-native';
 import { THEME } from '../constants/theme';
 import gestaoHospedagemService from '../services/gestaoHospedagemService';
 
@@ -23,112 +24,140 @@ export const ConfirmarExclusaoModal = ({ isOpen, onClose, hospedagem, onSucesso 
   };
 
   return (
-    <div
-      style={{
-        position: 'fixed',
-        inset: 0,
-        backgroundColor: 'rgba(15, 23, 42, 0.6)',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: THEME.spacing.md,
-        zIndex: 9999,
-      }}
-      data-testid="modal-confirmar-exclusao"
-    >
-      <div
-        style={{
-          width: '100%',
-          maxWidth: 400,
-          backgroundColor: THEME.colors.surface,
-          borderRadius: THEME.borderRadius.xl,
-          padding: THEME.spacing.lg,
-          boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.2)',
-          textAlign: 'center',
-        }}
-      >
-        <div
-          style={{
-            width: 48,
-            height: 48,
-            borderRadius: '50%',
-            backgroundColor: THEME.colors.dangerBg,
-            color: THEME.colors.danger,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            margin: '0 auto 16px',
-            fontSize: 22,
-            fontWeight: 'bold',
-          }}
-        >
-          ⚠️
-        </div>
+    <Modal visible transparent animationType="fade" onRequestClose={onClose}>
+      <View style={styles.overlay} testID="modal-confirmar-exclusao">
+        <View style={styles.caixa}>
+          <View style={styles.iconeAlerta}>
+            <Text style={styles.iconeAlertaTexto}>⚠️</Text>
+          </View>
 
-        <h2 style={{ margin: '0 0 8px', fontSize: 18, fontWeight: '700', color: THEME.colors.textMain }}>
-          Desativar Acomodação?
-        </h2>
+          <Text style={styles.tituloModal}>Desativar Acomodação?</Text>
 
-        <p style={{ margin: '0 0 16px', fontSize: 14, color: THEME.colors.textMuted, lineHeight: 1.4 }}>
-          Tem certeza de que deseja desativar <strong>{hospedagem.titulo}</strong>? O anúncio não será mais exibido nas buscas públicas, mantendo o histórico de reservas anteriores.
-        </p>
+          <Text style={styles.descricao}>
+            Tem certeza de que deseja desativar{' '}
+            <Text style={styles.destaque}>{hospedagem.titulo}</Text>? O anúncio não será mais
+            exibido nas buscas públicas, mantendo o histórico de reservas anteriores.
+          </Text>
 
-        {erro && (
-          <div
-            style={{
-              backgroundColor: THEME.colors.dangerBg,
-              color: THEME.colors.danger,
-              padding: 10,
-              borderRadius: THEME.borderRadius.md,
-              fontSize: 13,
-              marginBottom: 16,
-              textAlign: 'left',
-            }}
-          >
-            {erro}
-          </div>
-        )}
+          {erro && (
+            <View style={styles.erroBox}>
+              <Text style={styles.erroTexto}>{erro}</Text>
+            </View>
+          )}
 
-        <div style={{ display: 'flex', gap: 10 }}>
-          <button
-            type="button"
-            onClick={onClose}
-            disabled={carregando}
-            style={{
-              flex: 1,
-              padding: '12px',
-              borderRadius: THEME.borderRadius.md,
-              border: `1px solid ${THEME.colors.border}`,
-              backgroundColor: THEME.colors.surface,
-              color: THEME.colors.textMain,
-              fontWeight: '600',
-              cursor: 'pointer',
-            }}
-          >
-            Cancelar
-          </button>
+          <View style={styles.linhaBotoes}>
+            <TouchableOpacity
+              onPress={onClose}
+              disabled={carregando}
+              style={styles.botaoCancelar}
+            >
+              <Text style={styles.botaoCancelarTexto}>Cancelar</Text>
+            </TouchableOpacity>
 
-          <button
-            type="button"
-            onClick={handleExcluir}
-            disabled={carregando}
-            style={{
-              flex: 1,
-              padding: '12px',
-              borderRadius: THEME.borderRadius.md,
-              border: 'none',
-              backgroundColor: THEME.colors.danger,
-              color: '#FFFFFF',
-              fontWeight: '700',
-              cursor: 'pointer',
-            }}
-          >
-            {carregando ? 'Desativando...' : 'Sim, Desativar'}
-          </button>
-        </div>
-      </div>
-    </div>
+            <TouchableOpacity
+              onPress={handleExcluir}
+              disabled={carregando}
+              style={[styles.botaoConfirmar, carregando && { opacity: 0.7 }]}
+            >
+              <Text style={styles.botaoConfirmarTexto}>
+                {carregando ? 'Desativando...' : 'Sim, Desativar'}
+              </Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </View>
+    </Modal>
   );
 };
+
+const styles = StyleSheet.create({
+  overlay: {
+    flex: 1,
+    backgroundColor: 'rgba(15, 23, 42, 0.6)',
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: THEME.spacing.md,
+  },
+  caixa: {
+    width: '100%',
+    maxWidth: 400,
+    backgroundColor: THEME.colors.surface,
+    borderRadius: THEME.borderRadius.xl,
+    padding: THEME.spacing.lg,
+    alignItems: 'center',
+  },
+  iconeAlerta: {
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    backgroundColor: THEME.colors.dangerBg,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 16,
+  },
+  iconeAlertaTexto: {
+    fontSize: 22,
+  },
+  tituloModal: {
+    fontSize: 18,
+    fontWeight: '700',
+    color: THEME.colors.textMain,
+    marginBottom: 8,
+    textAlign: 'center',
+  },
+  descricao: {
+    fontSize: 14,
+    color: THEME.colors.textMuted,
+    lineHeight: 20,
+    textAlign: 'center',
+    marginBottom: 16,
+  },
+  destaque: {
+    fontWeight: '700',
+    color: THEME.colors.textMain,
+  },
+  erroBox: {
+    alignSelf: 'stretch',
+    backgroundColor: THEME.colors.dangerBg,
+    padding: 10,
+    borderRadius: THEME.borderRadius.md,
+    marginBottom: 16,
+  },
+  erroTexto: {
+    color: THEME.colors.danger,
+    fontSize: 13,
+  },
+  linhaBotoes: {
+    flexDirection: 'row',
+    gap: 10,
+    alignSelf: 'stretch',
+  },
+  botaoCancelar: {
+    flex: 1,
+    paddingVertical: 12,
+    borderRadius: THEME.borderRadius.md,
+    borderWidth: 1,
+    borderColor: THEME.colors.border,
+    backgroundColor: THEME.colors.surface,
+    alignItems: 'center',
+  },
+  botaoCancelarTexto: {
+    color: THEME.colors.textMain,
+    fontWeight: '600',
+    fontSize: 14,
+  },
+  botaoConfirmar: {
+    flex: 1,
+    paddingVertical: 12,
+    borderRadius: THEME.borderRadius.md,
+    backgroundColor: THEME.colors.danger,
+    alignItems: 'center',
+  },
+  botaoConfirmarTexto: {
+    color: '#FFFFFF',
+    fontWeight: '700',
+    fontSize: 14,
+  },
+});
 
 export default ConfirmarExclusaoModal;
