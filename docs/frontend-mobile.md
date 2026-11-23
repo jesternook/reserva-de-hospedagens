@@ -69,7 +69,7 @@ Abaixo detalhe como as interfaces visuais e os comportamentos nativos físicos f
 
 ## 2.1. Telas Desenvolvidas e Fluxos de Gestos
 
-### Módulo de Gestão de Hospedagens (Proprietário / Anfitrião) — Autoria: Luanna Gyovana (`luannagyo`)
+### Módulo de Gestão de Hospedagens (Proprietário / Anfitrião) 
 
 *   **Tela Principal: Minhas Hospedagens (`MinhasHospedagensScreen.jsx`)**:
     - Conforme o wireframe oficial [gestao-proprietario.png](img/wireframe-mobile/gestao-proprietario.png), exibe no topo abas horizontais touch (*Anúncios*, *Reservas*, *Avaliações*).
