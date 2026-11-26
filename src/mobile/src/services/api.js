@@ -5,6 +5,9 @@ import mobileStorage from './storage';
 export const CODIGO_NAO_AUTENTICADO = 'NAO_AUTENTICADO';
 export const CODIGO_ERRO_DE_REDE = 'ERRO_DE_REDE';
 export const CODIGO_ERRO_DESCONHECIDO = 'ERRO_DESCONHECIDO';
+export const CODIGO_CANCELADO = 'CANCELADO';
+export const CODIGO_SERVIDOR_TEMPORARIO = 'SERVIDOR_TEMPORARIO';
+export const CODIGO_TIMEOUT = 'TIMEOUT';
 
 // emulador Android acessa o host via 10.0.2.2; em dispositivo físico use EXPO_PUBLIC_API_URL
 const DEV_HOST = Platform.OS === 'android' ? '10.0.2.2' : 'localhost';
@@ -47,6 +50,31 @@ export const extrairErro = (error) => {
   const origem = error?.cause ?? error;
   const resposta = origem?.response;
 
+  //requisição cancelada
+  if (axios.isCancel(origem) || origem?.code === 'ERR_CANCELED') {
+    return {
+      status: null,
+      codigo: CODIGO_CANCELADO,
+      mensagem: 'Requisição cancelada.',
+      detalhes: {},
+    }
+  }
+
+  //timeout (servidor demorou)
+  if (
+      origem?.code === 'ECONNABORTED' ||
+      origem?.code === 'ETIMEDOUT' ||
+      origem?.message?.toLowerCase().includes('timeout')
+  ) {
+    return {
+      status: null,
+      codigo: CODIGO_TIMEOUT,
+      mensagem: 'O servidor demorou para responder. Verifique sua conexão e tente novamente.',
+      detalhes: {},
+    }
+  }
+
+  // casos sem resposta do servidor
   if (!resposta) {
     if (axios.isAxiosError(origem)) {
       return {
@@ -64,6 +92,8 @@ export const extrairErro = (error) => {
     };
   }
 
+  const ehTemporario = [502, 503, 504].includes(resposta.status)
+
   const corpo = resposta.data;
   if (corpo && typeof corpo.erro === 'string' && typeof corpo.mensagem === 'string') {
     return {
@@ -76,9 +106,9 @@ export const extrairErro = (error) => {
 
   return {
     status: resposta.status,
-    codigo: CODIGO_ERRO_DESCONHECIDO,
-    mensagem: `O servidor respondeu com o status ${resposta.status}.`,
-    detalhes: {},
+    codigo: ehTemporario ? CODIGO_SERVIDOR_TEMPORARIO : CODIGO_ERRO_DESCONHECIDO,
+    mensagem: corpo?.mensagem || corpo?.message || `O servidor respondeu com o status ${resposta.status}.`,
+    detalhes: corpo?.detalhes ?? {},
   };
 };
 
