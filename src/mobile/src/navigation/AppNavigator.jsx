@@ -10,10 +10,14 @@ import HospedagemFormScreen from '../screens/HospedagemFormScreen';
 import LoginScreen from '../screens/LoginScreen';
 import CadastroScreen from '../screens/CadastroScreen';
 import ContaScreen from '../screens/Conta/ContaScreen';
+import HomeScreen from "../screens/HomeScreen";
+import HospedagemDetalhesScreen from "../screens/Hospedagem/HospedagemDetalhesScreen";
+import {Ionicons} from "@expo/vector-icons";
 
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
 const AuthStackNav = createNativeStackNavigator();
+
 
 const PlaceholderScreen = ({ icone, titulo, descricao }) => (
   <View style={styles.placeholderContainer}>
@@ -23,12 +27,33 @@ const PlaceholderScreen = ({ icone, titulo, descricao }) => (
   </View>
 );
 
-const ExplorarScreen = () => (
-  <PlaceholderScreen
-    icone="🏠"
-    titulo="Explorar Acomodações"
-    descricao="Busca pública com geolocalização e filtros."
-  />
+const ExplorarStack= () => (
+  <Stack.Navigator screenOptions={{ headerShown: false, contentStyle: { backgroundColor: THEME.colors.background } }}>
+      <Stack.Screen name="Home" component={HomeScreen} />
+      <Stack.Screen
+          name="HospedagemDetalhes"
+          component={HospedagemDetalhesScreen}
+          initialParams={{
+              periodoSelecionado: {
+                  checkIn: '',
+                  checkOut: '',
+                  capacidadeHospedes: '1'
+              }
+          }}
+          options={({ route  }) => ({
+              headerShown: true,
+              title: route.params?.tituloHospedagem || 'Detalhes de hospedagem',
+              headerStyle: { backgroundColor: THEME.colors.surface },
+              headerTintColor: THEME.colors.textMain,
+              headerTitleStyle: {
+                  ...THEME.typography.subtitle,
+                  color: THEME.colors.textMain,
+              },
+              headerShadowVisible: false,
+              headerBackTitleVisible: false,
+          })}
+      />
+  </Stack.Navigator>
 );
 
 const ReservasScreen = () => (
@@ -64,8 +89,12 @@ const AnunciosStack = () => (
   </Stack.Navigator>
 );
 
-const TabIcon = ({ icone, focused }) => (
-  <Text style={{ fontSize: 18, opacity: focused ? 1 : 0.55 }}>{icone}</Text>
+const TabIcon = ({ nomeAtivo, nomeInativo , focused, color }) => (
+  <Ionicons
+    name={focused ? nomeAtivo : nomeInativo}
+    style={22}
+    color={color}
+  />
 );
 
 const AuthStack = () => (
@@ -75,60 +104,84 @@ const AuthStack = () => (
   </AuthStackNav.Navigator>
 );
 
-const AppTabs = () => (
-  <Tab.Navigator
-    initialRouteName="Anuncios"
-    screenOptions={{
-      headerShown: false,
-      tabBarActiveTintColor: THEME.colors.primary,
-      tabBarInactiveTintColor: THEME.colors.textMuted,
-      tabBarStyle: {
-        backgroundColor: THEME.colors.surface,
-        borderTopColor: THEME.colors.border,
-        height: 64,
-        paddingBottom: 8,
-        paddingTop: 6,
-      },
-      tabBarLabelStyle: { fontSize: 11, fontWeight: '600' },
-    }}
-  >
-    <Tab.Screen
-      name="Explorar"
-      component={ExplorarScreen}
-      options={{
-        tabBarLabel: 'Explorar',
-        tabBarIcon: ({ focused }) => <TabIcon icone="🏠" focused={focused} />,
-      }}
-    />
-    <Tab.Screen
-      name="Reservas"
-      component={ReservasScreen}
-      options={{
-        tabBarLabel: 'Reservas',
-        tabBarIcon: ({ focused }) => <TabIcon icone="📅" focused={focused} />,
-      }}
-    />
-    <Tab.Screen
-      name="Anuncios"
-      component={AnunciosStack}
-      options={{
-        tabBarLabel: 'Anúncios',
-        tabBarIcon: ({ focused }) => <TabIcon icone="🏢" focused={focused} />,
-      }}
-    />
-    <Tab.Screen
-      name="Perfil"
-      component={ContaScreen}
-      options={{
-        tabBarLabel: 'Perfil',
-        tabBarIcon: ({ focused }) => <TabIcon icone="👤" focused={focused} />,
-      }}
-    />
-  </Tab.Navigator>
-);
+const AppTabs = ({ autenticado, usuario  }) => {
+    const ehProprietario = usuario?.perfil === 'PROPRIETARIO'
+    const ehHospede = usuario?.perfil === 'HOSPEDE'
+    return (
+        <Tab.Navigator
+            initialRouteName="Explorar"
+            screenOptions={{
+                headerShown: false,
+                tabBarActiveTintColor: THEME.colors.primary,
+                tabBarInactiveTintColor: THEME.colors.textMuted,
+                tabBarStyle: {
+                    backgroundColor: THEME.colors.surface,
+                    borderTopColor: THEME.colors.border,
+                    height: 64,
+                    paddingBottom: 8,
+                    paddingTop: 6,
+                },
+                tabBarLabelStyle: { fontSize: 11, fontWeight: '600' },
+            }}
+        >
+            <Tab.Screen
+                name="Explorar"
+                component={ExplorarStack}
+                options={{
+                    tabBarLabel: 'Explorar',
+                    tabBarIcon: ({ focused, color }) => (<TabIcon nomeAtivo="home" nomeInativo="home-outline" focused={focused} color={color} />),
+                }}
+            />
+            {autenticado ? (
+                <>
+                    {ehHospede && (
+                        <Tab.Screen
+                            name="Reservas"
+                            component={ReservasScreen}
+                            options={{
+                                tabBarLabel: 'Reservas',
+                                tabBarIcon: ({ focused, color }) => (<TabIcon nomeAtivo="calendar" nomeInativo="calendar-outline" focused={focused} color={color} />),
+                            }}
+                        />
+                    )}
+
+                    {ehProprietario && (
+                        <Tab.Screen
+                            name="Anuncios"
+                            component={AnunciosStack}
+                            options={{
+                                tabBarLabel: 'Anúncios',
+                                tabBarIcon: ({ focused, color }) => (<TabIcon nomeAtivo="business" nomeInativo="business-outline" focused={focused} color={color} />),
+                            }}
+                        />
+                    )}
+
+                    <Tab.Screen
+                        name="Perfil"
+                        component={ContaScreen}
+                        options={{
+                            tabBarLabel: 'Perfil',
+                            tabBarIcon: ({ focused, color }) => <TabIcon nomeAtivo="person" nomeInativo="person-outline" focused={focused} color={color} />,
+                        }}
+                    />
+                </>
+            ) : (
+                <Tab.Screen
+                    name="Entrar"
+                    component={AuthStack}
+                    options={{
+                        tabBarLabel: 'Entrar',
+                        tabBarIcon: ({ focused, color }) => <TabIcon nomeAtivo="log-in" nomeInativo="log-in-outline" focused={focused} color={color}/>
+                    }}
+                />
+            )}
+        </Tab.Navigator>
+    )
+}
+
 
 export const AppNavigator = () => {
-  const { autenticado, carregando } = useAuth();
+  const { autenticado, usuario, carregando } = useAuth();
 
   if (carregando) {
     return (
@@ -140,7 +193,9 @@ export const AppNavigator = () => {
   }
 
   return (
-    <NavigationContainer>{autenticado ? <AppTabs /> : <AuthStack />}</NavigationContainer>
+    <NavigationContainer>
+        <AppTabs autenticado={autenticado} usuario={usuario} />
+    </NavigationContainer>
   );
 };
 
