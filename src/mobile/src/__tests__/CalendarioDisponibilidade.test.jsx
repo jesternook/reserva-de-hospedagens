@@ -1,11 +1,11 @@
 import React from "react";
 import {PaperProvider} from "react-native-paper";
 import { render, screen } from "@testing-library/react-native"
-import {paperTheme} from "../../constants/paperTheme";
-import {useDisponibilidade} from "../../hooks/useDisponibilidade";
-import CalendarioDisponibilidade from "./CalendarioDisponibilidade";
+import {paperTheme} from "../constants/paperTheme";
+import {useDisponibilidade} from "../hooks/useDisponibilidade";
+import CalendarioDisponibilidade from "../components/hospedagem/CalendarioDisponibilidade";
 
-jest.mock("../../hooks/useDisponibilidade", () => ({
+jest.mock("../hooks/useDisponibilidade", () => ({
     useDisponibilidade: jest.fn()
 }))
 

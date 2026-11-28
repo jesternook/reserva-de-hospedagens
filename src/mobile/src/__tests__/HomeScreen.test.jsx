@@ -2,7 +2,7 @@ import {PaperProvider} from "react-native-paper";
 import {paperTheme} from "../constants/paperTheme";
 import {useConexao} from "../hooks/useConexao";
 import {useBuscaHospedagens} from "../hooks/useBuscaHospedagens";
-import HomeScreen from "./HomeScreen";
+import HomeScreen from "../screens/HomeScreen";
 import {fireEvent, screen, render} from "@testing-library/react-native";
 
 jest.mock("../hooks/useBuscaHospedagens", () => ({

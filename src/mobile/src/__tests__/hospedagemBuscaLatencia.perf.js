@@ -1,5 +1,5 @@
-import {listarHospedagens} from "./hospedagemService";
-import api from "./api";
+import {listarHospedagens} from "../services/hospedagemService";
+import api from "../services/api";
 import NetInfo from "@react-native-community/netinfo";
 
 jest.mock("@react-native-community/netinfo", () => ({
