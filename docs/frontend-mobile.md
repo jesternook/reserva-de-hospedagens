@@ -175,7 +175,7 @@ A abordagem de testes combina validação visual em dispositivos e emuladores co
 ## 4.1. Suíte de Testes Mobile
 
 - **Ferramenta de Teste Utilizada**: `Jest` (preset `jest-expo`) com `@testing-library/react-native` e mock oficial do `AsyncStorage`.
-- **Comando de Execução**: `npx jest` na pasta `src/mobile/`. Para a suíte isolada de latência, utiliza-se`npx jest --testRegex="\.perf\.js$"`
+- **Comando de Execução**: `npx jest` na pasta `src/mobile/`. Para a suíte isolada de latência, utiliza-se`npx jest --testRegex="\.perf\.js$"` (ou `npm run test:perf`).
 
 ### Tabela de Cobertura de Testes Mobile:
 
