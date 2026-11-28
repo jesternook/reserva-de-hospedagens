@@ -1,4 +1,4 @@
-import { validacaoFiltrosHospedagem } from "./validacaoFiltrosHospedagem";
+import { validacaoFiltrosHospedagem } from "../utils/validacaoFiltrosHospedagem";
 import Da from "react-native-paper-dates/src/translations/da";
 
 

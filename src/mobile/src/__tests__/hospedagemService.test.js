@@ -1,9 +1,9 @@
-import api from "./api"
+import api from "../services/api"
 import NetInfo from "@react-native-community/netinfo";
-import {listarHospedagens} from "./hospedagemService";
-import {buscaStorage} from "./buscaStorage";
+import {listarHospedagens} from "../services/hospedagemService";
+import {buscaStorage} from "../services/buscaStorage";
 
-jest.mock("./api", () => ({
+jest.mock("../services/api", () => ({
     __esModule: true,
     default: {
         get: jest.fn(),
@@ -20,7 +20,7 @@ jest.mock("@react-native-community/netinfo", () => ({
     fetch: jest.fn()
 }))
 
-jest.mock("./buscaStorage.js", () => ({
+jest.mock("../services/buscaStorage.js", () => ({
     buscaStorage: {
         salvarCacheListagem: jest.fn(),
         lerCacheListagem: jest.fn(),

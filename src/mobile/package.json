@@ -9,12 +9,17 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "test": "jest",
+    "test:perf": "jest --testRegex=\\.perf\\.js$ --testPathIgnorePatterns=/node_modules/",
     "test:watch": "jest --watchAll",
     "test:coverage": "jest --coverage"
   },
   "jest": {
     "preset": "jest-expo",
     "testTimeout": 15000,
+    "testPathIgnorePatterns": [
+      "/node_modules/",
+      "\\.perf\\.js$"
+    ],
     "setupFilesAfterEnv": [
       "./src/test/setup.js"
     ]
