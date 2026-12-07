@@ -8,6 +8,8 @@
 
 O projeto consiste no desenvolvimento de uma plataforma de reserva de hospedagens que conecta hóspedes e proprietários de acomodações em um único ambiente. A solução permitirá que usuários consultem hospedagens disponíveis, realizem reservas e acompanhem suas solicitações, enquanto proprietários poderão cadastrar e gerenciar suas acomodações e disponibilidades. O objetivo é tornar o processo de reserva mais simples, organizado e acessível, oferecendo uma alternativa prática para o gerenciamento de hospedagens e para a busca de acomodações pelos usuários.
 
+**Palavras-chaves**: sistemas distribuídos; arquitetura cliente-servidor; API REST; aplicações web e mobile; sistema de reservas.
+
 ## Integrantes
 
 * Gabriel Eger
