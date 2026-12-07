@@ -10,14 +10,25 @@
 
 | Etapa | % Participação | Commits |
 | :---: | :---: | :---: |
+| Etapa 5 | `—` (não computa) | `2` |
 | Etapa 4 | `98%` | `5` |
 | Etapa 3 | `90%` | `3` |
 | Etapa 2 | `95%` | `10` |
 | Etapa 1 | `83%` | `5` |
 
+**Participação Final**: 92%
+
 ---
 
 ## 🔍 Avaliação por Etapa
+
+### 🏁 ETAPA 5 - Fechamento do Projeto
+*   **Participação**: não computada nesta etapa — Commits: `2`
+*   **Entregue** (`006aeb5`, integrado em `f1283f2`):
+    - Resumo do processo, análise do produto, link do vídeo e slides em `presentation/`.
+    - Palavras-chave no `README.md` e atualização das dependências do app.
+*   **Pendente**: `CITATION.cff`, resumo do `README.md` no formato pedido, linhas-modelo no quadro final; confirmar os testes do app após a atualização.
+*   **Parecer do Professor**: Conduziu o fechamento e manteve entregas nas cinco etapas, com a busca de ponta a ponta (RF-103). O projeto chega funcional em conta, gestão e busca, mas sem o fluxo de reserva nas interfaces.
 
 ### 🏗️ ETAPA 4 - Interface Móvel Integrada
 *   **Participação**: `98%` — Commits: `5`

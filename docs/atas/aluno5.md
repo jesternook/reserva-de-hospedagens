@@ -10,14 +10,22 @@
 
 | Etapa | % Participação | Commits |
 | :---: | :---: | :---: |
+| Etapa 5 | `—` (não computa) | `0` |
 | Etapa 4 | `0%` | `0` |
 | Etapa 3 | `0%` | `0` |
 | Etapa 2 | `0%` | `0` |
 | Etapa 1 | `0%` | `0` |
 
+**Participação Final**: 0%
+
 ---
 
 ## 🔍 Avaliação por Etapa
+
+### 🏁 ETAPA 5 - Fechamento do Projeto
+*   **Participação**: não computada nesta etapa — Commits: `0`
+*   **Entregas**: sem commits próprios na etapa.
+*   **Parecer do Professor**: Não há contribuição identificável em nenhuma etapa do projeto.
 
 ### 🏗️ ETAPA 4 - Interface Móvel Integrada
 *   **Participação**: `0%` — Commits: `0`

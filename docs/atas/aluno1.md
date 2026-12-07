@@ -10,14 +10,22 @@
 
 | Etapa | % Participação | Commits |
 | :---: | :---: | :---: |
+| Etapa 5 | `—` (não computa) | `0` |
 | Etapa 4 | `93%` | `6` |
 | Etapa 3 | `95%` | `6` |
 | Etapa 2 | `96%` | `13` |
 | Etapa 1 | `87%` | `5` |
 
+**Participação Final**: 93%
+
 ---
 
 ## 🔍 Avaliação por Etapa
+
+### 🏁 ETAPA 5 - Fechamento do Projeto
+*   **Participação**: não computada nesta etapa — Commits: `0`
+*   **Entregas**: sem commits próprios na etapa.
+*   **Parecer do Professor**: No conjunto do projeto, sustentou a base da API, a autenticação e o RF-101 nas três camadas.
 
 ### 🏗️ ETAPA 4 - Interface Móvel Integrada
 *   **Participação**: `93%` — Commits: `6`

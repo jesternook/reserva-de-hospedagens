@@ -10,14 +10,22 @@
 
 | Etapa | % Participação | Commits |
 | :---: | :---: | :---: |
+| Etapa 5 | `—` (não computa) | `0` |
 | Etapa 4 | `87%` | `2` |
 | Etapa 3 | `90%` | `2` |
 | Etapa 2 | `95%` | `15` |
 | Etapa 1 | `87%` | `5` |
 
+**Participação Final**: 90%
+
 ---
 
 ## 🔍 Avaliação por Etapa
+
+### 🏁 ETAPA 5 - Fechamento do Projeto
+*   **Participação**: não computada nesta etapa — Commits: `0`
+*   **Entregas**: sem commits próprios na etapa.
+*   **Parecer do Professor**: No conjunto do projeto, respondeu pela gestão de hospedagens (RF-102) na API, no web e no app.
 
 ### 🏗️ ETAPA 4 - Interface Móvel Integrada
 *   **Participação**: `87%` — Commits: `2`
