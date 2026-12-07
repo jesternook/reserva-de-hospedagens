@@ -1,102 +1,80 @@
-# 📊 Painel de Avaliação e Feedback Contínuo: Etapa 4 (Front-end Móvel)
+# 📊 Feedback da Etapa 4: Interface Móvel Integrada
 
-Este documento serve como painel de monitoramento do progresso individual e coletivo da equipe referente às competências e rubricas da **Etapa 4: Interface Móvel Integrada**.
-
----
-
-## 📅 Histórico de Avaliações
-- **Última Execução**: *Aguardando primeira verificação e consolidação do painel de notas*
-- **Avaliador**: Coordenação Acadêmica / Mecanismos de Feedback
-- **Submissão Atual**: `Versão de Inicialização de Planejamento (Template)`
+- **Última Avaliação**: `2026-12-07 08:18`
 
 ---
 
-## 📊 PAINEL GERAL DE PARTICIPAÇÃO E RUBRICAS (ETAPA 4)
+## 🌟 Pontos Fortes da Equipe
+- App React Native/Expo integrado à API, com autenticação (RF-101), gestão de hospedagens (RF-102) e busca com detalhes (RF-103).
+- Uso de recursos do aparelho (câmera, GPS, AsyncStorage) e tratamento de falta de conexão.
+- Testes automatizados no módulo móvel e proposta de build documentada, além do exigido.
 
-Análise estruturada de entregas do frontend móvel (código em [src/](src/) ou equivalente mobile-app), do progresso do Portal de Acompanhamento e autoria de telas/recursos de hardware:
-
-| Estudante Avaliado | Nota Contribuição Real | H35b (Arq Distr Cod) | H35c (Arq Distr Ops) | H38b (Mobile Dev) | H38c (Mobile Ops Teste) | Status Global da Etapa |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Aluno 1** | `0%` | `0%` | `0%` | `0%` | `0%` | ❌ Pendente |
-| **Aluno 2** | `0%` | `0%` | `0%` | `0%` | `0%` | ❌ Pendente |
-| **Aluno 3** | `0%` | `0%` | `0%` | `0%` | `0%` | ❌ Pendente |
-| **Aluno 4** | `0%` | `0%` | `0%` | `0%` | `0%` | ❌ Pendente |
-| **Aluno 5** | `0%` | `0%` | `0%` | `0%` | `0%` | ❌ Pendente |
-| **Aluno 6** | `0%` | `0%` | `0%` | `0%` | `0%` | ❌ Pendente |
-
-*Legenda de Status*: `❌ Pendente (<50%)` | `⚠️ Atenção (51% a 89%)` | `✔️ Concluído (>=90%)`
+## ⚠️ Oportunidades de Melhoria
+- Reserva (RF-104), notificações (RF-107), histórico (RF-108) e avaliações (RF-109) não foram implementados; RF-105 está parcial (sem cancelamento de reservas).
+- Participação concentrada em três integrantes; os demais não têm código no app.
+- Documentação e app divergem: quadro com linhas-modelo, sincronização offline descrita mas inexistente e porta padrão da API no app (5000) diferente da do Docker (8080).
 
 ---
 
-## 🔍 MAPEAMENTO DETALHADO POR ESTUDANTE (ENTREGUE vs. LACUNAS)
+## 👥 Quadro de Participação da Equipe
 
-O quadro abaixo mapeia o que foi constatado de entrega técnica relevante no repositório de frontend móvel e as respectivas tarefas/atividades em andamento:
+| Aluno | Nome | GitHub | Commits | Funcionalidades | % Participação |
+| :---: | :--- | :--- | :---: | :--- | :---: |
+| 1 | Gabriel Eger | `GabrielEger2` | 6 | F1 Conta; F2 Gestão; F5 Bloqueio | `93%` |
+| 2 | Luanna Gyovana Rodrigues da Silva | `luannagyo` | 2 | F2 Gestão; F5 Bloqueio | `87%` |
+| 3 | Matheus Fernandes da Silva Otoni | `mfotoni` | 0 | Nenhuma | `0%` |
+| 4 | Maria Eduarda Borges | `mariaesborges` | 1 | Nenhuma | `0%` |
+| 5 | Não informado | — | 0 | Nenhuma | `0%` |
+| 6 | Nico Rocha da Costa | `jesternook` | 5 | F3 Busca; F5 Calendário | `98%` |
 
-### 👤 Aluno 1: [Nome do Aluno 1]
-- **Tarefas de Código / Frontend Móvel Associadas**: `T4.1` (Configuração inicial do app) e `T4.7` (EAS/Android/iOS Build Config)
-- **✔️ O que foi entregue (Sinal de Contribuição Real)**:
-  - *Evidência*: Nenhuma alteração substantiva encontrada no código mobile.
-- **❌ Lacunas Identificadas (O que falta fazer)**:
-  - Configurar a pasta física do projeto [src/mobile/](src/mobile/) e inicializar o boilerplate.
-  - Desenvolver os parâmetros nativos de herança gradle/podfiles e builds remotos.
-  - Atualizar o status físico das tarefas no Portal de Acompanhamento [docs/atas/aluno1.md](docs/atas/aluno1.md).
-
----
-
-### 👤 Aluno 2: [Nome do Aluno 2]
-- **Tarefas de Código / Frontend Móvel Associadas**: `T4.2` (Estruturação de Navegação e Encadeamentos)
-- **✔️ O que foi entregue (Sinal de Contribuição Real)**:
-  - *Evidência*: Nenhuma alteração substantiva encontrada no código mobile.
-- **❌ Lacunas Identificadas (O que falta fazer)**:
-  - Desenvolver o fluxo estruturado de navegação em stacks de visualização.
-  - Atualizar o status físico das tarefas no Portal de Acompanhamento [docs/atas/aluno2.md](docs/atas/aluno2.md).
+*Funcionalidades do app: F1 Conta (RF-101), F2 Gestão de hospedagens (RF-102), F3 Busca e detalhes (RF-103), F4 Reserva (RF-104), F5 Calendário, bloqueio e reservas (RF-105), F6 Notificações (RF-107), F7 Histórico e relatórios (RF-108), F8 Avaliações (RF-109).*
 
 ---
 
-### 👤 Aluno 3: [Nome do Aluno 3]
-- **Tarefas de Código / Frontend Móvel Associadas**: `T4.3` (Desenvolvimento de Telas de Interface)
-- **✔️ O que foi entregue (Sinal de Contribuição Real)**:
-  - *Evidência*: Nenhuma alteração substantiva encontrada no código mobile.
-- **❌ Lacunas Identificadas (O que falta fazer)**:
-  - Criar e customizar as views operacionais e componentes touch do app.
-  - Atualizar o status físico das tarefas no Portal de Acompanhamento [docs/atas/aluno3.md](docs/atas/aluno3.md).
+## 🔍 Avaliação Individual por Atividades Entregues
+
+### 👤 Aluno 1: Gabriel Eger
+- **🧩 Funcionalidades**: F1 Conta; F2 Gestão; F5 Bloqueio (3 de 8)
+- **✔️ Entregue**: Autenticação e conta, migração para React Native, testes — `57ddd21`, `1ea1d3b`, `a36ff30`, `1ede441`
+- **❌ Pendente/Incompleto**: Documentar telas de conta e registrar tarefas no quadro
+- **Parecer**: Implementou o RF-101 e transformou o módulo de gestão em um app React Native de fato. Código concentrado em 21/11 e pouco documentado.
 
 ---
 
-### 👤 Aluno 4: [Nome do Aluno 4]
-- **Tarefas de Código / Frontend Móvel Associadas**: `T4.4` (Integração com Recursos Físicos e GPS)
-- **✔️ O que foi entregue (Sinal de Contribuição Real)**:
-  - *Evidência*: Nenhuma alteração substantiva encontrada no código mobile.
-- **❌ Lacunas Identificadas (O que falta fazer)**:
-  - Implementar os códigos de leitura dos dispositivos locais de localização ou sensores.
-  - Atualizar o status físico das tarefas no Portal de Acompanhamento [docs/atas/aluno4.md](docs/atas/aluno4.md).
+### 👤 Aluno 2: Luanna Gyovana Rodrigues da Silva
+- **🧩 Funcionalidades**: F2 Gestão; F5 Bloqueio (2 de 8)
+- **✔️ Entregue**: Telas e serviço de gestão, testes, documentação — `d8e6ecf`
+- **❌ Pendente/Incompleto**: Adaptação nativa feita por colega; sincronização offline e upload de fotos
+- **Parecer**: Estruturou o RF-102 com serviço, testes e documentação consistentes, mas a primeira versão ainda não era um app móvel. Código concentrado em 20/11.
 
 ---
 
-### 👤 Aluno 5: [Nome do Aluno 5]
-- **Tarefas de Código / Frontend Móvel Associadas**: `T4.5` (Integraçã da API e Offline Cache) e `T4.8` (Publicação / Expo QR Code)
-- **✔️ O que foi entregue (Sinal de Contribuição Real)**:
-  - *Evidência*: Nenhuma alteração substantiva encontrada no código mobile.
-- **❌ Lacunas Identificadas (O que falta fazer)**:
-  - Desenvolver as rotinas de tratamento de falha de conexão e serviços locais leves de armazenamento.
-  - Disponibilizar link/QR Code de emulação e testabilidade operacional.
-  - Atualizar o status físico das tarefas no Portal de Acompanhamento [docs/atas/aluno5.md](docs/atas/aluno5.md).
+### 👤 Aluno 3: Matheus Fernandes da Silva Otoni
+- **🧩 Funcionalidades**: Nenhuma (0 de 8)
+- **✔️ Entregue**: Nada
+- **❌ Pendente/Incompleto**: Nenhum código ou documentação móvel
+- **Parecer**: Sem participação comprovada no aplicativo móvel, pela segunda etapa de front-end consecutiva. As entregas da Etapa 2 não contam aqui.
 
 ---
 
-### 👤 Aluno 6: [Nome do Aluno 6]
-- **Tarefas de Código / Frontend Móvel Associadas**: `T4.6` (Testes mobile / usabilidade de componentes)
-- **✔️ O que foi entregue (Sinal de Contribuição Real)**:
-  - *Evidência*: Nenhuma alteração substantiva encontrada no código mobile.
-- **❌ Lacunas Identificadas (O que falta fazer)**:
-  - Desenvolver e estruturar mocks das views de renderização móvel e suites de validação.
-  - Atualizar o status físico das tarefas no Portal de Acompanhamento [docs/atas/aluno6.md](docs/atas/aluno6.md).
+### 👤 Aluno 4: Maria Eduarda Borges
+- **🧩 Funcionalidades**: Nenhuma (0 de 8)
+- **✔️ Entregue**: Nada (apenas uma linha do quadro, `d2a4ad4`)
+- **❌ Pendente/Incompleto**: T4.1 sem código
+- **Parecer**: O único commit da etapa altera uma linha do quadro, o que não constitui entrega. Sem participação comprovada no aplicativo móvel.
 
 ---
 
-## 🛠️ DIRETRIZES DE AVALIAÇÃO MOBILE
+### 👤 Aluno 5: Não informado
+- **🧩 Funcionalidades**: Nenhuma (0 de 8)
+- **✔️ Entregue**: Nada
+- **❌ Pendente/Incompleto**: Cadastro e qualquer entrega
+- **Parecer**: Sem evidência de participação na Etapa 4, como nas etapas anteriores. Regularizar o cadastro ou a composição da equipe.
 
-1. **Uso de Recursos Nativos**: Analisa se o projeto faz uso de hardware local do smartphone (GPS, Sensores, Câmera, Notificações Push ou cache AsyncStorage).
-2. **Resiliência de Rede**: Valida a amarração de conexão dinâmica do app com endpoints distribuídos e o tratamento lógico offline-first.
-3. **Mapeamento de Testes e Simulações**: Checa as suítes de testes automatizados móveis e as evidências instrumentadas de emulação bem-sucedida relatadas.
+---
 
+### 👤 Aluno 6: Nico Rocha da Costa
+- **🧩 Funcionalidades**: F3 Busca; F5 Calendário (2 de 8)
+- **✔️ Entregue**: Busca e detalhes, GPS e cache, testes, DevOps documental — `0a06afe`, `300b735`, `ef796fe`
+- **❌ Pendente/Incompleto**: Reserva (RF-104) e ajuste do diagrama de sincronização
+- **Parecer**: Entregou o RF-103 completo no app, com recursos nativos, testes e documentação coerente. Presença distribuída entre 09/11 e 28/11.

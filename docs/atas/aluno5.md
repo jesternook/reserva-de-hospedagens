@@ -10,6 +10,7 @@
 
 | Etapa | % Participação | Commits |
 | :---: | :---: | :---: |
+| Etapa 4 | `0%` | `0` |
 | Etapa 3 | `0%` | `0` |
 | Etapa 2 | `0%` | `0` |
 | Etapa 1 | `0%` | `0` |
@@ -17,6 +18,17 @@
 ---
 
 ## 🔍 Avaliação por Etapa
+
+### 🏗️ ETAPA 4 - Interface Móvel Integrada
+*   **Participação**: `0%` — Commits: `0`
+*   **Funcionalidades em que atuou** (do total de 8 do app móvel):
+    - Nenhuma funcionalidade identificada.
+*   **Atividades Entregues**:
+    - Nenhuma.
+*   **Atividades Pendentes/Incompletas**:
+    - Linha de `STUDENTS.md` segue com placeholders e não há commits identificáveis.
+    - Linhas do quadro com `[Nome do Aluno 5]` (T4.5) seguem sem autoria.
+*   **Parecer do Professor**: Sem evidência de participação na Etapa 4, como nas etapas anteriores. Regularizar o cadastro ou a composição da equipe.
 
 ### 🏗️ ETAPA 3 - Etapa 3: Interface Web Responsiva
 *   **Participação**: `0%` — Commits: `0`

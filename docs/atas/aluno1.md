@@ -10,6 +10,7 @@
 
 | Etapa | % Participação | Commits |
 | :---: | :---: | :---: |
+| Etapa 4 | `93%` | `6` |
 | Etapa 3 | `95%` | `6` |
 | Etapa 2 | `96%` | `13` |
 | Etapa 1 | `87%` | `5` |
@@ -17,6 +18,22 @@
 ---
 
 ## 🔍 Avaliação por Etapa
+
+### 🏗️ ETAPA 4 - Interface Móvel Integrada
+*   **Participação**: `93%` — Commits: `6`
+*   **Funcionalidades em que atuou** (do total de 8 do app móvel):
+    - F1 — Cadastro, login e conta (RF-101): autor principal das telas, sessão e integração com a API — `57ddd21`
+    - F2 — Gestão de hospedagens (RF-102): converteu telas e componentes para React Native, com câmera e AsyncStorage reais (compartilhada) — `1ea1d3b`
+    - F5 — Bloqueio de datas (parte de RF-105): converteu o modal para o app (contribuição pontual) — `1ea1d3b`
+*   **Atividades Entregues**:
+    - Autenticação, cadastro e Minha conta no app (H38b/H35b) — `57ddd21`: `AuthProvider`, `LoginScreen`, `CadastroScreen`, `Conta/*`, serviços e validações.
+    - Configuração Expo e migração do módulo de gestão para componentes nativos (H38b, T4.1) — `a36ff30`, `1ea1d3b`.
+    - Testes de login, cadastro e sessão e adequação dos testes de gestão ao Jest (H38c, T4.6) — `44ee86c`, `1ede441`.
+    - Ajuste de URL da API e CORS para o Expo (H35b) — `5000968`.
+*   **Atividades Pendentes/Incompletas**:
+    - Telas de conta não descritas na Seção 2.1 e sem prints.
+    - Suas tarefas não constam no Quadro de Contribuição (T4.1 aparece em nome de outra pessoa).
+*   **Parecer do Professor**: Implementou o RF-101 e transformou o módulo de gestão em um app React Native de fato. Código concentrado em 21/11 e pouco documentado.
 
 ### 🏗️ ETAPA 3 - Etapa 3: Interface Web Responsiva
 *   **Participação**: `95%` — Commits: `6`

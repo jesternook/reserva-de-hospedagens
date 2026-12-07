@@ -10,6 +10,7 @@
 
 | Etapa | % Participação | Commits |
 | :---: | :---: | :---: |
+| Etapa 4 | `0%` | `1` |
 | Etapa 3 | `72%` | `7` |
 | Etapa 2 | `51%` | `7` |
 | Etapa 1 | `78%` | `7` |
@@ -17,6 +18,17 @@
 ---
 
 ## 🔍 Avaliação por Etapa
+
+### 🏗️ ETAPA 4 - Interface Móvel Integrada
+*   **Participação**: `0%` — Commits: `1`
+*   **Funcionalidades em que atuou** (do total de 8 do app móvel):
+    - Nenhuma funcionalidade identificada.
+*   **Atividades Entregues**:
+    - Nenhuma.
+*   **Atividades Pendentes/Incompletas**:
+    - T4.1 (configuração inicial do app) marcada como "Em andamento" em seu usuário (`d2a4ad4`), sem nenhum código; a configuração Expo foi feita por colegas (`d8e6ecf`, `a36ff30`).
+    - Nenhuma tela, componente, teste ou texto de documentação móvel.
+*   **Parecer do Professor**: O único commit da etapa altera uma linha do quadro, o que não constitui entrega. Sem participação comprovada no aplicativo móvel.
 
 ### 🏗️ ETAPA 3 - Etapa 3: Interface Web Responsiva
 *   **Participação**: `72%` — Commits: `7`

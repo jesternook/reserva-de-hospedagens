@@ -10,6 +10,7 @@
 
 | Etapa | % Participação | Commits |
 | :---: | :---: | :---: |
+| Etapa 4 | `0%` | `0` |
 | Etapa 3 | `0%` | `0` |
 | Etapa 2 | `97%` | `13` |
 | Etapa 1 | `78%` | `8` |
@@ -17,6 +18,18 @@
 ---
 
 ## 🔍 Avaliação por Etapa
+
+### 🏗️ ETAPA 4 - Interface Móvel Integrada
+*   **Participação**: `0%` — Commits: `0`
+*   **Funcionalidades em que atuou** (do total de 8 do app móvel):
+    - Nenhuma funcionalidade identificada.
+*   **Atividades Entregues**:
+    - Nenhuma.
+*   **Atividades Pendentes/Incompletas**:
+    - Nenhum commit em `src/mobile/` nem em `docs/frontend-mobile.md`.
+    - Nenhuma tarefa assumida no Quadro de Contribuição; reserva (RF-104) continua sem implementação.
+    - `STUDENTS.md` mantém o texto-modelo na coluna de função.
+*   **Parecer do Professor**: Sem participação comprovada no aplicativo móvel, pela segunda etapa de front-end consecutiva. As entregas da Etapa 2 não contam aqui.
 
 ### 🏗️ ETAPA 3 - Etapa 3: Interface Web Responsiva
 *   **Participação**: `0%` — Commits: `0`

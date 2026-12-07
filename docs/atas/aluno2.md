@@ -10,6 +10,7 @@
 
 | Etapa | % Participação | Commits |
 | :---: | :---: | :---: |
+| Etapa 4 | `87%` | `2` |
 | Etapa 3 | `90%` | `2` |
 | Etapa 2 | `95%` | `15` |
 | Etapa 1 | `87%` | `5` |
@@ -17,6 +18,22 @@
 ---
 
 ## 🔍 Avaliação por Etapa
+
+### 🏗️ ETAPA 4 - Interface Móvel Integrada
+*   **Participação**: `87%` — Commits: `2`
+*   **Funcionalidades em que atuou** (do total de 8 do app móvel):
+    - F2 — Gestão de hospedagens (RF-102): telas, componentes, serviço com cache local e testes (compartilhada) — `d8e6ecf`
+    - F5 — Bloqueio de datas (parte de RF-105): modal e chamada à API (contribuição pontual) — `d8e6ecf`
+*   **Atividades Entregues**:
+    - Telas Minhas Hospedagens, formulário e modais (H38b, T4.2/T4.3) — `d8e6ecf`.
+    - `gestaoHospedagemService.js` com os endpoints de gestão e fallback offline (H35b, T4.5) — `d8e6ecf`: código integralmente seu.
+    - 14 testes do módulo de gestão (H38c, T4.6) — `d8e6ecf`.
+    - Documentação da gestão nas Seções 2 a 4 e README do app (H38a) — `d8e6ecf`, `c466a67`.
+*   **Atividades Pendentes/Incompletas**:
+    - A versão enviada usava React web (`div`, `localStorage`, câmera simulada); a adaptação nativa (T4.4) foi concluída em `1ea1d3b` por outro integrante.
+    - Alterações offline são marcadas como pendentes, mas nunca sincronizadas; em falha da API a lista pode exibir imóveis fictícios.
+    - Fotos da câmera são enviadas como caminho local do aparelho, sem upload.
+*   **Parecer do Professor**: Estruturou o RF-102 com serviço, testes e documentação consistentes, mas a primeira versão ainda não era um app móvel. Código concentrado em 20/11.
 
 ### 🏗️ ETAPA 3 - Etapa 3: Interface Web Responsiva
 *   **Participação**: `90%` — Commits: `2`

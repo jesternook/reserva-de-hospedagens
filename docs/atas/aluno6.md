@@ -2,7 +2,7 @@
 
 - **Nome Completo**: Nico Rocha da Costa
 - **Usuário do GitHub**: `jesternook`
-- **Função Pretendida**: Não informada (STUDENTS.md não preenchido pelo grupo)
+- **Função Pretendida**: Designer / APIs Backend / Frontend Web e Mobile
 
 ---
 
@@ -10,6 +10,7 @@
 
 | Etapa | % Participação | Commits |
 | :---: | :---: | :---: |
+| Etapa 4 | `98%` | `5` |
 | Etapa 3 | `90%` | `3` |
 | Etapa 2 | `95%` | `10` |
 | Etapa 1 | `83%` | `5` |
@@ -17,6 +18,23 @@
 ---
 
 ## 🔍 Avaliação por Etapa
+
+### 🏗️ ETAPA 4 - Interface Móvel Integrada
+*   **Participação**: `98%` — Commits: `5`
+*   **Funcionalidades em que atuou** (do total de 8 do app móvel):
+    - F3 — Busca, filtros e detalhes de hospedagem (RF-103): autor principal, com GPS, cache e tratamento de conexão — `0a06afe`
+    - F5 — Calendário de disponibilidade (parte de RF-105): implementou (contribuição pontual) — `0a06afe`
+*   **Atividades Entregues**:
+    - Telas de busca e detalhes, filtros e calendário (H38b, T4.3) — `0a06afe`.
+    - Localização por GPS e cache em AsyncStorage (H38b, T4.4) — `0a06afe`.
+    - Serviço de busca e disponibilidade com timeout, novas tentativas e modo offline (H35b, T4.5) — `0a06afe`.
+    - Testes de componentes, serviço e latência (H38c, T4.6) — `300b735`, `bd944b8`.
+    - Documentação com prints, proposta de build/EAS e roteiro de execução (H35c/H38c, T4.7/T4.8) — `ef796fe`, `300b735`.
+*   **Atividades Pendentes/Incompletas**:
+    - Botão "Reservar" está desabilitado (RF-104 não implementado).
+    - O diagrama da Seção 3.1 cita `POST /api/v1/sync` e SQLite, que não existem no projeto.
+    - A atualização de versões em `006aeb5` deixou `react-test-renderer` diferente de `react`; confirmar que os testes ainda executam.
+*   **Parecer do Professor**: Entregou o RF-103 completo no app, com recursos nativos, testes e documentação coerente. Presença distribuída entre 09/11 e 28/11.
 
 ### 🏗️ ETAPA 3 - Etapa 3: Interface Web Responsiva
 *   **Participação**: `90%` — Commits: `3`
