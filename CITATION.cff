@@ -1,28 +1,29 @@
 cff-version: 1.0.1
 message: Please cite this software using these metadata.
-title:
+title: Projeto de Arquitetura de Sistemas Distribuídos: Sistema de Reserva de Hospedagens
 authors:
-  - family-names:
-    given-names:
-  - family-names:
-    given-names:
-  - family-names:
-    given-names:
-  - family-names:
-    given-names:
-  - family-names:
-    given-names:
-  - family-names:
-    given-names:
-  - family-names:
-    given-names:
-  - name-suffix: Professor XXXX
+  - family-names: Eger
+    given-names: Gabriel
+  - family-names: Gyovana Rodrigues da Silva
+    given-names: Luanna
+  - family-names: Dias de Melo
+    given-names: Lucas
+  - family-names: Eduarda Borges
+    given-names: Maria
+  - family-names: Fernandes da Silva Otoni
+    given-names: Matheus
+  - family-names: Rocha da Costa
+    given-names: Nico
+  - name-suffix: Professor Kleber Jacques Ferreira de Souza
     affiliation: PUC Minas
     family-names:
     given-names:
 keywords:
-  -
-  -
+  - Sistemas distribuídos
+  - Arquitetura cliente-servidor
+  - API REST
+  - Aplicações web e mobile
+  - Sistema de reservas
 repository-code:
 license: CC-BY-4.0
 version: 1.0.0
